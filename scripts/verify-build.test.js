@@ -82,8 +82,8 @@ function deskawakeDist(t, overrides = {}) {
     "sitemap.xml": completeSitemap,
     "manifest.json": "{}",
     "favicon.ico": "",
-    "deskawake/index.html": ptHtml,
-    "deskawake/en/index.html": enHtml,
+    "deskawake.html": ptHtml,
+    "deskawake/en.html": enHtml,
     "images/og-deskawake.png": "png",
     "images/og-deskawake-en.png": "png",
     ...overrides,
@@ -154,8 +154,8 @@ test("páginas e imagens do DeskAwake ausentes viram erro", (t) => {
   });
   const result = verifyBuild(dist, "G-TEST");
   for (const file of [
-    "deskawake/index.html",
-    "deskawake/en/index.html",
+    "deskawake.html",
+    "deskawake/en.html",
     "images/og-deskawake.png",
     "images/og-deskawake-en.png",
   ]) {
@@ -168,8 +168,8 @@ test("páginas e imagens do DeskAwake ausentes viram erro", (t) => {
 
 test("metadados obrigatórios das páginas do DeskAwake", (t) => {
   const dist = deskawakeDist(t, {
-    "deskawake/index.html": "<html></html>",
-    "deskawake/en/index.html": "<html></html>",
+    "deskawake.html": "<html></html>",
+    "deskawake/en.html": "<html></html>",
   });
   const result = verifyBuild(dist, "G-TEST");
   for (const expected of [
@@ -201,27 +201,27 @@ test("canonical e og:image não podem ser trocados entre as rotas", (t) => {
     image: `${SITE}/images/og-deskawake.png`,
   });
   const dist = deskawakeDist(t, {
-    "deskawake/index.html": swappedPt,
-    "deskawake/en/index.html": swappedEn,
+    "deskawake.html": swappedPt,
+    "deskawake/en.html": swappedEn,
   });
   const result = verifyBuild(dist, "G-TEST");
   assert.ok(
     result.errors.some(
       (e) =>
-        e.includes("deskawake/index.html") && e.includes("canonical esperado"),
+        e.includes("deskawake.html") && e.includes("canonical esperado"),
     ),
   );
   assert.ok(
     result.errors.some(
       (e) =>
-        e.includes("deskawake/en/index.html") &&
+        e.includes("deskawake/en.html") &&
         e.includes("canonical esperado"),
     ),
   );
   assert.ok(
     result.errors.some(
       (e) =>
-        e.includes("deskawake/index.html") && e.includes("og:image dedicado"),
+        e.includes("deskawake.html") && e.includes("og:image dedicado"),
     ),
   );
 });

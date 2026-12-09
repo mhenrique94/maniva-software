@@ -14,13 +14,13 @@ const REQUIRED_FILES = [
 
 const DESKAWAKE_PAGES = [
   {
-    file: "deskawake/index.html",
+    file: "deskawake.html",
     lang: "pt-BR",
     canonical: `${SITE_URL}/deskawake`,
     ogImage: `${SITE_URL}/images/og-deskawake.png`,
   },
   {
-    file: "deskawake/en/index.html",
+    file: "deskawake/en.html",
     lang: "en",
     canonical: `${SITE_URL}/deskawake/en`,
     ogImage: `${SITE_URL}/images/og-deskawake-en.png`,

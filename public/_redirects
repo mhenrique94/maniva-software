@@ -1,4 +1,0 @@
-# Cloudflare Pages: servir a URL canônica sem barra com 200.
-# Sem isto, o Pages responde 308 de /deskawake para /deskawake/.
-/deskawake /deskawake/index.html 200
-/deskawake/en /deskawake/en/index.html 200
