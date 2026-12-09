@@ -42,7 +42,7 @@ test("DeskAwake pt-BR", () => {
   assert.equal(app.name, "DeskAwake");
   assert.equal(app.applicationCategory, "UtilitiesApplication");
   assert.equal(app.operatingSystem, "Linux");
-  assert.equal(app.softwareVersion, "0.2.0");
+  assert.equal(app.softwareVersion, "0.3.0");
   assert.equal(app.license, "https://opensource.org/license/mit");
   assert.equal(app.author.name, "Maniva Software");
   assert.equal(app.publisher.name, "Maniva Software");
