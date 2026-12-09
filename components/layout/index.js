@@ -21,10 +21,20 @@ export {
   company,
   quickLinks,
   connections,
+  resolveConnections,
   remoteLine,
   footerBaseline,
   footerLinkClasses,
 } from "./footer.js";
+export {
+  resolveShellLocale,
+  getShellCopy,
+  getShellWaHref,
+  isHomePath,
+  isDeskAwakePath,
+  deskAwakePath,
+  deskAwakeEnPath,
+} from "./shellI18n.ts";
 export {
   whatsappE164,
   whatsappDisplay,

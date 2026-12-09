@@ -4,6 +4,7 @@ import {
   company,
   quickLinks,
   connections,
+  resolveConnections,
   footerBaseline,
   remoteLine,
   footerLinkClasses,
@@ -17,21 +18,58 @@ test("company: marca, razão social e CNPJ corretos", () => {
   assert.equal(company.email, "contato@manivasoftware.com.br");
 });
 
-test("quickLinks: navegação exceto Início", () => {
+test("quickLinks: navegação exceto Início, sem duplicar DeskAwake", () => {
   assert.deepEqual(
     quickLinks().map((l) => l.id),
     ["solucoes", "helpmed", "metodo"],
   );
+  assert.deepEqual(
+    quickLinks().map((l) => l.href),
+    ["#solucoes", "#helpmed", "#metodo"],
+  );
+  assert.ok(quickLinks().every((l) => l.active === false));
 });
 
-test("connections: HelpMed e LinkedIn externos", () => {
+test("quickLinks prefixa âncoras fora de / e localiza em inglês", () => {
+  assert.deepEqual(
+    quickLinks({ pathname: "/deskawake" }).map((l) => l.href),
+    ["/#solucoes", "/#helpmed", "/#metodo"],
+  );
+  assert.deepEqual(
+    quickLinks({ pathname: "/deskawake/en", locale: "en" }).map((l) => l.label),
+    ["Solutions", "HelpMed", "How we work"],
+  );
+});
+
+test("connections: HelpMed, DeskAwake interno e LinkedIn externo", () => {
+  assert.deepEqual(
+    connections.map((c) => c.label),
+    ["HelpMed.app", "DeskAwake", "LinkedIn"],
+  );
   assert.equal(connections[0].href, "https://helpmed.app");
-  assert.ok(connections.every((c) => c.external));
+  assert.equal(connections[0].external, true);
+  assert.equal(connections[1].href, "/deskawake");
+  assert.equal(connections[1].external, false);
+  assert.equal(connections[2].external, true);
+});
+
+test("resolveConnections localiza descrições sem mudar links/flags", () => {
+  const pt = resolveConnections();
+  const en = resolveConnections({ locale: "en" });
+
+  assert.deepEqual(en.map((c) => c.href), pt.map((c) => c.href));
+  assert.deepEqual(en.map((c) => c.external), pt.map((c) => c.external));
+  assert.notEqual(en[0].description, pt[0].description);
+  assert.match(en[1].description, /DeskAwake/);
 });
 
 test("footerBaseline: copyright + tagline", () => {
   assert.match(footerBaseline(2026), /© 2026 Maniva Software/);
   assert.match(footerBaseline(2026), /raízes sólidas para crescer com propósito/);
+  assert.match(
+    footerBaseline(2026, "en"),
+    /solid roots to grow with purpose/,
+  );
 });
 
 test("linha de atendimento remoto", () => {

@@ -5,28 +5,30 @@
   três colunas (marca/legal, navegação, conexões) e base legal. O CNPJ e a
   razão social vivem aqui (CONTEXT.md), não como local de atendimento.
   `id="contato"` é o alvo do IntersectionObserver da barra mobile.
+  Em `/deskawake/en`, textos e wa.me em inglês; DeskAwake é link interno
+  (sem target/rel nem seta externa).
 -->
 <template>
   <footer id="contato" class="maniva-footer">
     <Container>
       <div class="maniva-footer__close">
         <Typography type="heading" level="2" tone="on-dark">
-          Vamos tirar seu projeto do papel?
+          {{ copy.footerCloseTitle }}
         </Typography>
         <p class="maniva-footer__close-line">
-          Conte o que você precisa. A conversa começa no WhatsApp.
+          {{ copy.footerCloseLine }}
         </p>
         <div class="maniva-footer__close-actions">
           <Button
             as="a"
-            :href="ctaLink('close')"
+            :href="closeHref"
             variant="inverse"
             leading-icon="whatsapp"
             target="_blank"
             rel="noopener"
             @click="trackCta('footer_cta', 'all')"
           >
-            Falar no WhatsApp
+            {{ copy.headerCtaLabel }}
           </Button>
           <a class="maniva-footer__email" :href="`mailto:${company.email}`">
             {{ company.email }}
@@ -47,7 +49,7 @@
           <p class="maniva-footer__legal">CNPJ: {{ company.cnpj }}</p>
           <ul class="maniva-footer__contact">
             <li>
-              <a :href="waLink()" target="_blank" rel="noopener" :class="footerLinkClasses">
+              <a :href="waHref" target="_blank" rel="noopener" :class="footerLinkClasses">
                 <Icon name="whatsapp" :size="16" aria-hidden="true" />
                 {{ company.whatsapp }}
               </a>
@@ -62,7 +64,7 @@
         </div>
 
         <div class="maniva-footer__col">
-          <h3 class="maniva-footer__title">Navegação</h3>
+          <h3 class="maniva-footer__title">{{ copy.footerNavTitle }}</h3>
           <ul class="maniva-footer__links">
             <li v-for="link in quick" :key="link.id">
               <a :href="link.href" :class="footerLinkClasses">{{ link.label }}</a>
@@ -71,18 +73,23 @@
         </div>
 
         <div class="maniva-footer__col">
-          <h3 class="maniva-footer__title">Conexões</h3>
+          <h3 class="maniva-footer__title">{{ copy.footerConnectionsTitle }}</h3>
           <ul class="maniva-footer__links">
-            <li v-for="conn in connections" :key="conn.href">
+            <li v-for="conn in resolvedConnections" :key="conn.href">
               <a
                 :href="conn.href"
-                target="_blank"
-                rel="noopener"
+                :target="conn.external ? '_blank' : null"
+                :rel="conn.external ? 'noopener' : null"
                 :title="conn.description"
                 :class="footerLinkClasses"
               >
                 {{ conn.label }}
-                <Icon name="arrow-up-right" :size="14" aria-hidden="true" />
+                <Icon
+                  v-if="conn.external"
+                  name="arrow-up-right"
+                  :size="14"
+                  aria-hidden="true"
+                />
               </a>
             </li>
           </ul>
@@ -91,29 +98,52 @@
 
       <div class="maniva-footer__base">
         <p>{{ baseline }}</p>
-        <p>{{ remoteLine }}</p>
+        <p>{{ copy.remoteLine }}</p>
       </div>
     </Container>
   </footer>
 </template>
 
 <script lang="ts" setup>
+import { computed } from "vue";
+import { usePageContext } from "vike-vue/usePageContext";
 import { Icon, Typography, Button } from "@ui";
 import Container from "@layout/Container.vue";
 import LogoMark from "@layout/LogoMark.vue";
 import {
   company,
-  connections,
   footerBaseline,
   footerLinkClasses,
   quickLinks,
-  remoteLine,
+  resolveConnections,
 } from "@layout/footer.js";
 import { waLink } from "@layout/whatsapp.js";
 import { ctaLink, trackCta } from "@util/ctaActions";
+import {
+  getShellCopy,
+  getShellWaHref,
+  resolveShellLocale,
+} from "./shellI18n.ts";
 
-const quick = quickLinks();
-const baseline = footerBaseline();
+const pageContext = usePageContext();
+const pathname = computed(() => pageContext?.urlPathname ?? "/");
+const locale = computed(() => resolveShellLocale(pathname.value));
+const copy = computed(() => getShellCopy(locale.value));
+
+const quick = computed(() =>
+  quickLinks({ pathname: pathname.value, locale: locale.value }),
+);
+const resolvedConnections = computed(() =>
+  resolveConnections({ locale: locale.value }),
+);
+const closeHref = computed(() =>
+  getShellWaHref(locale.value, ctaLink("close")),
+);
+const waHref = computed(() => getShellWaHref(locale.value, waLink()));
+
+const baseline = computed(() =>
+  footerBaseline(new Date().getFullYear(), locale.value),
+);
 </script>
 
 <style scoped>

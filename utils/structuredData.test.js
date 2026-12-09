@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
+  getDeskAwakeSchema,
   getHelpMedSchema,
   getOrganizationSchema,
   getWebSiteSchema,
@@ -33,4 +34,27 @@ test("WebSite", () => {
   assert.equal(site.name, "Maniva Software");
   assert.equal(site.url, "https://manivasoftware.com.br");
   assert.equal(site.inLanguage, "pt-BR");
+});
+
+test("DeskAwake pt-BR", () => {
+  const app = getDeskAwakeSchema("pt-BR");
+  assert.equal(app["@type"], "SoftwareApplication");
+  assert.equal(app.name, "DeskAwake");
+  assert.equal(app.applicationCategory, "UtilitiesApplication");
+  assert.equal(app.operatingSystem, "Linux");
+  assert.equal(app.softwareVersion, "0.2.0");
+  assert.equal(app.license, "https://opensource.org/license/mit");
+  assert.equal(app.author.name, "Maniva Software");
+  assert.equal(app.publisher.name, "Maniva Software");
+  assert.equal(app.url, "https://manivasoftware.com.br/deskawake");
+  assert.equal(app.inLanguage, "pt-BR");
+  assert.ok(app.description.length > 40);
+});
+
+test("DeskAwake en", () => {
+  const app = getDeskAwakeSchema("en");
+  assert.equal(app.url, "https://manivasoftware.com.br/deskawake/en");
+  assert.equal(app.inLanguage, "en");
+  const pt = getDeskAwakeSchema("pt-BR");
+  assert.notEqual(app.description, pt.description);
 });

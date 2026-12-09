@@ -5,13 +5,14 @@
     - Main com o conteúdo da página (slot do vike).
     - Footer institucional (fechamento + rodapé).
     - Barra de ação mobile (CTA fixo no phone).
+  - Skip link localizado (`Pular para o conteúdo` / `Skip to content`).
 
   O scroll suave e a tipografia base vivem aqui. O `scroll-margin-top` das
   seções está em `Section.vue` (scoped), usando `--maniva-header-height`.
 -->
 
 <template>
-  <a class="maniva-skip" href="#conteudo">Pular para o conteúdo</a>
+  <a class="maniva-skip" href="#conteudo">{{ skipLabel }}</a>
   <Header />
   <main id="conteudo" class="maniva-main" tabindex="-1">
     <slot />
@@ -24,10 +25,17 @@
 </template>
 
 <script setup lang="ts">
-import { Header, Footer, MobileActionBar } from "@layout";
+import { computed } from "vue";
+import { usePageContext } from "vike-vue/usePageContext";
+import { Header, Footer, MobileActionBar, getShellCopy, resolveShellLocale } from "@layout";
 import "../assets/css/fonts.css";
 import "@fontsource/figtree/latin-400.css";
 import "@fontsource/figtree/latin-500.css";
+
+const pageContext = usePageContext();
+const skipLabel = computed(() =>
+  getShellCopy(resolveShellLocale(pageContext?.urlPathname)).skipToContent,
+);
 </script>
 
 <style>

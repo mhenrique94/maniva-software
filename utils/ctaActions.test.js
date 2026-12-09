@@ -1,6 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { ctaLink, ctaMessages, trackCta } from "./ctaActions.js";
+import {
+  ctaLink,
+  ctaMessages,
+  trackCta,
+  trackDownload,
+} from "./ctaActions.js";
 
 test("mensagens canônicas por CTA", () => {
   assert.deepEqual(Object.keys(ctaMessages), [
@@ -64,5 +69,36 @@ test("trackCta funciona em SSR (sem window)", () => {
   } finally {
     globalThis.window = originalWindow;
     console.log = originalLog;
+  }
+});
+
+test("trackDownload envia evento GA4 sem bloquear", () => {
+  const originalWindow = globalThis.window;
+  const events = [];
+  try {
+    globalThis.window = {
+      gtag: (...args) => events.push(args),
+    };
+    assert.doesNotThrow(() => trackDownload("deb", "pt-BR", "0.2.0"));
+    assert.equal(events.length, 1);
+    assert.deepEqual(events[0], [
+      "event",
+      "download_click",
+      { channel: "deb", locale: "pt-BR", version: "0.2.0" },
+    ]);
+  } finally {
+    globalThis.window = originalWindow;
+  }
+});
+
+test("trackDownload ignora SSR e ausência de gtag", () => {
+  const originalWindow = globalThis.window;
+  try {
+    globalThis.window = undefined;
+    assert.doesNotThrow(() => trackDownload("deb", "pt-BR", "0.2.0"));
+    globalThis.window = {};
+    assert.doesNotThrow(() => trackDownload("deb", "en", "0.2.0"));
+  } finally {
+    globalThis.window = originalWindow;
   }
 });
