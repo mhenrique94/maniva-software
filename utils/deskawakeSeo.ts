@@ -5,13 +5,19 @@
  * (`pt-BR`, `en`, `x-default`), o `og:locale` e a imagem Open Graph dedicada.
  */
 
-import { deskawakeConfig, siteUrl, type DeskAwakeLocale } from "../data/deskawake.ts";
+import {
+  type DeskAwakeLocale,
+  deskawakeConfig,
+  siteUrl,
+} from "../data/deskawake.ts";
 import { deskawakeMessages } from "../data/deskawake-i18n.ts";
+import { deskawakePaths } from "./deskawakeRoutes.ts";
 
-const paths: Record<DeskAwakeLocale, string> = {
-  "pt-BR": "/deskawake",
-  en: "/deskawake/en",
-};
+export {
+  deskawakePaths,
+  isDeskAwakePath,
+  resolveDeskAwakeLocale,
+} from "./deskawakeRoutes.ts";
 
 export interface DeskAwakeSeo {
   locale: DeskAwakeLocale;
@@ -28,14 +34,9 @@ export interface DeskAwakeSeo {
   description: string;
 }
 
-export function resolveDeskAwakeLocale(urlPathname?: string): DeskAwakeLocale {
-  const pathname = (urlPathname ?? "/").split(/[?#]/)[0].replace(/\/+$/, "");
-  return pathname === paths.en ? "en" : "pt-BR";
-}
-
 export function getDeskAwakeSeo(locale: DeskAwakeLocale): DeskAwakeSeo {
   const messages = deskawakeMessages[locale];
-  const canonicalUrl = `${siteUrl}${paths[locale]}`;
+  const canonicalUrl = `${siteUrl}${deskawakePaths[locale]}`;
 
   return {
     locale,
@@ -45,11 +46,31 @@ export function getDeskAwakeSeo(locale: DeskAwakeLocale): DeskAwakeSeo {
     ogLocale: locale === "pt-BR" ? "pt_BR" : "en_US",
     ogLocaleAlternate: locale === "pt-BR" ? "en_US" : "pt_BR",
     alternates: [
-      { hreflang: "pt-BR", href: `${siteUrl}${paths["pt-BR"]}` },
-      { hreflang: "en", href: `${siteUrl}${paths.en}` },
-      { hreflang: "x-default", href: `${siteUrl}${paths["pt-BR"]}` },
+      { hreflang: "pt-BR", href: `${siteUrl}${deskawakePaths["pt-BR"]}` },
+      { hreflang: "en", href: `${siteUrl}${deskawakePaths.en}` },
+      { hreflang: "x-default", href: `${siteUrl}${deskawakePaths["pt-BR"]}` },
     ],
     title: messages.seo.title,
     description: messages.seo.description,
+  };
+}
+
+export interface DeskAwakePageMeta {
+  lang: DeskAwakeSeo["htmlLang"];
+  title: string;
+  description: string;
+  image: string;
+}
+
+/** Config do Vike (lang/title/description/image) derivada do SEO do locale. */
+export function getDeskAwakePageMeta(
+  locale: DeskAwakeLocale,
+): DeskAwakePageMeta {
+  const seo = getDeskAwakeSeo(locale);
+  return {
+    lang: seo.htmlLang,
+    title: seo.title,
+    description: seo.description,
+    image: seo.ogImage,
   };
 }

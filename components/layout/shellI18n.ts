@@ -7,12 +7,17 @@
  */
 
 import type { DeskAwakeLocale } from "../../data/deskawake.ts";
+import {
+  deskawakePaths,
+  isDeskAwakePath as isDeskAwakeRoute,
+  resolveDeskAwakeLocale,
+} from "../../utils/deskawakeRoutes.ts";
 // @ts-expect-error — módulo JS puro, testado com `node --test`
 import { defaultMessage, waLink } from "./whatsapp.js";
 
 /** Rotas do produto reutilizadas pelo shell. */
-export const deskAwakePath = "/deskawake";
-export const deskAwakeEnPath = "/deskawake/en";
+export const deskAwakePath = deskawakePaths["pt-BR"];
+export const deskAwakeEnPath = deskawakePaths.en;
 
 export interface ShellCopy {
   skipToContent: string;
@@ -41,8 +46,7 @@ const shellCopy: Record<DeskAwakeLocale, ShellCopy> = {
     footerCloseLine: "Conte o que você precisa. A conversa começa no WhatsApp.",
     footerNavTitle: "Navegação",
     footerConnectionsTitle: "Conexões",
-    footerTagline:
-      "Sistemas com raízes sólidas para crescer com propósito.",
+    footerTagline: "Sistemas com raízes sólidas para crescer com propósito.",
     remoteLine: "Atendimento remoto em todo o Brasil.",
     primaryNavLabel: "Navegação principal",
     mobileMenuLabel: "Menu de navegação",
@@ -87,8 +91,7 @@ const shellCopy: Record<DeskAwakeLocale, ShellCopy> = {
     },
     connectionDescriptions: {
       helpmed: "AI platform for medical literature research and synthesis",
-      deskawake:
-        "DeskAwake page, Maniva Software's open-source Linux utility",
+      deskawake: "DeskAwake page, Maniva Software's open-source Linux utility",
       linkedin: "Maniva Software on LinkedIn",
     },
   },
@@ -103,8 +106,7 @@ export function normalizeShellPathname(pathname?: string): string {
 }
 
 export function resolveShellLocale(pathname?: string): DeskAwakeLocale {
-  const path = normalizeShellPathname(pathname);
-  return path === deskAwakeEnPath ? "en" : "pt-BR";
+  return resolveDeskAwakeLocale(pathname);
 }
 
 export function isHomePath(pathname?: string): boolean {
@@ -112,8 +114,7 @@ export function isHomePath(pathname?: string): boolean {
 }
 
 export function isDeskAwakePath(pathname?: string): boolean {
-  const path = normalizeShellPathname(pathname);
-  return path === deskAwakePath || path === deskAwakeEnPath;
+  return isDeskAwakeRoute(pathname);
 }
 
 export function getShellCopy(locale: DeskAwakeLocale): ShellCopy {
@@ -128,7 +129,5 @@ export function getShellWaHref(
   locale: DeskAwakeLocale,
   baseHrefPt: string,
 ): string {
-  return locale === "en"
-    ? waLink(getShellCopy(locale).waMessage)
-    : baseHrefPt;
+  return locale === "en" ? waLink(getShellCopy(locale).waMessage) : baseHrefPt;
 }

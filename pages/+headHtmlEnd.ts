@@ -1,4 +1,9 @@
 import {
+  isDeskAwakePath,
+  resolveDeskAwakeLocale,
+} from "../utils/deskawakeSeo.ts";
+import {
+  getDeskAwakeSchema,
   getHelpMedSchema,
   getOrganizationSchema,
   getWebSiteSchema,
@@ -36,7 +41,8 @@ window.addEventListener("load", function () {
  * - a classe `mo-js` que liga o word-highlight do statement (o CSS sem ela é
  *   o fallback sem JS, com todas as palavras em tinta cheia);
  * - o snippet do GA4 (carregamento do gtag adiado para o `load`);
- * - o JSON-LD da organização, do site e — na home — do HelpMed.
+ * - o JSON-LD da organização, do site e — na home — do HelpMed; nas rotas do
+ *   DeskAwake, o `SoftwareApplication` do produto no idioma da rota.
  *
  * `v-html`/`v-text` dentro de `<script>` não sobrevive ao SSR do Vue, por isso
  * o raw HTML aqui em vez de componente.
@@ -50,6 +56,13 @@ export function headHtmlEnd(pageContext: { urlPathname?: string }): string {
   ];
   if (pageContext?.urlPathname === "/") {
     parts.push(jsonLd(getHelpMedSchema()));
+  }
+  if (isDeskAwakePath(pageContext?.urlPathname)) {
+    parts.push(
+      jsonLd(
+        getDeskAwakeSchema(resolveDeskAwakeLocale(pageContext?.urlPathname)),
+      ),
+    );
   }
   return parts.join("\n");
 }

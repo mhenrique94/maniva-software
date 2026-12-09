@@ -1,7 +1,12 @@
-import test from "node:test";
 import assert from "node:assert/strict";
+import test from "node:test";
 import { deskawakeMessages } from "../data/deskawake-i18n.ts";
-import { getDeskAwakeSeo, resolveDeskAwakeLocale } from "./deskawakeSeo.ts";
+import {
+  getDeskAwakePageMeta,
+  getDeskAwakeSeo,
+  isDeskAwakePath,
+  resolveDeskAwakeLocale,
+} from "./deskawakeSeo.ts";
 
 const site = "https://manivasoftware.com.br";
 
@@ -46,4 +51,34 @@ test("SEO en tem canonical, hreflang e OG dedicado", () => {
   ]);
   assert.equal(seo.title, deskawakeMessages.en.seo.title);
   assert.equal(seo.description, deskawakeMessages.en.seo.description);
+});
+
+test("isDeskAwakePath reconhece apenas as duas rotas do produto", () => {
+  assert.equal(isDeskAwakePath("/deskawake"), true);
+  assert.equal(isDeskAwakePath("/deskawake/"), true);
+  assert.equal(isDeskAwakePath("/deskawake?utm=1"), true);
+  assert.equal(isDeskAwakePath("/deskawake/en"), true);
+  assert.equal(isDeskAwakePath("/deskawake/en/"), true);
+  assert.equal(isDeskAwakePath("/deskawake/en#top"), true);
+  assert.equal(isDeskAwakePath("/"), false);
+  assert.equal(isDeskAwakePath(undefined), false);
+  assert.equal(isDeskAwakePath("/404.html"), false);
+  assert.equal(isDeskAwakePath("/deskawake/en/extra"), false);
+  assert.equal(isDeskAwakePath("/deskawake2"), false);
+});
+
+test("getDeskAwakePageMeta alimenta o config do Vike por locale", () => {
+  const pt = getDeskAwakePageMeta("pt-BR");
+  assert.deepEqual(pt, {
+    lang: "pt-BR",
+    title: deskawakeMessages["pt-BR"].seo.title,
+    description: deskawakeMessages["pt-BR"].seo.description,
+    image: `${site}/images/og-deskawake.png`,
+  });
+
+  const en = getDeskAwakePageMeta("en");
+  assert.equal(en.lang, "en");
+  assert.equal(en.title, deskawakeMessages.en.seo.title);
+  assert.equal(en.image, `${site}/images/og-deskawake-en.png`);
+  assert.notEqual(en.title, pt.title);
 });
