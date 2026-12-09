@@ -2,16 +2,17 @@
   Header.vue — navegação "Raiz Firme".
 
   Header fixo de 72px sobre papel, fio inferior de 1px, marca com símbolo
-  "Corte" + wordmark. Quatro links com scroll spy via IntersectionObserver
-  (composable `useScrollSpy`), CTA de WhatsApp no desktop e menu full-screen
-  no phone (aria-expanded/aria-controls, Esc, foco no primeiro link e retorno
-  ao burger). Sem blur e sem sombra.
+  "Corte" + wordmark. Quatro links da home + DeskAwake, com scroll spy via
+  IntersectionObserver apenas em `/`; CTA de WhatsApp no desktop e menu
+  full-screen no phone (aria-expanded/aria-controls, Esc, foco no primeiro
+  link e retorno ao burger). Em `/deskawake/en`, rótulos e wa.me em inglês.
+  Sem blur e sem sombra.
 -->
 <template>
   <header class="maniva-header">
     <div class="maniva-header__inner">
       <a
-        href="#inicio"
+        :href="brandHref"
         class="maniva-brand"
         @click="onAnchor"
       >
@@ -22,14 +23,14 @@
         </span>
       </a>
 
-      <nav class="maniva-nav" aria-label="Navegação principal">
+      <nav class="maniva-nav" :aria-label="copy.primaryNavLabel">
         <ul>
           <li v-for="item in resolvedNav" :key="item.id">
             <a
               :href="item.href"
               class="maniva-nav__link"
               :class="{ 'maniva-nav__link--active': item.active }"
-              :aria-current="ariaCurrentId === item.id ? 'location' : null"
+              :aria-current="currentNavId === item.id ? currentNavValue : null"
               @click="onAnchor"
             >
               {{ item.label }}
@@ -49,7 +50,7 @@
         class="maniva-header__cta"
         @click="trackCta('header_cta', 'all')"
       >
-        {{ headerCta.label }}
+        {{ copy.headerCtaLabel }}
       </Button>
 
       <button
@@ -58,7 +59,7 @@
         class="maniva-burger"
         :aria-expanded="menuOpen ? 'true' : 'false'"
         aria-controls="maniva-menu-panel"
-        :aria-label="menuOpen ? 'Fechar menu' : 'Abrir menu'"
+        :aria-label="menuOpen ? copy.closeMenuLabel : copy.openMenuLabel"
         @click="toggleMenu"
       >
         <span class="maniva-burger__bar" aria-hidden="true" />
@@ -68,13 +69,13 @@
 
     <Transition name="maniva-menu">
       <div v-if="menuOpen" id="maniva-menu-panel" ref="menuRef" class="maniva-menu-panel">
-        <nav class="maniva-menu-panel__nav" aria-label="Menu de navegação">
+        <nav class="maniva-menu-panel__nav" :aria-label="copy.mobileMenuLabel">
           <a
             v-for="item in resolvedNav"
             :key="item.id"
             :href="item.href"
             class="maniva-menu-panel__link"
-            :aria-current="ariaCurrentId === item.id ? 'location' : null"
+            :aria-current="currentNavId === item.id ? currentNavValue : null"
             @click="onAnchor"
           >
             {{ item.label }}
@@ -91,7 +92,7 @@
             rel="noopener"
             @click="trackCta('header_cta', 'all')"
           >
-            {{ headerCta.label }}
+            {{ copy.headerCtaLabel }}
           </Button>
           <a class="maniva-menu-panel__email" :href="`mailto:${company.email}`">
             {{ company.email }}
@@ -103,7 +104,8 @@
 </template>
 
 <script lang="ts" setup>
-import { computed, nextTick, onMounted, onUnmounted, ref } from "vue";
+import { computed, nextTick, onMounted, onUnmounted, ref, watch } from "vue";
+import { usePageContext } from "vike-vue/usePageContext";
 import { Button } from "@ui";
 import LogoMark from "@layout/LogoMark.vue";
 import { company } from "@layout/footer.js";
@@ -113,15 +115,32 @@ import { ctaLink, trackCta } from "@util/ctaActions";
 import { anchorIdOf } from "@util/scroll.js";
 import { DEFAULT_HEADER_HEIGHT } from "../../composables/scrollSpyLogic.js";
 import { useScrollSpy } from "../../composables/useScrollSpy.ts";
+import {
+  getShellCopy,
+  getShellWaHref,
+  isDeskAwakePath,
+  isHomePath,
+  resolveShellLocale,
+} from "./shellI18n.ts";
+
+const pageContext = usePageContext();
+const pathname = computed(() => pageContext?.urlPathname ?? "/");
+const locale = computed(() => resolveShellLocale(pathname.value));
+const copy = computed(() => getShellCopy(locale.value));
+const onHome = computed(() => isHomePath(pathname.value));
+const onDeskAwake = computed(() => isDeskAwakePath(pathname.value));
+const brandHref = computed(() => (onHome.value ? "#inicio" : "/"));
 
 /* Posição de rolagem: só alimenta o estado visual do header. */
 const menuOpen = ref(false);
 const burgerRef = ref<HTMLButtonElement | null>(null);
 const menuRef = ref<HTMLElement | null>(null);
-/** `aria-current="location"` só após clique (sem ruído em scroll passivo). */
+/** `aria-current` de clique só após ação (sem ruído em scroll passivo). */
 const ariaCurrentId = ref<string | null>(null);
 
-const ctaHref = waLink(headerCta.message);
+const ctaHref = computed(() =>
+  getShellWaHref(locale.value, waLink(headerCta.message)),
+);
 
 function headerHeight() {
   const el = document.querySelector(".maniva-header");
@@ -130,11 +149,22 @@ function headerHeight() {
 
 const { activeId, forceActive, release } = useScrollSpy(spyTargets(navLinks), {
   headerHeight,
+  enabled: onHome,
 });
 
 const resolvedNav = computed(() =>
-  resolveNav({ links: navLinks, currentId: activeId.value }),
+  resolveNav({
+    links: navLinks,
+    currentId: activeId.value,
+    pathname: pathname.value,
+    locale: locale.value,
+  }),
 );
+
+const currentNavId = computed(() =>
+  onDeskAwake.value ? "deskawake" : ariaCurrentId.value,
+);
+const currentNavValue = computed(() => (onDeskAwake.value ? "page" : "location"));
 
 const SCROLL_END_FALLBACK_MS = 3000;
 
@@ -267,6 +297,11 @@ onUnmounted(() => {
     document.removeEventListener("keydown", onGlobalKey);
   }
   if (abortFocus) abortFocus.abort();
+});
+
+/* Navegação client-side: fecha o menu full-screen ao trocar de rota. */
+watch(pathname, () => {
+  if (menuOpen.value) void closeMenu();
 });
 </script>
 

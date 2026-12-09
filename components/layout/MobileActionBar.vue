@@ -3,7 +3,8 @@
 
   Aparece quando o CTA primário do hero sai da viewport e some quando o
   rodapé (`#contato`) está visível. Só existe abaixo de 1024px; respeita
-  safe-area e fica abaixo do header no empilhamento.
+  safe-area e fica abaixo do header no empilhamento. Reavalia os alvos a
+  cada troca de rota (client-side), permanecendo oculta em `/deskawake*`.
 -->
 <template>
   <div v-if="visible" class="maniva-actionbar">
@@ -23,9 +24,14 @@
 </template>
 
 <script lang="ts" setup>
-import { computed, onMounted, onUnmounted, ref } from "vue";
+import { computed, onMounted, onUnmounted, ref, watch } from "vue";
+import { usePageContext } from "vike-vue/usePageContext";
 import { Button } from "@ui";
 import { ctaLink, trackCta } from "@util/ctaActions";
+import { isDeskAwakePath } from "./shellI18n.ts";
+
+const pageContext = usePageContext();
+const pathname = computed(() => pageContext?.urlPathname ?? "/");
 
 /** Sem hero CTA (outras páginas) a barra fica oculta. */
 const heroCtaVisible = ref(true);
@@ -39,11 +45,24 @@ const visible = computed(
 let heroObserver: IntersectionObserver | null = null;
 let contactObserver: IntersectionObserver | null = null;
 
-onMounted(() => {
+function disconnect(): void {
+  heroObserver?.disconnect();
+  contactObserver?.disconnect();
+  heroObserver = null;
+  contactObserver = null;
+}
+
+function observe(): void {
+  disconnect();
+  heroCtaVisible.value = true;
+  contactVisible.value = false;
+
   if (typeof IntersectionObserver === "undefined") return;
 
   const heroCta = document.querySelector("[data-hero-cta]");
-  if (heroCta) {
+  const onDeskAwake = isDeskAwakePath(pathname.value);
+  hasHeroCta.value = !onDeskAwake && Boolean(heroCta);
+  if (!onDeskAwake && heroCta) {
     heroObserver = new IntersectionObserver(
       ([entry]) => {
         heroCtaVisible.value = entry.isIntersecting;
@@ -51,8 +70,6 @@ onMounted(() => {
       { threshold: 0 },
     );
     heroObserver.observe(heroCta);
-  } else {
-    hasHeroCta.value = false;
   }
 
   const contact = document.getElementById("contato");
@@ -65,12 +82,14 @@ onMounted(() => {
     );
     contactObserver.observe(contact);
   }
-});
+}
 
-onUnmounted(() => {
-  heroObserver?.disconnect();
-  contactObserver?.disconnect();
-});
+onMounted(observe);
+
+/* Navegação client-side troca o conteúdo: reavalia os alvos da rota nova. */
+watch(pathname, observe, { flush: "post" });
+
+onUnmounted(disconnect);
 </script>
 
 <style scoped>

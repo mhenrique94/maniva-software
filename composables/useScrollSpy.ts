@@ -7,7 +7,15 @@
  *
  * Estrutura do plano: docs/2026-09-14-scroll-spy-implementation-plan.md.
  */
-import { onMounted, onUnmounted, ref } from "vue";
+import {
+  computed,
+  onMounted,
+  onUnmounted,
+  ref,
+  toValue,
+  watch,
+  type MaybeRefOrGetter,
+} from "vue";
 import { useIntersectionObserver } from "@vueuse/core";
 // @ts-expect-error — módulo JS puro, testado com `node --test`
 import { pickActiveId, DEFAULT_HEADER_HEIGHT } from "./scrollSpyLogic.js";
@@ -15,6 +23,8 @@ import { pickActiveId, DEFAULT_HEADER_HEIGHT } from "./scrollSpyLogic.js";
 interface ScrollSpyOptions {
   headerHeight?: () => number;
   onBottomReached?: () => void;
+  /** Liga/desliga a observação por rota (reativo ou getter). */
+  enabled?: MaybeRefOrGetter<boolean>;
 }
 
 export function useScrollSpy(
@@ -22,6 +32,7 @@ export function useScrollSpy(
   options: ScrollSpyOptions = {},
 ) {
   const { headerHeight, onBottomReached } = options;
+  const enabled = computed(() => toValue(options.enabled ?? true));
 
   const activeId = ref<string | null>(null);
   const intersecting = new Set<string>();
@@ -47,10 +58,14 @@ export function useScrollSpy(
 
   function stopAll(): void {
     for (const stop of stops) stop();
+    stops.length = 0;
     intersecting.clear();
   }
 
   function observeAll(): void {
+    stopAll();
+    if (!enabled.value) return;
+
     sectionIds.forEach((id) => {
       const el = document.getElementById(id);
       if (!el) return;
@@ -104,8 +119,30 @@ export function useScrollSpy(
 
   // Observação começa em onMounted: os elementos das seções ainda não
   // existem no DOM durante o setup do Header (que monta antes delas).
-  if (typeof onMounted === "function") onMounted(() => observeAll());
-  if (typeof onUnmounted === "function") onUnmounted(stopAll);
+  let stopEnabledWatch: (() => void) | null = null;
+
+  onMounted(() => {
+    observeAll();
+    // Fora de `/`, desconecta os observers; ao voltar, reconecta depois que
+    // o DOM da home foi atualizado.
+    stopEnabledWatch = watch(
+      enabled,
+      (isEnabled) => {
+        if (isEnabled) {
+          observeAll();
+        } else {
+          stopAll();
+          activeId.value = null;
+        }
+      },
+      { flush: "post" },
+    );
+  });
+
+  onUnmounted(() => {
+    stopEnabledWatch?.();
+    stopAll();
+  });
 
   return { activeId, forceActive, release } as const;
 }
