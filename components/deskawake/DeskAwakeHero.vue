@@ -17,6 +17,7 @@
               hreflang="pt-BR"
               lang="pt-BR"
               :aria-current="isPt ? 'page' : null"
+              @click="rememberDeskAwakeLocale('pt-BR')"
             >
               PT
             </a>
@@ -26,6 +27,7 @@
               hreflang="en"
               lang="en"
               :aria-current="isPt ? null : 'page'"
+              @click="rememberDeskAwakeLocale('en')"
             >
               EN
             </a>
@@ -79,6 +81,7 @@ import { Button, Section, Typography } from "@ui";
 import { trackDownload } from "@util/ctaActions.js";
 import { computed } from "vue";
 import { deskawakeConfig } from "../../data/deskawake.ts";
+import { rememberDeskAwakeLocale } from "../../utils/deskawakeLanguage.ts";
 import DeskAwakeStage from "./DeskAwakeStage.vue";
 import { resolveDeskAwakeMessages } from "./messages.ts";
 
