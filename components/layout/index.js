@@ -32,6 +32,8 @@ export {
   getShellWaHref,
   isHomePath,
   isDeskAwakePath,
+  deskAwakePath,
+  deskAwakeEnPath,
 } from "./shellI18n.ts";
 export {
   whatsappE164,
