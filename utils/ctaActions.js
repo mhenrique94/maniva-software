@@ -41,4 +41,18 @@ export function trackCta(key, segment) {
   trackCTA(key, segment);
 }
 
-export default { ctaMessages, ctaLink, trackCta };
+/**
+ * Registra o clique em um canal de download (GA4). Não bloqueia o link e
+ * ignora silenciosamente SSR ou ausência de `window.gtag`.
+ * @param {string} channel
+ * @param {string} locale
+ * @param {string} version
+ */
+export function trackDownload(channel, locale, version) {
+  if (typeof window === "undefined" || typeof window.gtag !== "function") {
+    return;
+  }
+  window.gtag("event", "download_click", { channel, locale, version });
+}
+
+export default { ctaMessages, ctaLink, trackCta, trackDownload };

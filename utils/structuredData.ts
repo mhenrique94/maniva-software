@@ -2,10 +2,17 @@
  * Structured data (JSON-LD) da Maniva Software.
  *
  * `Organization` descreve a empresa (marca, razão social, CNPJ, atuação
- * remota no Brasil); `SoftwareApplication` descreve o HelpMed como produto
- * próprio; `WebSite` descreve a landing. Não há `FAQPage`: não existe FAQ
- * visível na página.
+ * remota no Brasil); `SoftwareApplication` descreve o HelpMed e o DeskAwake
+ * como produtos próprios; `WebSite` descreve a landing. Não há `FAQPage`:
+ * não existe FAQ visível na página.
  */
+
+import {
+  deskawakeConfig,
+  type DeskAwakeLocale,
+} from "../data/deskawake.ts";
+import { deskawakeMessages } from "../data/deskawake-i18n.ts";
+import { getDeskAwakeSeo } from "./deskawakeSeo.ts";
 
 export const getOrganizationSchema = () => ({
   "@context": "https://schema.org",
@@ -46,3 +53,30 @@ export const getWebSiteSchema = () => ({
   url: "https://manivasoftware.com.br",
   inLanguage: "pt-BR",
 });
+
+export const getDeskAwakeSchema = (
+  locale: DeskAwakeLocale,
+): Record<string, unknown> => {
+  const seo = getDeskAwakeSeo(locale);
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: "DeskAwake",
+    applicationCategory: "UtilitiesApplication",
+    operatingSystem: "Linux",
+    softwareVersion: deskawakeConfig.release.version,
+    license: "https://opensource.org/license/mit",
+    description: deskawakeMessages[locale].seo.schemaDescription,
+    author: {
+      "@type": "Organization",
+      name: "Maniva Software",
+    },
+    publisher: {
+      "@type": "Organization",
+      name: "Maniva Software",
+    },
+    url: seo.canonicalUrl,
+    inLanguage: locale,
+  };
+};
