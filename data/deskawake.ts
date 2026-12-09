@@ -2,7 +2,7 @@
  * Configuração central do DeskAwake.
  *
  * Fonte única de versão, links de release, canais de loja, paleta do widget
- * e capturas reais. Os links derivam da tag `v0.2.0`; Flathub e KDE Store
+ * e capturas reais. Os links derivam da tag `v0.3.0`; Flathub e KDE Store
  * ficam ocultos enquanto a URL for `null`.
  */
 
@@ -78,7 +78,7 @@ export interface DeskAwakeConfig {
 
 const siteUrl = "https://manivasoftware.com.br";
 const repoUrl = "https://github.com/mhenrique94/deskawake";
-const version = "0.2.0";
+const version = "0.3.0";
 const releaseUrls = buildReleaseUrls({ repoUrl, version });
 
 export { siteUrl };

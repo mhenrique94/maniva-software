@@ -10,17 +10,17 @@ test("config do .deb aponta para o arquivo e o comando apt reais", () => {
     channels.deb.command,
     `sudo apt install ./${release.debFilename}`,
   );
-  assert.equal(release.debFilename, "deskawake_0.2.0_all.deb");
+  assert.equal(release.debFilename, "deskawake_0.3.0_all.deb");
 });
 
-test("release deriva os links da tag v0.2.0", () => {
+test("release deriva os links da tag v0.3.0", () => {
   const { release } = deskawakeConfig;
-  assert.equal(release.version, "0.2.0");
+  assert.equal(release.version, "0.3.0");
   assert.equal(release.license, "MIT");
   assert.equal(release.appId, "br.com.manivasoftware.DeskAwake");
-  assert.match(release.debDownloadUrl, /releases\/download\/v0\.2\.0\//);
-  assert.match(release.checksumsUrl, /releases\/download\/v0\.2\.0\/SHA256SUMS$/);
-  assert.match(release.installScriptUrl, /blob\/v0\.2\.0\/install\.sh$/);
+  assert.match(release.debDownloadUrl, /releases\/download\/v0\.3\.0\//);
+  assert.match(release.checksumsUrl, /releases\/download\/v0\.3\.0\/SHA256SUMS$/);
+  assert.match(release.installScriptUrl, /blob\/v0\.3\.0\/install\.sh$/);
 });
 
 test("lojas não publicadas continuam ocultas", () => {
