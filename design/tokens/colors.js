@@ -36,6 +36,32 @@ export const colors = {
   "clay-dark": "#7A3E2A",
   /** Texto sobre tinta. */
   bone: "#F4F0E6",
+  /** Copa — fundo do Header do Arco Botânico F3. */
+  canopy: "#E4EFE6",
+  /** Copa — fundo do menu aberto (dropdown e menu mobile). */
+  "canopy-panel": "#F3F7F4",
+  /** Copa — fios da barra, do dropdown e do menu mobile. */
+  "canopy-line": "#C3D4C7",
+  /** Copa — texto secundário sobre a copa. */
+  "canopy-muted": "#415447",
+  /** Copa — ação principal e traço ativo do Header. */
+  "canopy-leaf": "#266D48",
+  /** Raiz — fundo do rodapé. */
+  root: "#30251F",
+  /** Raiz — fios do rodapé. */
+  "root-line": "#4F3E34",
+  /** Raiz — texto secundário sobre o rodapé. */
+  "root-muted": "#D4C8BE",
+  /** Raiz — destaque, hover e foco inverso sobre o rodapé. */
+  "root-leaf": "#A4D1B0",
+  /** Clínica Mineral C4 — fundo de `/helpmed`. */
+  mineral: "#F8F7F4",
+  /** Clínica Mineral C4 — superfície da faixa de produto. */
+  "mineral-surface": "#EDF1EE",
+  /** Clínica Mineral C4 — palco da captura no Hero. */
+  "mineral-stage": "#E7ECE8",
+  /** Clínica Mineral C4 — fios do palco e dos cards. */
+  "mineral-line": "#CBD5CE",
 };
 
 /** Aliases semânticos de papel (role) para uso direto no código. */

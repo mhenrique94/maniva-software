@@ -21,6 +21,17 @@ test("variante secondary: transparente com fio de tinta", () => {
   ]);
 });
 
+test("variante canopy: ação do Header F3 sobre a copa", () => {
+  assert.deepEqual(variants.canopy, [
+    "bg-canopy-leaf",
+    "text-bone",
+    "border",
+    "border-canopy-leaf",
+    "hover:bg-leaf",
+    "hover:border-leaf",
+  ]);
+});
+
 test("variante inverse: bone com texto ink para fundo escuro", () => {
   const inverse = buttonClasses({ variant: "inverse" });
   assert.ok(inverse.classes.includes("bg-bone"));

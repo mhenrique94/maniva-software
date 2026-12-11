@@ -49,7 +49,7 @@ const props = defineProps({
   target: { type: String, default: null },
   /** Rel do link quando `as="a"`. */
   rel: { type: String, default: null },
-  /** Variante semântica: primary | secondary | inverse. */
+  /** Variante semântica: primary | secondary | inverse | canopy. */
   variant: { type: String, default: "primary" },
   /** Tamanho: sm | base | lg. */
   size: { type: String, default: "base" },

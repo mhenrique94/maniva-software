@@ -13,6 +13,13 @@ test("variante surface: faixa paper-2", () => {
   assert.ok(cardClasses({ variant: "surface" }).classes.includes("bg-paper-2"));
 });
 
+test("variante mineral: superfície clara de /helpmed com fio mineral", () => {
+  const mineral = cardClasses({ variant: "mineral" });
+  assert.ok(mineral.classes.includes("bg-mineral"));
+  assert.ok(mineral.classes.includes("border-mineral-line"));
+  assert.ok(!mineral.classes.includes("bg-paper"));
+});
+
 test("acento superior de 3px na cor do segmento", () => {
   const accent = cardClasses({ accent: "clay" });
   assert.ok(accent.classes.includes("border-t-clay"));

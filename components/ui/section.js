@@ -8,6 +8,8 @@ export const variantClasses = {
   paper: ["bg-paper", "text-ink"],
   surface: ["bg-paper-2", "text-ink"],
   ink: ["bg-ink", "text-bone"],
+  mineral: ["bg-mineral", "text-ink"],
+  "mineral-surface": ["bg-mineral-surface", "text-ink"],
 };
 
 const baseClasses = ["relative"];

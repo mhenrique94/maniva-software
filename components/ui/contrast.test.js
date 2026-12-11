@@ -65,6 +65,37 @@ test("barra CLI do palco atende WCAG", () => {
   assert.ok(contrastRatio(palette.cliActive, palette.cliBg) >= 4.5);
 });
 
+test("Copa F3: Header e dropdown com contraste AAA/AA+", () => {
+  assert.ok(contrastRatio(colors.ink, colors.canopy) >= 14);
+  assert.ok(contrastRatio(colors["canopy-muted"], colors.canopy) >= 6.5);
+  assert.ok(contrastRatio(colors.ink, colors["canopy-panel"]) >= 15);
+  assert.ok(contrastRatio(colors["canopy-muted"], colors["canopy-panel"]) >= 7.0);
+  assert.ok(contrastRatio(colors.bone, colors["canopy-leaf"]) >= 5.4);
+  assert.ok(contrastRatio(colors.leaf, colors.canopy) >= 6.5);
+});
+
+test("Raiz F3: rodapé marrom com contraste AAA e foco inverso", () => {
+  assert.ok(contrastRatio(colors.bone, colors.root) >= 11.8);
+  assert.ok(contrastRatio(colors["root-muted"], colors.root) >= 8.8);
+  assert.ok(contrastRatio(colors["root-leaf"], colors.root) >= 8.3);
+  assert.ok(contrastRatio(colors.ink, colors["root-leaf"]) >= 7.0);
+});
+
+test("Clínica Mineral C4: superfícies de /helpmed com contraste AA+/AAA", () => {
+  assert.ok(contrastRatio(colors.ink, colors.mineral) >= 14);
+  assert.ok(contrastRatio(colors.ink, colors["mineral-surface"]) >= 14);
+  assert.ok(contrastRatio(colors.muted, colors.mineral) >= 5.2);
+  assert.ok(contrastRatio(colors.muted, colors["mineral-surface"]) >= 5.2);
+  assert.ok(contrastRatio(colors.leaf, colors["mineral-stage"]) >= 6.5);
+  assert.ok(contrastRatio(colors.bone, colors.leaf) >= 7.0);
+});
+
+test("Home 02 sobre ink: StatementMoment on-dark em AAA", () => {
+  assert.ok(contrastRatio(colors.bone, colors.ink) >= 12);
+  assert.ok(contrastRatio(colors["muted-dark"], colors.ink) >= 9.0);
+  assert.ok(contrastRatio(colors["leaf-light"], colors.ink) >= 9.0);
+});
+
 test("texto e acentos sobre o palco claro atendem WCAG", () => {
   const stage = deskawakeWidgetPalette.stageBg;
   assert.ok(contrastRatio(colors.ink, stage) >= 7);
