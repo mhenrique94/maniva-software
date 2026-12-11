@@ -43,6 +43,15 @@ const DESKAWAKE_ALTERNATES = [
   { hreflang: "x-default", href: `${SITE_URL}/deskawake` },
 ];
 
+const HELPMED_PAGE = {
+  file: "helpmed.html",
+  lang: "pt-BR",
+  canonical: `${SITE_URL}/helpmed`,
+  ogImage: `${SITE_URL}/images/og-helpmed.png`,
+};
+
+const HELPMED_FILES = [HELPMED_PAGE.file, "images/og-helpmed.png"];
+
 function escapeRegExp(value) {
   return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
@@ -101,6 +110,47 @@ function checkDeskAwakePage(file, html) {
   return errors;
 }
 
+function checkHelpMedPage(file, html) {
+  const errors = [];
+
+  if (!new RegExp(`<html[^>]*\\blang="${HELPMED_PAGE.lang}"`).test(html)) {
+    errors.push(`${file} sem lang="${HELPMED_PAGE.lang}"`);
+  }
+
+  const canonical = new RegExp(
+    `<link rel="canonical" href="${escapeRegExp(HELPMED_PAGE.canonical)}"`,
+    "i",
+  );
+  if (!canonical.test(html)) {
+    errors.push(
+      `${file} sem canonical esperado (${HELPMED_PAGE.canonical})`,
+    );
+  }
+  if (countMatches(html, /rel="canonical"/gi) !== 1) {
+    errors.push(`${file} deve ter exatamente 1 canonical`);
+  }
+
+  const ogImage = new RegExp(
+    `<meta property="og:image" content="${escapeRegExp(HELPMED_PAGE.ogImage)}"`,
+    "i",
+  );
+  if (!ogImage.test(html)) {
+    errors.push(`${file} sem og:image dedicado (${HELPMED_PAGE.ogImage})`);
+  }
+  if (countMatches(html, /property="og:image"/gi) !== 1) {
+    errors.push(`${file} deve ter exatamente 1 og:image`);
+  }
+
+  if (
+    !/"@type"\s*:\s*"SoftwareApplication"/.test(html) ||
+    !/"name"\s*:\s*"HelpMed"/.test(html)
+  ) {
+    errors.push(`${file} sem JSON-LD SoftwareApplication do HelpMed`);
+  }
+
+  return errors;
+}
+
 function checkSitemap(sitemap) {
   const errors = [];
 
@@ -111,6 +161,13 @@ function checkSitemap(sitemap) {
   const entries = [...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)].map(
     (match) => match[1],
   );
+
+  const helpmedEntry = entries.find((item) =>
+    item.includes(`<loc>${SITE_URL}/helpmed</loc>`),
+  );
+  if (!helpmedEntry) {
+    errors.push("sitemap.xml sem a rota /helpmed");
+  }
 
   for (const route of ["/deskawake", "/deskawake/en"]) {
     const loc = `${SITE_URL}${route}`;
@@ -142,7 +199,11 @@ export function verifyBuild(distDir, gaMeasurementId) {
     return { errors: [`diretório de build não encontrado: ${distDir}`] };
   }
 
-  for (const file of [...REQUIRED_FILES, ...DESKAWAKE_FILES]) {
+  for (const file of [
+    ...REQUIRED_FILES,
+    ...DESKAWAKE_FILES,
+    ...HELPMED_FILES,
+  ]) {
     const path = join(distDir, file);
     if (!existsSync(path)) {
       errors.push(`arquivo obrigatório ausente no build: ${file}`);
@@ -157,6 +218,13 @@ export function verifyBuild(distDir, gaMeasurementId) {
     const path = join(distDir, page.file);
     if (!existsSync(path)) continue;
     errors.push(...checkDeskAwakePage(page.file, readFileSync(path, "utf8")));
+  }
+
+  const helpmedPath = join(distDir, HELPMED_PAGE.file);
+  if (existsSync(helpmedPath)) {
+    errors.push(
+      ...checkHelpMedPage(HELPMED_PAGE.file, readFileSync(helpmedPath, "utf8")),
+    );
   }
 
   const sitemapPath = join(distDir, "sitemap.xml");

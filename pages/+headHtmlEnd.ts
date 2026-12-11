@@ -1,3 +1,4 @@
+import { isHelpMedPath } from "../data/solutions.ts";
 import {
   isDeskAwakePath,
   resolveDeskAwakeLocale,
@@ -55,6 +56,9 @@ export function headHtmlEnd(pageContext: { urlPathname?: string }): string {
     jsonLd(getWebSiteSchema()),
   ];
   if (pageContext?.urlPathname === "/") {
+    parts.push(jsonLd(getHelpMedSchema()));
+  }
+  if (isHelpMedPath(pageContext?.urlPathname)) {
     parts.push(jsonLd(getHelpMedSchema()));
   }
   if (isDeskAwakePath(pageContext?.urlPathname)) {
