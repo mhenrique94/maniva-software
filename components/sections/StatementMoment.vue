@@ -1,13 +1,21 @@
 <!--
   StatementMoment.vue — word-highlight acessível.
 
-  O texto inteiro está no HTML (SSR): sem JS, todas as palavras ficam em tinta
-  cheia. Com JS (`html.mo-js`, marcado antes do paint), as palavras ainda não
-  alcançadas ficam em `muted` e voltam a `ink` conforme a seção cruza a tela.
-  A palavra de acento (`raiz`) recebe `leaf`. Reduced motion: tudo em tinta.
+  O texto inteiro está no HTML (SSR): sem JS, todas as palavras ficam em
+  tinta cheia. Com JS (`html.mo-js`, marcado antes do paint), as palavras
+  ainda não alcançadas ficam em `muted` e voltam a `ink` conforme a seção
+  cruza a tela. A palavra de acento (`raiz`) recebe `leaf`. Reduced motion:
+  tudo em tinta.
+
+  `tone="on-light"` (default) usa `ink`/`muted`/`leaf`; `tone="on-dark"`
+  usa `bone`/`muted-dark`/`leaf-light` para a faixa `ink` da home.
 -->
 <template>
-  <h2 ref="headingRef" class="mo-wh__text">
+  <h2
+    ref="headingRef"
+    class="mo-wh__text"
+    :class="tone === 'on-dark' ? 'mo-wh__text--dark' : 'mo-wh__text--light'"
+  >
     <template v-for="(word, index) in words" :key="index">
       <span
         class="mo-wh__word"
@@ -26,6 +34,12 @@ const props = defineProps({
   text: { type: String, required: true },
   /** Palavra que recebe a cor de folha. */
   accentWord: { type: String, default: null },
+  /** Superfície de destino: `on-light` (paper) ou `on-dark` (ink). */
+  tone: {
+    type: String,
+    default: "on-light",
+    validator: (value: string) => ["on-light", "on-dark"].includes(value),
+  },
 });
 
 /** Split determinístico: SSR e client renderizam os mesmos spans. */
@@ -96,41 +110,54 @@ onUnmounted(() => {
   line-height: 1.08;
   letter-spacing: -0.02em;
   text-wrap: pretty;
-  color: var(--color-ink);
+  color: var(--mo-wh-ink);
+}
+
+/* Cada tom troca a tríade usada pelo fallback, pelo word-highlight e pelo
+   reduced motion, sem duplicar seletores. */
+.mo-wh__text--light {
+  --mo-wh-ink: var(--color-ink);
+  --mo-wh-muted: var(--color-muted);
+  --mo-wh-accent: var(--color-leaf);
+}
+.mo-wh__text--dark {
+  --mo-wh-ink: var(--color-bone);
+  --mo-wh-muted: var(--color-muted-dark);
+  --mo-wh-accent: var(--color-leaf-light);
 }
 
 /* Fallback sem JS: tudo em tinta cheia. */
 .mo-wh__word {
-  color: var(--color-ink);
+  color: var(--mo-wh-ink);
 }
 
-/* Com JS, o texto começa em muted (5,48:1, AA) e ganha tinta ao entrar. */
+/* Com JS, o texto começa em muted e ganha tinta ao entrar. */
 :global(html.mo-js .mo-wh__word) {
-  color: var(--color-muted);
+  color: var(--mo-wh-muted);
   transition: color 200ms linear;
 }
 :global(html.mo-js .mo-wh__word.is-on) {
-  color: var(--color-ink);
+  color: var(--mo-wh-ink);
 }
 /* A palavra de acento segue o estado da palavra que a contém. */
 .mo-wh__accent {
   font-weight: 400;
-  color: var(--color-leaf);
+  color: var(--mo-wh-accent);
 }
 :global(html.mo-js .mo-wh__word.is-on .mo-wh__accent) {
-  color: var(--color-leaf);
+  color: var(--mo-wh-accent);
 }
 :global(html.mo-js .mo-wh__word:not(.is-on) .mo-wh__accent) {
-  color: var(--color-muted);
+  color: var(--mo-wh-muted);
 }
 
 @media (prefers-reduced-motion: reduce) {
   :global(html.mo-js .mo-wh__word) {
-    color: var(--color-ink);
+    color: var(--mo-wh-ink);
     transition: none;
   }
   :global(html.mo-js .mo-wh__accent) {
-    color: var(--color-leaf);
+    color: var(--mo-wh-accent);
   }
 }
 </style>
