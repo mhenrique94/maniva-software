@@ -164,8 +164,8 @@ caminho de WhatsApp; o HelpMed é a raiz profunda, a prova que sustenta a
 promessa (hoje com página própria em `/helpmed`); o corte transversal é a marca
 (arcos concêntricos + haste).
 
-O shell global fecha o **Arco Botânico F3**: copa verde-clara no topo e raiz
-marrom profunda na base. O sistema rejeita duas estéticas: o artesanal terroso
+O sistema define o **Arco Botânico F3** para o shell: copa verde-clara no topo
+e raiz marrom profunda na base. O sistema rejeita duas estéticas: o artesanal terroso
 (creme, mostarda e terracota, ondas, textura) e o SaaS genérico (azul
 corporativo, gradiente, glassmorphism, dashboard fake). Ele quer parecer
 engenharia de software premium: sóbrio, autoral, previsível e de alto contraste.
@@ -185,9 +185,9 @@ engenharia de software premium: sóbrio, autoral, previsível e de alto contrast
 ## Colors
 
 Papel bone e tinta verde-escura carregam a leitura; folha é ação; argila é
-acento. O shell global fecha o arco botânico: copa verde-clara no Header e raiz
-marrom no rodapé. A página `/helpmed` abre uma variação mineral clara do mesmo
-sistema. Não há cor fria e a paleta antiga não existe.
+acento. O sistema também define o Arco Botânico F3 (tokens de copa e raiz para
+o shell) e a variação Clínica Mineral C4 da página `/helpmed`. Não há cor fria
+e a paleta antiga não existe.
 
 ### Arco Botânico F3 e Clínica Mineral C4
 
@@ -223,9 +223,10 @@ validados em `components/ui/contrast.test.js`.
 ### Neutral
 
 - **Paper** (#F4F0E6): fundo principal.
-- **Paper 2** (#EAE3D4): faixa de superfície clara da home (Serviços).
-- **Ink** (#121A15): texto principal (15,58:1 sobre paper) e faixa escura de
-  conteúdo (Princípio e Engenharia); o rodapé usa `root` (#30251F).
+- **Paper 2** (#EAE3D4): única faixa de superfície clara (Soluções).
+- **Ink** (#121A15): texto principal (15,58:1 sobre paper) e faixa escura
+  (Prova HelpMed e rodapé legado); o Arco F3 define `root` (#30251F) para o
+  rodapé.
 - **Muted** (#56645B): texto secundário (5,48:1 sobre paper).
 - **Muted Dark** (#B9C4BA): texto secundário sobre `ink` (9,85:1).
 - **Line** (#D5CEBE): fios e bordas de card sobre paper.
@@ -275,7 +276,7 @@ troque as famílias de papel.
 - **Body** (Figtree 400, 1rem/1.625): parágrafos e listas; medida 60–68ch.
 - **Small** (Figtree 400, 0.875rem/1.5): apoio.
 - **Label** (Figtree 500, 0.8125rem/1.3846, tracking 0.01em): labels de seção no
-  formato `01 — SERVIÇOS`, em caixa alta (único uso de caixa alta fora do
+  formato `01 — SOLUÇÕES`, em caixa alta (único uso de caixa alta fora do
   rodapé).
 
 ### Named Rules
@@ -297,10 +298,9 @@ O layout vive sobre um **grid base 6px**: o tema define `--spacing: 0.375rem`.
   espelhar).
 - **Ritmo:** cada seção ocupa exatamente 1 tela em 1440×900 (`min-height:
   100svh`), padding superior 120px e inferior 64px; no phone, 96px/48px.
-- **Separação:** só por mudança de superfície ou espaço. A home corre
-  `canopy` (Header) → `paper` → `paper-2` → `ink` → `paper` → `root` (Rodapé);
-  `/helpmed` corre `mineral` → `mineral-surface` → `ink` → `mineral`. Sem fios
-  entre seções; fios de 1px só dentro de listas, cards e tabelas.
+- **Separação:** só por mudança de superfície (`paper` → `paper-2` → `ink`) ou
+  espaço. `/helpmed` corre `mineral` → `mineral-surface` → `ink` → `mineral`.
+  Sem fios entre seções; fios de 1px só dentro de listas, cards e tabelas.
 - **Responsivo:** 1024 é o limiar de navegação desktop e do split; abaixo disso
   tudo empilha com texto primeiro. Sem overflow horizontal em 320.
 
@@ -335,7 +335,7 @@ raiz. Nada de canto assimétrico, pílula ou onda.
   `leaf`.
 - **Hover / Focus:** `translateY(-1px)` no hover e `translateY(1px)` no active,
   ambos gated por reduced motion. Foco: anel 2px `leaf` com offset 2px; sobre
-  `ink`, `leaf-light`; sobre `root`, `root-leaf`.
+  `ink`, `leaf-light`.
 
 ### Card
 
@@ -361,30 +361,13 @@ elemento real (`h1`…`h6`/`p`) deriva de `type`, sem pular níveis.
 
 ### Navigation
 
-- **Copa F3:** Header `canopy` com fio `canopy-line`; links `canopy-muted`,
-  hover/ativo `ink` com traço inferior `canopy-leaf` de 2px; CTA `canopy`.
-- **Desktop (≥1024px):** links em Figtree 0.875rem/500. `Soluções ▾` abre por
-  hover e clique um painel vertical plano (`canopy-panel`, fio superior 3px
-  `canopy-leaf`, raio 0, sem sombra) com kicker, nome e descrição curta por
-  produto. Disclosure WAI-ARIA: `<button aria-expanded aria-controls>`, sem
-  `aria-haspopup` nem `role="menu"`; `Esc`, clique fora, `focusout` e troca de
-  rota fecham; `aria-current="page"` só nos links ativos.
-- **Mobile (<1024px):** burger de 48px; menu full-screen `canopy-panel` com
-  links grandes em Fraunces, produtos visíveis e indentados sob `Soluções`,
-  CTA e e-mail. `aria-expanded`, `aria-controls`, Esc, foco no primeiro link e
-  retorno ao burger.
+- **Desktop (≥1024px):** links em Figtree 0.875rem/500 `muted`; hover `ink`;
+  item ativo em `ink` com fio inferior `leaf`. CTA "Falar no WhatsApp" à direita.
+- **Mobile (<1024px):** burger de 48px; menu full-screen com links grandes em
+  Fraunces, CTA e e-mail. `aria-expanded`, `aria-controls`, Esc, foco no
+  primeiro link e retorno ao burger.
 - **Glifos:** o 6º glifo é `caret-down` (`PhCaretDown`, rótulo "Expandir
-  menu"), usado no acionador `Soluções ▾`.
-
-### Footer (Raiz F3)
-
-- Superfície `root` (#30251F), fios `root-line` (#4F3E34), texto secundário
-  `root-muted` (#D4C8BE) e acento/hover/ativo/foco `root-leaf` (#A4D1B0).
-- Três colunas (`1.4fr 1fr 1fr`): Institucional; Navegação (`Início`,
-  `Serviços`, `Como trabalhamos`); e uma coluna empilhada com `Soluções`
-  (`HelpMed` e `DeskAwake` internos) acima de `Conexões` (`LinkedIn ↗`),
-  separadas por fio `1px solid root-line`.
-- O `Button variant="inverse"` do fechamento usa hover/foco em `root-leaf`.
+  menu"), registrado para o acionador `Soluções ▾` do Arco F3.
 
 ### Root Diagram (signature)
 
@@ -398,9 +381,7 @@ esquerda da lista; no phone, só a lista com fio vertical.
 Word-highlight acessível: o texto completo está no HTML. Sem JS, todas as
 palavras em tinta cheia. Com JS, as palavras ainda não alcançadas ficam em
 `muted` e ganham `ink` conforme a seção cruza a tela; a palavra `raiz` recebe
-`leaf`. Reduced motion: tudo em tinta. A prop `tone` alterna `on-light` e
-`on-dark`: sobre `ink`, as palavras usam `bone`, `muted-dark` e `leaf-light`
-(contraste ≥ 9:1).
+`leaf`. Reduced motion: tudo em tinta.
 
 ### Mobile Action Bar (signature)
 

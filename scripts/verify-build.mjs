@@ -220,10 +220,13 @@ export function verifyBuild(distDir, gaMeasurementId) {
     errors.push(...checkDeskAwakePage(page.file, readFileSync(path, "utf8")));
   }
 
-  const helpmedPath = join(distDir, HELPMED_PAGE.file);
-  if (existsSync(helpmedPath)) {
+  const helpmedFilePath = join(distDir, HELPMED_PAGE.file);
+  if (existsSync(helpmedFilePath)) {
     errors.push(
-      ...checkHelpMedPage(HELPMED_PAGE.file, readFileSync(helpmedPath, "utf8")),
+      ...checkHelpMedPage(
+        HELPMED_PAGE.file,
+        readFileSync(helpmedFilePath, "utf8"),
+      ),
     );
   }
 

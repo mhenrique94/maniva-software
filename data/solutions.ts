@@ -122,5 +122,3 @@ export function resolveSolutions({
     active: solution.matchPath(pathname),
   }));
 }
-
-export default { helpmedPath, solutions, isHelpMedPath, isSolutionPath };

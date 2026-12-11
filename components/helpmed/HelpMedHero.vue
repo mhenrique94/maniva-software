@@ -148,7 +148,7 @@ const screenshot = hero.screenshot;
 .helpmed-stage__link {
   display: block;
   overflow: hidden;
-  background-color: #ffffff;
+  background-color: var(--color-mineral);
   border: 1px solid var(--color-mineral-line);
 }
 .helpmed-stage__link img {
@@ -181,9 +181,9 @@ const screenshot = hero.screenshot;
 .helpmed-stage__markers li {
   padding-block: 0.5rem;
   font-family: var(--font-ui);
-  font-size: 0.75rem;
-  line-height: 1.4;
-  letter-spacing: 0.01em;
+  font-size: var(--text-label);
+  line-height: var(--text-label--line-height);
+  letter-spacing: var(--text-label--letter-spacing);
   color: var(--color-leaf);
 }
 .helpmed-stage__markers li + li {
