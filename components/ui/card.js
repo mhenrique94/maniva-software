@@ -7,6 +7,7 @@
 export const variants = {
   plain: ["bg-paper", "border-line"],
   surface: ["bg-paper-2", "border-line"],
+  mineral: ["bg-mineral", "border-mineral-line"],
 };
 
 /** Acento do fio superior por segmento. */

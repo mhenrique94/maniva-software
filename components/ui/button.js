@@ -32,6 +32,14 @@ export const variants = {
     "hover:bg-leaf-light",
     "focus-visible:outline-leaf-light",
   ],
+  canopy: [
+    "bg-canopy-leaf",
+    "text-bone",
+    "border",
+    "border-canopy-leaf",
+    "hover:bg-leaf",
+    "hover:border-leaf",
+  ],
 };
 
 /** Tamanhos com alvo de toque de 48px (min-h-8 = 3rem). */

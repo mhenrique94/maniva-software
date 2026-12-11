@@ -22,7 +22,7 @@
 import { sectionClasses } from "@ui/section.js";
 
 const props = defineProps({
-  /** Variante de superfície: paper | surface | ink. */
+  /** Variante de superfície: paper | surface | ink | mineral | mineral-surface. */
   variant: { type: String, default: "paper" },
   /** Elemento contenedor. */
   as: { type: String, default: "section" },

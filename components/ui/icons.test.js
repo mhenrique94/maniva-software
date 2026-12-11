@@ -2,10 +2,17 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { defaultIconName, getIcon, iconNames, icons } from "./icons.js";
 
-test("registro mínimo: 5 glifos do sistema", () => {
+test("registro mínimo: 6 glifos do sistema", () => {
   assert.deepEqual(
     icons.map((i) => i.name),
-    ["whatsapp", "arrow-right", "arrow-up-right", "envelope", "linkedin"],
+    [
+      "whatsapp",
+      "arrow-right",
+      "arrow-up-right",
+      "envelope",
+      "linkedin",
+      "caret-down",
+    ],
   );
 });
 

@@ -20,6 +20,8 @@ export const ctaMessages = {
     "Olá! Vi o site da Maniva e tenho um projeto tecnicamente desafiador para conversar.",
   helpmed:
     "Olá! Vi o site da Maniva e tenho um projeto tecnicamente desafiador para conversar.",
+  helpmedBuild:
+    "Olá! Vi o HelpMed no site da Maniva Software e quero conversar sobre construir uma solução assim.",
   close: defaultMessage,
 };
 

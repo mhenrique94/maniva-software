@@ -34,6 +34,23 @@ ${alternateLinks()}
 </html>`;
 }
 
+function helpmedHtml({
+  lang = "pt-BR",
+  canonical = `${SITE}/helpmed`,
+  image = `${SITE}/images/og-helpmed.png`,
+  schema = "SoftwareApplication",
+  name = "HelpMed",
+} = {}) {
+  return `<!DOCTYPE html>
+<html lang="${lang}">
+  <head>
+    <link rel="canonical" href="${canonical}" />
+    <meta property="og:image" content="${image}" />
+    <script type="application/ld+json">{"@type":"${schema}","name":"${name}"}</script>
+  </head>
+</html>`;
+}
+
 const ptHtml = deskawakeHtml({
   lang: "pt-BR",
   canonical: `${SITE}/deskawake`,
@@ -58,9 +75,12 @@ function sitemapEntry(loc) {
   </url>`;
 }
 
+const helpmedSitemapEntry = `<url><loc>${SITE}/helpmed</loc></url>`;
+
 const completeSitemap = `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   ${sitemapEntry(`${SITE}/deskawake`)}
   ${sitemapEntry(`${SITE}/deskawake/en`)}
+  ${helpmedSitemapEntry}
 </urlset>`;
 
 function makeDist(t, entries) {
@@ -74,7 +94,7 @@ function makeDist(t, entries) {
   return root;
 }
 
-function deskawakeDist(t, overrides = {}) {
+function siteDist(t, overrides = {}) {
   return makeDist(t, {
     "index.html": "<html></html>",
     "404.html": "",
@@ -84,14 +104,16 @@ function deskawakeDist(t, overrides = {}) {
     "favicon.ico": "",
     "deskawake.html": ptHtml,
     "deskawake/en.html": enHtml,
+    "helpmed.html": helpmedHtml(),
     "images/og-deskawake.png": "png",
     "images/og-deskawake-en.png": "png",
+    "images/og-helpmed.png": "png",
     ...overrides,
   });
 }
 
 test("build válido passa sem erros", (t) => {
-  const dist = deskawakeDist(t, {
+  const dist = siteDist(t, {
     "index.html": '<html><script src="/gtag.js?id=G-TEST"></script></html>',
   });
   const result = verifyBuild(dist, "G-TEST");
@@ -128,7 +150,7 @@ test("index.html vazio é erro", (t) => {
 });
 
 test("measurement ID ausente no HTML é erro", (t) => {
-  const dist = deskawakeDist(t, {
+  const dist = siteDist(t, {
     "index.html": "<html><script src='/gtag.js?id=G-WRONG'></script></html>",
   });
   const result = verifyBuild(dist, "G-TEST");
@@ -167,7 +189,7 @@ test("páginas e imagens do DeskAwake ausentes viram erro", (t) => {
 });
 
 test("metadados obrigatórios das páginas do DeskAwake", (t) => {
-  const dist = deskawakeDist(t, {
+  const dist = siteDist(t, {
     "deskawake.html": "<html></html>",
     "deskawake/en.html": "<html></html>",
   });
@@ -200,7 +222,7 @@ test("canonical e og:image não podem ser trocados entre as rotas", (t) => {
     canonical: `${SITE}/deskawake`,
     image: `${SITE}/images/og-deskawake.png`,
   });
-  const dist = deskawakeDist(t, {
+  const dist = siteDist(t, {
     "deskawake.html": swappedPt,
     "deskawake/en.html": swappedEn,
   });
@@ -230,7 +252,7 @@ test("sitemap precisa listar cada rota, não só a substring", (t) => {
   const sitemap = `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
     ${sitemapEntry(`${SITE}/deskawake/en`)}
   </urlset>`;
-  const dist = deskawakeDist(t, { "sitemap.xml": sitemap });
+  const dist = siteDist(t, { "sitemap.xml": sitemap });
   const result = verifyBuild(dist, "G-TEST");
   assert.ok(result.errors.includes("sitemap.xml sem a rota /deskawake"));
   assert.ok(!result.errors.includes("sitemap.xml sem a rota /deskawake/en"));
@@ -241,7 +263,7 @@ test("alternates do sitemap são exigidos em cada entrada", (t) => {
     <url><loc>${SITE}/deskawake</loc></url>
     ${sitemapEntry(`${SITE}/deskawake/en`)}
   </urlset>`;
-  const dist = deskawakeDist(t, { "sitemap.xml": sitemap });
+  const dist = siteDist(t, { "sitemap.xml": sitemap });
   const result = verifyBuild(dist, "G-TEST");
   assert.ok(
     result.errors.includes(
@@ -251,4 +273,78 @@ test("alternates do sitemap são exigidos em cada entrada", (t) => {
   assert.ok(
     !result.errors.some((e) => e.includes("(/deskawake/en) sem alternate")),
   );
+});
+
+test("página e imagem do HelpMed ausentes viram erro", (t) => {
+  const dist = makeDist(t, {
+    "index.html": "<html></html>",
+    "404.html": "",
+    "robots.txt": "",
+    "sitemap.xml": completeSitemap,
+    "manifest.json": "{}",
+    "favicon.ico": "",
+  });
+  const result = verifyBuild(dist, "G-TEST");
+  for (const file of ["helpmed.html", "images/og-helpmed.png"]) {
+    assert.ok(
+      result.errors.some((e) => e.includes(file)),
+      `esperado erro por ${file}`,
+    );
+  }
+});
+
+test("metadados obrigatórios de /helpmed", (t) => {
+  const dist = siteDist(t, { "helpmed.html": "<html></html>" });
+  const result = verifyBuild(dist, "G-TEST");
+  for (const expected of [
+    'lang="pt-BR"',
+    "canonical",
+    "og:image dedicado",
+    "SoftwareApplication",
+  ]) {
+    assert.ok(
+      result.errors.some((e) => e.includes(expected)),
+      `esperado erro por ${expected}`,
+    );
+  }
+});
+
+test("helpmed.html não aceita canonical ou og:image de outra rota", (t) => {
+  const swapped = helpmedHtml({
+    canonical: `${SITE}/deskawake`,
+    image: `${SITE}/images/og-deskawake.png`,
+  });
+  const dist = siteDist(t, { "helpmed.html": swapped });
+  const result = verifyBuild(dist, "G-TEST");
+  assert.ok(
+    result.errors.some(
+      (e) => e.includes("helpmed.html") && e.includes("canonical esperado"),
+    ),
+  );
+  assert.ok(
+    result.errors.some(
+      (e) => e.includes("helpmed.html") && e.includes("og:image dedicado"),
+    ),
+  );
+});
+
+test("helpmed.html exige o JSON-LD do HelpMed", (t) => {
+  const wrong = helpmedHtml({ schema: "Organization", name: "Outra" });
+  const dist = siteDist(t, { "helpmed.html": wrong });
+  const result = verifyBuild(dist, "G-TEST");
+  assert.ok(
+    result.errors.some(
+      (e) => e.includes("helpmed.html") && e.includes("JSON-LD"),
+    ),
+  );
+});
+
+test("sitemap precisa listar /helpmed", (t) => {
+  const sitemap = `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+    ${sitemapEntry(`${SITE}/deskawake`)}
+    ${sitemapEntry(`${SITE}/deskawake/en`)}
+  </urlset>`;
+  const dist = siteDist(t, { "sitemap.xml": sitemap });
+  const result = verifyBuild(dist, "G-TEST");
+  assert.ok(result.errors.includes("sitemap.xml sem a rota /helpmed"));
 });

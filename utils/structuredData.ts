@@ -12,7 +12,9 @@ import {
   type DeskAwakeLocale,
 } from "../data/deskawake.ts";
 import { deskawakeMessages } from "../data/deskawake-i18n.ts";
+import { helpmedConfig, siteUrl } from "../data/helpmed.ts";
 import { getDeskAwakeSeo } from "./deskawakeSeo.ts";
+import { helpmedPath } from "./helpmedSeo.ts";
 
 export const getOrganizationSchema = () => ({
   "@context": "https://schema.org",
@@ -33,8 +35,7 @@ export const getHelpMedSchema = () => ({
   name: "HelpMed",
   applicationCategory: "ResearchApplication",
   operatingSystem: "Web",
-  description:
-    "Plataforma de IA para pesquisa e síntese de literatura médica, com busca em PubMed e SciELO.",
+  description: helpmedConfig.seo.schemaDescription,
   author: {
     "@type": "Organization",
     name: "Maniva Software",
@@ -43,7 +44,9 @@ export const getHelpMedSchema = () => ({
     "@type": "Organization",
     name: "Maniva Software",
   },
-  url: "https://helpmed.app",
+  url: helpmedConfig.productUrl,
+  mainEntityOfPage: `${siteUrl}${helpmedPath}`,
+  inLanguage: "pt-BR",
 });
 
 export const getWebSiteSchema = () => ({
