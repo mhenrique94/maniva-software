@@ -74,7 +74,7 @@ export const segments = [
   },
 ];
 
-/** Nota de rodapé da seção de soluções. */
+/** Nota de rodapé da seção de serviços. */
 export const segmentsNote =
   "Todos os caminhos começam com uma conversa. Sem formulário, sem intermediário.";
 

@@ -589,6 +589,7 @@ watch(pathname, () => {
 }
 .maniva-nav__link:hover {
   color: var(--color-ink);
+  box-shadow: inset 0 -2px 0 var(--color-canopy-leaf);
 }
 .maniva-nav__link:focus-visible {
   outline: var(--focus-width) solid var(--focus-color);
@@ -636,8 +637,8 @@ watch(pathname, () => {
 .maniva-nav__panel-link {
   display: grid;
   grid-template-columns: 1fr auto;
-  gap: 0.125rem 1rem;
-  padding: 0.75rem 1rem;
+  gap: 0 0.75rem;
+  padding: 0.75rem 1.125rem;
   color: var(--color-ink);
   text-decoration: none;
   border-bottom: 1px solid var(--color-canopy-line);
@@ -659,10 +660,9 @@ watch(pathname, () => {
 .maniva-nav__panel-kicker {
   grid-column: 1;
   font-family: var(--font-ui);
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
   font-weight: 500;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  letter-spacing: 0.01em;
   color: var(--color-canopy-muted);
 }
 .maniva-nav__panel-name {
@@ -670,13 +670,15 @@ watch(pathname, () => {
   display: inline-flex;
   align-items: center;
   gap: 0.375rem;
-  font-family: var(--font-display);
+  font-family: var(--font-ui);
   font-size: 1.125rem;
+  font-weight: 500;
   line-height: 1.2;
   transition: color 150ms ease;
 }
 .maniva-nav__panel-summary {
   grid-column: 1 / -1;
+  margin-top: 0.375rem;
   font-family: var(--font-ui);
   font-size: 0.8125rem;
   line-height: 1.4;
@@ -792,12 +794,11 @@ watch(pathname, () => {
 }
 .maniva-menu-panel__group-label {
   margin: 0;
-  padding-block: 1.25rem 0.25rem;
+  padding-block: 1.125rem 0.375rem;
   font-family: var(--font-ui);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 500;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  letter-spacing: 0.01em;
   color: var(--color-canopy-muted);
 }
 .maniva-menu-panel__link--child {

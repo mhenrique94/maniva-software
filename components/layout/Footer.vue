@@ -26,7 +26,7 @@
             leading-icon="whatsapp"
             target="_blank"
             rel="noopener"
-            class="hover:bg-root-leaf focus-visible:outline-root-leaf"
+            class="maniva-footer__cta"
             @click="trackCta('footer_cta', 'all')"
           >
             {{ copy.headerCtaLabel }}
@@ -202,6 +202,12 @@ const baseline = computed(() =>
   flex-wrap: wrap;
   align-items: center;
   gap: 1rem 1.75rem;
+}
+.maniva-footer__cta:hover {
+  background-color: var(--color-root-leaf);
+}
+.maniva-footer__cta:focus-visible {
+  outline-color: var(--color-root-leaf);
 }
 .maniva-footer__email {
   display: inline-flex;
