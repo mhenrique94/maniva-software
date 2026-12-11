@@ -100,7 +100,7 @@ const screenshot = hero.screenshot;
 .helpmed-hero__grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: clamp(2.5rem, 5vw, 4rem);
+  gap: clamp(2.25rem, 5vw, 3.75rem);
   align-items: start;
 }
 @media (width >= 1024px) {
@@ -174,12 +174,12 @@ const screenshot = hero.screenshot;
 }
 .helpmed-stage__markers {
   list-style: none;
-  margin: 1rem 0 0;
+  margin: 1.125rem 0 0;
   padding: 0;
   border-top: 1px solid var(--color-mineral-line);
 }
 .helpmed-stage__markers li {
-  padding-block: 0.5rem;
+  padding-block: 0.375rem;
   font-family: var(--font-ui);
   font-size: var(--text-label);
   line-height: var(--text-label--line-height);

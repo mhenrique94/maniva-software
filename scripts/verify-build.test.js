@@ -94,7 +94,7 @@ function makeDist(t, entries) {
   return root;
 }
 
-function deskawakeDist(t, overrides = {}) {
+function siteDist(t, overrides = {}) {
   return makeDist(t, {
     "index.html": "<html></html>",
     "404.html": "",
@@ -113,7 +113,7 @@ function deskawakeDist(t, overrides = {}) {
 }
 
 test("build válido passa sem erros", (t) => {
-  const dist = deskawakeDist(t, {
+  const dist = siteDist(t, {
     "index.html": '<html><script src="/gtag.js?id=G-TEST"></script></html>',
   });
   const result = verifyBuild(dist, "G-TEST");
@@ -150,7 +150,7 @@ test("index.html vazio é erro", (t) => {
 });
 
 test("measurement ID ausente no HTML é erro", (t) => {
-  const dist = deskawakeDist(t, {
+  const dist = siteDist(t, {
     "index.html": "<html><script src='/gtag.js?id=G-WRONG'></script></html>",
   });
   const result = verifyBuild(dist, "G-TEST");
@@ -189,7 +189,7 @@ test("páginas e imagens do DeskAwake ausentes viram erro", (t) => {
 });
 
 test("metadados obrigatórios das páginas do DeskAwake", (t) => {
-  const dist = deskawakeDist(t, {
+  const dist = siteDist(t, {
     "deskawake.html": "<html></html>",
     "deskawake/en.html": "<html></html>",
   });
@@ -222,7 +222,7 @@ test("canonical e og:image não podem ser trocados entre as rotas", (t) => {
     canonical: `${SITE}/deskawake`,
     image: `${SITE}/images/og-deskawake.png`,
   });
-  const dist = deskawakeDist(t, {
+  const dist = siteDist(t, {
     "deskawake.html": swappedPt,
     "deskawake/en.html": swappedEn,
   });
@@ -252,7 +252,7 @@ test("sitemap precisa listar cada rota, não só a substring", (t) => {
   const sitemap = `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
     ${sitemapEntry(`${SITE}/deskawake/en`)}
   </urlset>`;
-  const dist = deskawakeDist(t, { "sitemap.xml": sitemap });
+  const dist = siteDist(t, { "sitemap.xml": sitemap });
   const result = verifyBuild(dist, "G-TEST");
   assert.ok(result.errors.includes("sitemap.xml sem a rota /deskawake"));
   assert.ok(!result.errors.includes("sitemap.xml sem a rota /deskawake/en"));
@@ -263,7 +263,7 @@ test("alternates do sitemap são exigidos em cada entrada", (t) => {
     <url><loc>${SITE}/deskawake</loc></url>
     ${sitemapEntry(`${SITE}/deskawake/en`)}
   </urlset>`;
-  const dist = deskawakeDist(t, { "sitemap.xml": sitemap });
+  const dist = siteDist(t, { "sitemap.xml": sitemap });
   const result = verifyBuild(dist, "G-TEST");
   assert.ok(
     result.errors.includes(
@@ -294,7 +294,7 @@ test("página e imagem do HelpMed ausentes viram erro", (t) => {
 });
 
 test("metadados obrigatórios de /helpmed", (t) => {
-  const dist = deskawakeDist(t, { "helpmed.html": "<html></html>" });
+  const dist = siteDist(t, { "helpmed.html": "<html></html>" });
   const result = verifyBuild(dist, "G-TEST");
   for (const expected of [
     'lang="pt-BR"',
@@ -314,7 +314,7 @@ test("helpmed.html não aceita canonical ou og:image de outra rota", (t) => {
     canonical: `${SITE}/deskawake`,
     image: `${SITE}/images/og-deskawake.png`,
   });
-  const dist = deskawakeDist(t, { "helpmed.html": swapped });
+  const dist = siteDist(t, { "helpmed.html": swapped });
   const result = verifyBuild(dist, "G-TEST");
   assert.ok(
     result.errors.some(
@@ -330,7 +330,7 @@ test("helpmed.html não aceita canonical ou og:image de outra rota", (t) => {
 
 test("helpmed.html exige o JSON-LD do HelpMed", (t) => {
   const wrong = helpmedHtml({ schema: "Organization", name: "Outra" });
-  const dist = deskawakeDist(t, { "helpmed.html": wrong });
+  const dist = siteDist(t, { "helpmed.html": wrong });
   const result = verifyBuild(dist, "G-TEST");
   assert.ok(
     result.errors.some(
@@ -344,7 +344,7 @@ test("sitemap precisa listar /helpmed", (t) => {
     ${sitemapEntry(`${SITE}/deskawake`)}
     ${sitemapEntry(`${SITE}/deskawake/en`)}
   </urlset>`;
-  const dist = deskawakeDist(t, { "sitemap.xml": sitemap });
+  const dist = siteDist(t, { "sitemap.xml": sitemap });
   const result = verifyBuild(dist, "G-TEST");
   assert.ok(result.errors.includes("sitemap.xml sem a rota /helpmed"));
 });

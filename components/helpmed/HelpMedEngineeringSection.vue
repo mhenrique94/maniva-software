@@ -8,27 +8,14 @@
 <template>
   <Section variant="ink" class="helpmed-eng" :aria-label="engineering.label">
     <Container>
-      <div class="helpmed-head">
-        <div class="helpmed-head__main">
-          <p class="t-label helpmed-eng__label">{{ engineering.label }}</p>
-          <Typography
-            type="heading"
-            level="2"
-            tone="on-dark"
-            class="helpmed-head__title"
-          >
-            {{ engineering.title }}
-          </Typography>
-        </div>
-        <Typography
-          type="body"
-          level="lg"
-          tone="on-dark"
-          class="helpmed-head__lead helpmed-eng__lead"
-        >
-          {{ engineering.lead }}
-        </Typography>
-      </div>
+      <HelpMedSectionHead
+        tone="dark"
+        :label="engineering.label"
+        :title="engineering.title"
+        :lead="engineering.lead"
+        title-width="28ch"
+        lead-width="48ch"
+      />
 
       <ol class="helpmed-eng__pillars">
         <li
@@ -72,41 +59,12 @@ import Container from "@layout/Container.vue";
 import { Button, Icon, Section, Typography } from "@ui";
 import { ctaLink, trackCta } from "@util/ctaActions";
 import { helpmedConfig } from "../../data/helpmed.ts";
+import HelpMedSectionHead from "./HelpMedSectionHead.vue";
 
 const engineering = helpmedConfig.engineering;
 </script>
 
 <style scoped>
-.helpmed-head {
-  display: grid;
-  gap: 1.5rem;
-  margin-bottom: clamp(2.5rem, 4vw, 3.5rem);
-}
-.helpmed-head__title {
-  margin-top: 1rem;
-  max-width: 28ch;
-}
-.helpmed-head__lead {
-  max-width: 48ch;
-}
-@media (width >= 1024px) {
-  .helpmed-head {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    align-items: end;
-    gap: 1.5rem;
-  }
-  .helpmed-head__main {
-    grid-column: span 6;
-  }
-  .helpmed-head__lead {
-    grid-column: 7 / -1;
-  }
-}
-.helpmed-eng__label,
-.helpmed-eng__lead {
-  color: var(--color-muted-dark);
-}
-
 .helpmed-eng__pillars {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -128,7 +86,7 @@ const engineering = helpmedConfig.engineering;
   }
 }
 .helpmed-eng__pillar {
-  padding-top: 1rem;
+  padding-top: 1.125rem;
   border-top: 1px solid var(--color-line-dark);
 }
 .helpmed-eng__number {
@@ -152,13 +110,13 @@ const engineering = helpmedConfig.engineering;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.75rem 2rem;
-  margin-top: clamp(2.5rem, 4vw, 3.5rem);
+  gap: 0.75rem 1.875rem;
+  margin-top: clamp(2.25rem, 4vw, 3.75rem);
 }
 .helpmed-eng__services {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.375rem;
   min-height: 2.75rem;
   font-family: var(--font-ui);
   font-size: 0.875rem;

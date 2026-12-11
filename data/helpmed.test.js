@@ -85,7 +85,10 @@ test("02 — Engenharia e mercado: três pilares e CTA comercial", () => {
   assert.equal(engineering.label, "02 — Engenharia e mercado");
   assert.equal(engineering.pillars.length, 3);
   assert.equal(engineering.primaryCta, "Tenho um projeto desafiador");
-  assert.ok(engineering.servicesLinkLabel.length > 0);
+  assert.equal(
+    engineering.servicesLinkLabel,
+    "Ver os serviços da Maniva Software",
+  );
   assert.equal(engineering.servicesHref, "/");
   for (const pillar of engineering.pillars) {
     assert.ok(pillar.number.length > 0);

@@ -42,8 +42,9 @@ window.addEventListener("load", function () {
  * - a classe `mo-js` que liga o word-highlight do statement (o CSS sem ela é
  *   o fallback sem JS, com todas as palavras em tinta cheia);
  * - o snippet do GA4 (carregamento do gtag adiado para o `load`);
- * - o JSON-LD da organização, do site e — na home — do HelpMed; nas rotas do
- *   DeskAwake, o `SoftwareApplication` do produto no idioma da rota.
+ * - o JSON-LD da organização, do site e — na home e em `/helpmed` — do HelpMed;
+ *   nas rotas do DeskAwake, o `SoftwareApplication` do produto no idioma da
+ *   rota.
  *
  * `v-html`/`v-text` dentro de `<script>` não sobrevive ao SSR do Vue, por isso
  * o raw HTML aqui em vez de componente.
@@ -55,10 +56,10 @@ export function headHtmlEnd(pageContext: { urlPathname?: string }): string {
     jsonLd(getOrganizationSchema()),
     jsonLd(getWebSiteSchema()),
   ];
-  if (pageContext?.urlPathname === "/") {
-    parts.push(jsonLd(getHelpMedSchema()));
-  }
-  if (isHelpMedPath(pageContext?.urlPathname)) {
+  if (
+    pageContext?.urlPathname === "/" ||
+    isHelpMedPath(pageContext?.urlPathname)
+  ) {
     parts.push(jsonLd(getHelpMedSchema()));
   }
   if (isDeskAwakePath(pageContext?.urlPathname)) {

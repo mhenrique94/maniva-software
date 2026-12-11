@@ -9,9 +9,9 @@
 
 export const siteUrl = "https://manivasoftware.com.br";
 export const productUrl = "https://helpmed.app";
+export const helpmedOgImage = `${siteUrl}/images/og-helpmed.png` as const;
 
 export interface HelpMedScreenshot {
-  id: string;
   avifSrcset: string;
   webpSrcset: string;
   fallbackSrc: string;
@@ -35,12 +35,12 @@ export interface HelpMedPillar {
 }
 
 export interface HelpMedConfig {
-  productUrl: string;
+  productUrl: "https://helpmed.app";
   seo: {
     title: string;
     description: string;
     schemaDescription: string;
-    ogImage: string;
+    ogImage: typeof helpmedOgImage;
   };
   hero: {
     metaLine: string;
@@ -64,7 +64,7 @@ export interface HelpMedConfig {
     pillars: [HelpMedPillar, HelpMedPillar, HelpMedPillar];
     primaryCta: string;
     servicesLinkLabel: string;
-    servicesHref: string;
+    servicesHref: "/";
   };
   responsibility: {
     label: string;
@@ -86,7 +86,7 @@ export const helpmedConfig: HelpMedConfig = {
       "Plataforma de IA que busca em PubMed e SciELO, sintetiza evidências com fontes clicáveis e organiza diretrizes clínicas oficiais. Produto da Maniva Software, em produção em helpmed.app.",
     schemaDescription:
       "Plataforma de IA para pesquisa e síntese de literatura médica, com busca em PubMed e SciELO, classificação de evidência, fontes clicáveis e diretrizes clínicas oficiais.",
-    ogImage: `${siteUrl}/images/og-helpmed.png`,
+    ogImage: helpmedOgImage,
   },
   hero: {
     metaLine: "HELPMED · PRODUTO EM PRODUÇÃO · HELPMED.APP",
@@ -100,7 +100,6 @@ export const helpmedConfig: HelpMedConfig = {
       "Em produção em helpmed.app",
     ],
     screenshot: {
-      id: "pubmed-scielo",
       avifSrcset:
         "/images/screenshot_pubmed-scielo-400.avif 400w, /images/screenshot_pubmed-scielo-800.avif 800w",
       webpSrcset:
@@ -159,7 +158,7 @@ export const helpmedConfig: HelpMedConfig = {
       },
     ],
     primaryCta: "Tenho um projeto desafiador",
-    servicesLinkLabel: "Ver os serviços da Maniva",
+    servicesLinkLabel: "Ver os serviços da Maniva Software",
     servicesHref: "/",
   },
   responsibility: {
@@ -181,5 +180,3 @@ export const helpmedConfig: HelpMedConfig = {
     directLinkLabel: "Acessar helpmed.app",
   },
 };
-
-export default helpmedConfig;

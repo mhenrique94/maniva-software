@@ -2,7 +2,7 @@
   HelpMedPage.vue — orquestração das quatro faixas de /helpmed.
 
   Cadência Clínica Mineral C4: mineral → mineral-surface → ink → mineral,
-  entre o Header (copa F3) e o Rodapé (raiz F3). Página apenas em pt-BR.
+  entre o Header e o Rodapé globais. Página apenas em pt-BR.
 -->
 <template>
   <HelpMedHero />

@@ -60,10 +60,13 @@ function countMatches(text, pattern) {
   return (text.match(pattern) ?? []).length;
 }
 
-function checkDeskAwakePage(file, html) {
+function checkSeoPage(
+  file,
+  html,
+  page,
+  { alternates = [], schemaPatterns = [], schemaError } = {},
+) {
   const errors = [];
-  const page = DESKAWAKE_PAGES.find((item) => item.file === file);
-  if (!page) return errors;
 
   if (!new RegExp(`<html[^>]*\\blang="${page.lang}"`).test(html)) {
     errors.push(`${file} sem lang="${page.lang}"`);
@@ -91,7 +94,7 @@ function checkDeskAwakePage(file, html) {
     errors.push(`${file} deve ter exatamente 1 og:image`);
   }
 
-  for (const alternate of DESKAWAKE_ALTERNATES) {
+  for (const alternate of alternates) {
     const link = new RegExp(
       `<link rel="alternate" hreflang="${alternate.hreflang}" href="${escapeRegExp(alternate.href)}"`,
       "i",
@@ -103,52 +106,35 @@ function checkDeskAwakePage(file, html) {
     }
   }
 
-  if (!/"@type"\s*:\s*"SoftwareApplication"/.test(html)) {
-    errors.push(`${file} sem JSON-LD SoftwareApplication`);
+  if (
+    schemaPatterns.length > 0 &&
+    !schemaPatterns.every((pattern) => pattern.test(html))
+  ) {
+    errors.push(schemaError);
   }
 
   return errors;
 }
 
+function checkDeskAwakePage(file, html) {
+  const page = DESKAWAKE_PAGES.find((item) => item.file === file);
+  if (!page) return [];
+
+  return checkSeoPage(file, html, page, {
+    alternates: DESKAWAKE_ALTERNATES,
+    schemaPatterns: [/"@type"\s*:\s*"SoftwareApplication"/],
+    schemaError: `${file} sem JSON-LD SoftwareApplication`,
+  });
+}
+
 function checkHelpMedPage(file, html) {
-  const errors = [];
-
-  if (!new RegExp(`<html[^>]*\\blang="${HELPMED_PAGE.lang}"`).test(html)) {
-    errors.push(`${file} sem lang="${HELPMED_PAGE.lang}"`);
-  }
-
-  const canonical = new RegExp(
-    `<link rel="canonical" href="${escapeRegExp(HELPMED_PAGE.canonical)}"`,
-    "i",
-  );
-  if (!canonical.test(html)) {
-    errors.push(
-      `${file} sem canonical esperado (${HELPMED_PAGE.canonical})`,
-    );
-  }
-  if (countMatches(html, /rel="canonical"/gi) !== 1) {
-    errors.push(`${file} deve ter exatamente 1 canonical`);
-  }
-
-  const ogImage = new RegExp(
-    `<meta property="og:image" content="${escapeRegExp(HELPMED_PAGE.ogImage)}"`,
-    "i",
-  );
-  if (!ogImage.test(html)) {
-    errors.push(`${file} sem og:image dedicado (${HELPMED_PAGE.ogImage})`);
-  }
-  if (countMatches(html, /property="og:image"/gi) !== 1) {
-    errors.push(`${file} deve ter exatamente 1 og:image`);
-  }
-
-  if (
-    !/"@type"\s*:\s*"SoftwareApplication"/.test(html) ||
-    !/"name"\s*:\s*"HelpMed"/.test(html)
-  ) {
-    errors.push(`${file} sem JSON-LD SoftwareApplication do HelpMed`);
-  }
-
-  return errors;
+  return checkSeoPage(file, html, HELPMED_PAGE, {
+    schemaPatterns: [
+      /"@type"\s*:\s*"SoftwareApplication"/,
+      /"name"\s*:\s*"HelpMed"/,
+    ],
+    schemaError: `${file} sem JSON-LD SoftwareApplication do HelpMed`,
+  });
 }
 
 function checkSitemap(sitemap) {

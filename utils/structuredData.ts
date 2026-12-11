@@ -13,8 +13,8 @@ import {
 } from "../data/deskawake.ts";
 import { deskawakeMessages } from "../data/deskawake-i18n.ts";
 import { helpmedConfig, siteUrl } from "../data/helpmed.ts";
-import { helpmedPath } from "../data/solutions.ts";
 import { getDeskAwakeSeo } from "./deskawakeSeo.ts";
+import { helpmedPath } from "./helpmedSeo.ts";
 
 export const getOrganizationSchema = () => ({
   "@context": "https://schema.org",

@@ -10,3 +10,4 @@ export { default as HelpMedHero } from "./HelpMedHero.vue";
 export { default as HelpMedPage } from "./HelpMedPage.vue";
 export { default as HelpMedProductSection } from "./HelpMedProductSection.vue";
 export { default as HelpMedResponsibilitySection } from "./HelpMedResponsibilitySection.vue";
+export { default as HelpMedSectionHead } from "./HelpMedSectionHead.vue";

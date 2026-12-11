@@ -1,7 +1,7 @@
 <!--
   Button.vue — "Raiz Firme".
 
-  Três variantes planas (`primary`, `secondary`, `inverse`), raio 2px, altura
+  Quatro variantes planas (`primary`, `secondary`, `inverse`, `canopy`), raio 2px, altura
   de 48px. Interações sóbrias: hover sobe 1px, active afunda 1px — sempre
   gated por `prefers-reduced-motion`. `as="a"` aceita `href` real (CTA).
 -->

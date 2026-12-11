@@ -71,6 +71,7 @@ test("Copa F3: Header e dropdown com contraste AAA/AA+", () => {
   assert.ok(contrastRatio(colors.ink, colors["canopy-panel"]) >= 15);
   assert.ok(contrastRatio(colors["canopy-muted"], colors["canopy-panel"]) >= 7.0);
   assert.ok(contrastRatio(colors.bone, colors["canopy-leaf"]) >= 5.4);
+  assert.ok(passesAa(colors.bone, colors["canopy-leaf"]));
   assert.ok(contrastRatio(colors.leaf, colors.canopy) >= 6.5);
 });
 

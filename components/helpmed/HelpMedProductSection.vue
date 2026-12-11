@@ -8,22 +8,11 @@
 <template>
   <Section variant="mineral-surface" class="helpmed-product" :aria-label="product.label">
     <Container>
-      <div class="helpmed-head">
-        <div class="helpmed-head__main">
-          <p class="t-label">{{ product.label }}</p>
-          <Typography type="heading" level="2" class="helpmed-head__title">
-            {{ product.title }}
-          </Typography>
-        </div>
-        <Typography
-          type="body"
-          level="lg"
-          tone="secondary"
-          class="helpmed-head__lead"
-        >
-          {{ product.lead }}
-        </Typography>
-      </div>
+      <HelpMedSectionHead
+        :label="product.label"
+        :title="product.title"
+        :lead="product.lead"
+      />
 
       <div class="helpmed-product__grid">
         <Card
@@ -51,37 +40,12 @@
 import Container from "@layout/Container.vue";
 import { Card, Section, Typography } from "@ui";
 import { helpmedConfig } from "../../data/helpmed.ts";
+import HelpMedSectionHead from "./HelpMedSectionHead.vue";
 
 const product = helpmedConfig.product;
 </script>
 
 <style scoped>
-.helpmed-head {
-  display: grid;
-  gap: 1.5rem;
-  margin-bottom: clamp(2.5rem, 4vw, 3.5rem);
-}
-.helpmed-head__title {
-  margin-top: 1rem;
-  max-width: 30ch;
-}
-.helpmed-head__lead {
-  max-width: 46ch;
-}
-@media (width >= 1024px) {
-  .helpmed-head {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    align-items: end;
-    gap: 1.5rem;
-  }
-  .helpmed-head__main {
-    grid-column: span 6;
-  }
-  .helpmed-head__lead {
-    grid-column: 7 / -1;
-  }
-}
-
 .helpmed-product__grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);

@@ -8,22 +8,11 @@
 <template>
   <Section variant="mineral" class="helpmed-resp" :aria-label="responsibility.label">
     <Container>
-      <div class="helpmed-head">
-        <div class="helpmed-head__main">
-          <p class="t-label">{{ responsibility.label }}</p>
-          <Typography type="heading" level="2" class="helpmed-head__title">
-            {{ responsibility.title }}
-          </Typography>
-        </div>
-        <Typography
-          type="body"
-          level="lg"
-          tone="secondary"
-          class="helpmed-head__lead"
-        >
-          {{ responsibility.lead }}
-        </Typography>
-      </div>
+      <HelpMedSectionHead
+        :label="responsibility.label"
+        :title="responsibility.title"
+        :lead="responsibility.lead"
+      />
 
       <div class="helpmed-resp__grid">
         <Card variant="mineral" accent="leaf">
@@ -70,37 +59,12 @@
 import Container from "@layout/Container.vue";
 import { Card, Icon, Section, Typography } from "@ui";
 import { helpmedConfig } from "../../data/helpmed.ts";
+import HelpMedSectionHead from "./HelpMedSectionHead.vue";
 
 const responsibility = helpmedConfig.responsibility;
 </script>
 
 <style scoped>
-.helpmed-head {
-  display: grid;
-  gap: 1.5rem;
-  margin-bottom: clamp(2.5rem, 4vw, 3.5rem);
-}
-.helpmed-head__title {
-  margin-top: 1rem;
-  max-width: 30ch;
-}
-.helpmed-head__lead {
-  max-width: 46ch;
-}
-@media (width >= 1024px) {
-  .helpmed-head {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    align-items: end;
-    gap: 1.5rem;
-  }
-  .helpmed-head__main {
-    grid-column: span 6;
-  }
-  .helpmed-head__lead {
-    grid-column: 7 / -1;
-  }
-}
-
 .helpmed-resp__grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -135,18 +99,20 @@ const responsibility = helpmedConfig.responsibility;
 .helpmed-resp__link {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.375rem;
   min-height: 2.75rem;
-  margin-top: 2rem;
+  margin-top: 1.875rem;
   font-family: var(--font-ui);
   font-size: 0.9375rem;
   font-weight: 500;
   color: var(--color-leaf);
   text-decoration: underline;
+  text-decoration-color: transparent;
   text-underline-offset: 0.2rem;
 }
 .helpmed-resp__link:hover {
   color: var(--color-leaf-hover);
+  text-decoration-color: currentColor;
 }
 .helpmed-resp__link:focus-visible {
   outline: var(--focus-width) solid var(--focus-color);

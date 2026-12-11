@@ -25,7 +25,7 @@ test("mensagens canônicas por CTA", () => {
   assert.equal(ctaMessages.hero, ctaMessages.close);
   assert.equal(
     ctaMessages.helpmedBuild,
-    "Olá! Vi o HelpMed no site da Maniva e quero conversar sobre construir uma solução assim.",
+    "Olá! Vi o HelpMed no site da Maniva Software e quero conversar sobre construir uma solução assim.",
   );
 });
 

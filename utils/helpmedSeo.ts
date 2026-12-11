@@ -6,15 +6,17 @@
  * soluções.
  */
 
-import { helpmedConfig, siteUrl } from "../data/helpmed.ts";
-import { helpmedPath, isHelpMedPath } from "../data/solutions.ts";
+import { helpmedConfig, helpmedOgImage, siteUrl } from "../data/helpmed.ts";
+import { helpmedPath } from "../data/solutions.ts";
 
 export { helpmedPath, isHelpMedPath } from "../data/solutions.ts";
 
+const canonicalUrl = `${siteUrl}${helpmedPath}` as const;
+
 export interface HelpMedSeo {
   htmlLang: "pt-BR";
-  canonicalUrl: string;
-  ogImage: string;
+  canonicalUrl: typeof canonicalUrl;
+  ogImage: typeof helpmedOgImage;
   ogLocale: "pt_BR";
   title: string;
   description: string;
@@ -23,8 +25,8 @@ export interface HelpMedSeo {
 export function getHelpMedSeo(): HelpMedSeo {
   return {
     htmlLang: "pt-BR",
-    canonicalUrl: `${siteUrl}${helpmedPath}`,
-    ogImage: helpmedConfig.seo.ogImage,
+    canonicalUrl,
+    ogImage: helpmedOgImage,
     ogLocale: "pt_BR",
     title: helpmedConfig.seo.title,
     description: helpmedConfig.seo.description,

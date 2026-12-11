@@ -7,10 +7,8 @@
  * solução nova é adicionar uma entrada aqui.
  */
 
-import {
-  deskawakePaths,
-  isDeskAwakePath,
-} from "../utils/deskawakeRoutes.ts";
+import { deskawakePaths, isDeskAwakePath } from "../utils/deskawakeRoutes.ts";
+import { normalizePathname } from "../utils/pathname.ts";
 
 export type SiteLocale = "pt-BR" | "en";
 export type SolutionId = "helpmed" | "deskawake";
@@ -36,11 +34,6 @@ export interface ResolvedSolution {
 }
 
 export const helpmedPath = "/helpmed";
-
-function normalizePathname(urlPathname?: string): string {
-  const path = (urlPathname ?? "/").split(/[?#]/)[0];
-  return path.replace(/\/+$/, "") || "/";
-}
 
 /** Verdadeiro apenas em `/helpmed` (ignora barra final, query e hash). */
 export function isHelpMedPath(pathname?: string): boolean {
@@ -114,10 +107,9 @@ export function resolveSolutions({
   return solutions.map((solution) => ({
     id: solution.id,
     label: solution.label,
-    kicker: solution.kicker[locale] ?? solution.kicker["pt-BR"],
-    summary: solution.summary[locale] ?? solution.summary["pt-BR"],
-    description:
-      solution.description[locale] ?? solution.description["pt-BR"],
+    kicker: solution.kicker[locale],
+    summary: solution.summary[locale],
+    description: solution.description[locale],
     href: solution.resolveHref(locale),
     active: solution.matchPath(pathname),
   }));
