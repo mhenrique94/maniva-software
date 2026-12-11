@@ -64,7 +64,7 @@ export interface HelpMedConfig {
     pillars: [HelpMedPillar, HelpMedPillar, HelpMedPillar];
     primaryCta: string;
     servicesLinkLabel: string;
-    servicesHref: "/";
+    servicesHref: "/#servicos";
   };
   responsibility: {
     label: string;
@@ -159,7 +159,7 @@ export const helpmedConfig: HelpMedConfig = {
     ],
     primaryCta: "Tenho um projeto desafiador",
     servicesLinkLabel: "Ver os serviços da Maniva Software",
-    servicesHref: "/",
+    servicesHref: "/#servicos",
   },
   responsibility: {
     label: "03 — Uso e responsabilidade",

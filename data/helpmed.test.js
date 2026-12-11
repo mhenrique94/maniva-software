@@ -89,7 +89,7 @@ test("02 — Engenharia e mercado: três pilares e CTA comercial", () => {
     engineering.servicesLinkLabel,
     "Ver os serviços da Maniva Software",
   );
-  assert.equal(engineering.servicesHref, "/");
+  assert.equal(engineering.servicesHref, "/#servicos");
   for (const pillar of engineering.pillars) {
     assert.ok(pillar.number.length > 0);
     assert.ok(pillar.title.length > 0);

@@ -223,9 +223,9 @@ validados em `components/ui/contrast.test.js`.
 ### Neutral
 
 - **Paper** (#F4F0E6): fundo principal.
-- **Paper 2** (#EAE3D4): única faixa de superfície clara (Soluções).
+- **Paper 2** (#EAE3D4): única faixa de superfície clara (Serviços).
 - **Ink** (#121A15): texto principal (15,58:1 sobre paper) e faixa escura
-  (Prova HelpMed e rodapé legado); o Arco F3 define `root` (#30251F) para o
+  (`02 — Princípio` da home); o Arco F3 define `root` (#30251F) para o
   rodapé.
 - **Muted** (#56645B): texto secundário (5,48:1 sobre paper).
 - **Muted Dark** (#B9C4BA): texto secundário sobre `ink` (9,85:1).
@@ -276,7 +276,7 @@ troque as famílias de papel.
 - **Body** (Figtree 400, 1rem/1.625): parágrafos e listas; medida 60–68ch.
 - **Small** (Figtree 400, 0.875rem/1.5): apoio.
 - **Label** (Figtree 500, 0.8125rem/1.3846, tracking 0.01em): labels de seção no
-  formato `01 — SOLUÇÕES`, em caixa alta (único uso de caixa alta fora do
+  formato `01 — SERVIÇOS`, em caixa alta (único uso de caixa alta fora do
   rodapé).
 
 ### Named Rules
@@ -298,9 +298,10 @@ O layout vive sobre um **grid base 6px**: o tema define `--spacing: 0.375rem`.
   espelhar).
 - **Ritmo:** cada seção ocupa exatamente 1 tela em 1440×900 (`min-height:
   100svh`), padding superior 120px e inferior 64px; no phone, 96px/48px.
-- **Separação:** só por mudança de superfície (`paper` → `paper-2` → `ink`) ou
-  espaço. `/helpmed` corre `mineral` → `mineral-surface` → `ink` → `mineral`.
-  Sem fios entre seções; fios de 1px só dentro de listas, cards e tabelas.
+- **Separação:** só por mudança de superfície ou espaço. A home corre
+  `Header #E4EFE6 → paper → paper-2 → ink → paper → Rodapé #30251F`;
+  `/helpmed` corre `mineral → mineral-surface → ink → mineral`. Sem fios
+  entre seções; fios de 1px só dentro de listas, cards e tabelas.
 - **Responsivo:** 1024 é o limiar de navegação desktop e do split; abaixo disso
   tudo empilha com texto primeiro. Sem overflow horizontal em 320.
 
@@ -359,15 +360,36 @@ API `type` + `level` + `tone` + `weight`. `type`: `display`, `heading`, `body`,
 `caption`. `tone`: `primary`, `secondary`, `on-dark`, `accent`, `leaf`. O
 elemento real (`h1`…`h6`/`p`) deriva de `type`, sem pular níveis.
 
-### Navigation
+### Header (Arco F3)
 
-- **Desktop (≥1024px):** links em Figtree 0.875rem/500 `muted`; hover `ink`;
-  item ativo em `ink` com fio inferior `leaf`. CTA "Falar no WhatsApp" à direita.
-- **Mobile (<1024px):** burger de 48px; menu full-screen com links grandes em
-  Fraunces, CTA e e-mail. `aria-expanded`, `aria-controls`, Esc, foco no
-  primeiro link e retorno ao burger.
+- **Superfície:** `canopy` (#E4EFE6), borda inferior `1px canopy-line`,
+  fixo em 72px.
+- **Desktop (≥1024px):** quatro itens em Figtree 0.875rem/500 `canopy-muted`
+  (`Início`, `Serviços`, `Soluções ▾`, `Como trabalhamos`); hover/ativo em
+  `ink` com traço inferior `2px canopy-leaf`. CTA "Falar no WhatsApp" em
+  `canopy-leaf` com texto `bone`.
+- **Disclosure `Soluções`:** `<button>` com `aria-expanded`/`aria-controls`
+  (sem `aria-haspopup` nem `role="menu"`); abre ao hover (delay 150ms e ponte
+  de 6px) ou ao clique fixado; `Esc` devolve o foco, clique fora, `focusout`
+  e troca de rota fecham; setas percorrem os itens. Painel vertical em
+  `canopy-panel` (#F3F7F4), borda `1px canopy-line`, fio superior `3px
+  canopy-leaf`, raio 0 e sem sombra.
+- **Mobile (<1024px):** burger de 48px; menu full-screen em `canopy-panel`
+  com links grandes em Fraunces, CTA e e-mail; os produtos aparecem visíveis
+  e indentados sob o rótulo `Soluções`. `aria-expanded`, `aria-controls`,
+  Esc, foco no primeiro link e retorno ao burger.
 - **Glifos:** o 6º glifo é `caret-down` (`PhCaretDown`, rótulo "Expandir
   menu"), registrado para o acionador `Soluções ▾` do Arco F3.
+
+### Footer (Arco F3)
+
+- **Superfície:** `root` (#30251F), fios `root-line` (#4F3E34), texto
+  `root-muted` (#D4C8BE) e destaque/hover/ativo `root-leaf` (#A4D1B0).
+- **3 colunas (`1.4fr 1fr 1fr`):** institucional (marca, razão social, CNPJ,
+  WhatsApp e e-mail); `Navegação` (`Início`, `Serviços`, `Como trabalhamos`);
+  `Soluções` (`HelpMed` → `/helpmed`, `DeskAwake` → `/deskawake`, links
+  internos) empilhada acima de `Conexões` (`LinkedIn ↗`), separadas por fio
+  `1px solid root-line`.
 
 ### Root Diagram (signature)
 
@@ -382,6 +404,10 @@ Word-highlight acessível: o texto completo está no HTML. Sem JS, todas as
 palavras em tinta cheia. Com JS, as palavras ainda não alcançadas ficam em
 `muted` e ganham `ink` conforme a seção cruza a tela; a palavra `raiz` recebe
 `leaf`. Reduced motion: tudo em tinta.
+
+Na home, o `02 — Princípio` usa `tone="on-dark"`: `bone` (#F4F0E6),
+`muted-dark` (#B9C4BA) e `leaf-light` (#9CC7A8) sobre `ink`, todos com
+contraste ≥ 9:1 (AAA). O tom padrão `on-light` segue `ink`/`muted`/`leaf`.
 
 ### Mobile Action Bar (signature)
 

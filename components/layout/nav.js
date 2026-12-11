@@ -1,24 +1,20 @@
 /**
- * Navegação da landing — quatro seções da home, DeskAwake e o CTA do header.
+ * Navegação global — quatro itens: três seções da home e o menu `Soluções`.
  * Âncoras (`#inicio`, ...) são resolvidas contra a home; fora de `/` viram
- * `/#...`. O item DeskAwake ativa pela rota e não participa do scroll spy.
+ * `/#...`. `Soluções` ativa pela rota (`/helpmed`, `/deskawake*`) e resolve
+ * os filhos pela fonte única `data/solutions.ts`, sem participar do scroll spy.
  */
 
-import {
-  deskAwakePath,
-  getShellCopy,
-  isDeskAwakePath,
-  isHomePath,
-} from "./shellI18n.ts";
+import { resolveSolutions } from "../../data/solutions.ts";
+import { getShellCopy, isHomePath, isSolutionPath } from "./shellI18n.ts";
 import { defaultMessage } from "./whatsapp.js";
 
-/** Seções alvo do scroll spy + navegação + rota DeskAwake. */
+/** Itens do topo: três âncoras da home + menu de soluções. */
 export const navLinks = [
-  { id: "inicio", label: "Início", href: "#inicio" },
-  { id: "solucoes", label: "Soluções", href: "#solucoes" },
-  { id: "helpmed", label: "HelpMed", href: "#helpmed" },
-  { id: "deskawake", label: "DeskAwake", href: deskAwakePath },
-  { id: "metodo", label: "Como trabalhamos", href: "#metodo" },
+  { id: "inicio", label: "Início", href: "#inicio", type: "link" },
+  { id: "servicos", label: "Serviços", href: "#servicos", type: "link" },
+  { id: "solucoes", label: "Soluções", href: null, type: "menu" },
+  { id: "metodo", label: "Como trabalhamos", href: "#metodo", type: "link" },
 ];
 
 /** CTA do header (WhatsApp contextual). */
@@ -30,7 +26,7 @@ export const headerCta = {
 /**
  * Resolve a navegação para a rota e o idioma atuais.
  * @param {{links?: typeof navLinks; currentId?: string|null; pathname?: string; locale?: "pt-BR"|"en"}} [options]
- * @returns {{id: string, label: string, href: string, active: boolean}[]}
+ * @returns {{id: string, label: string, href: string|null, type: "link"|"menu", active: boolean, children?: import("../../data/solutions.ts").ResolvedSolution[]}[]}
  */
 export function resolveNav({
   links = navLinks,
@@ -40,20 +36,25 @@ export function resolveNav({
 } = {}) {
   const copy = getShellCopy(locale);
   const onHome = isHomePath(pathname);
-  const onDeskAwake = isDeskAwakePath(pathname);
 
   return links.map((link) => {
-    const isAnchor = link.href.startsWith("#");
-    const active =
-      link.id === "deskawake"
-        ? onDeskAwake
-        : onHome && link.id === currentId;
+    const label = copy.navLabels[link.id] ?? link.label;
 
+    if (link.type === "menu") {
+      return {
+        ...link,
+        label,
+        active: isSolutionPath(pathname),
+        children: resolveSolutions({ locale, pathname }),
+      };
+    }
+
+    const isAnchor = link.href.startsWith("#");
     return {
       ...link,
-      label: copy.navLabels[link.id] ?? link.label,
+      label,
       href: isAnchor && !onHome ? `/${link.href}` : link.href,
-      active,
+      active: onHome && link.id === currentId,
     };
   });
 }
@@ -65,7 +66,7 @@ export function resolveNav({
  */
 export function spyTargets(links = navLinks) {
   return links
-    .filter((link) => link.href.startsWith("#"))
+    .filter((link) => link.href?.startsWith("#"))
     .map((link) => link.id)
     .filter(Boolean);
 }

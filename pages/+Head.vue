@@ -5,7 +5,7 @@
   <link rel="preconnect" href="https://www.googletagmanager.com" />
   <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
   <link rel="manifest" href="/manifest.json" />
-  <meta name="theme-color" content="#F4F0E6" />
+  <meta name="theme-color" content="#E4EFE6" />
   <link rel="apple-touch-icon" href="/images/icons/icon-192x192.png" />
 
   <meta property="og:type" content="website" />

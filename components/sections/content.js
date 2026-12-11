@@ -11,8 +11,9 @@ export const hero = {
   title: "Software sob medida para o seu negócio.",
   lead: "Sites, sistemas e produtos de IA. A mesma engenharia que colocou o HelpMed em produção, aplicada ao seu problema.",
   primary: "Falar no WhatsApp",
-  secondary: "Ver soluções",
+  secondary: "Ver serviços",
   proof: "Produto próprio em produção: helpmed.app",
+  proofHref: "/helpmed",
 };
 
 /** Três pontos de partida — cada um com seu CTA contextual. */
@@ -73,7 +74,7 @@ export const segments = [
   },
 ];
 
-/** Nota de rodapé da seção de soluções. */
+/** Nota de rodapé da seção de serviços. */
 export const segmentsNote =
   "Todos os caminhos começam com uma conversa. Sem formulário, sem intermediário.";
 
@@ -86,34 +87,16 @@ export const rootMap = segments.map((segment) => ({
   href: `#${segment.id}`,
 }));
 
-/** HelpMed — prova própria em produção. */
-export const helpMed = {
-  label: "02 — Prova",
-  title: "IA complexa não é promessa. É produto nosso, em produção.",
-  lead: "O HelpMed busca em PubMed e SciELO, sintetiza artigos médicos e devolve referências para quem pesquisa. Está no ar, com usuários, não em um slide.",
-  facts: [
-    "Busca em PubMed e SciELO",
-    "Síntese com referências",
-    "Em produção em helpmed.app",
-  ],
-  link: "Conhecer o helpmed.app",
-  href: "https://helpmed.app",
-  cta: "Tenho um projeto desafiador",
-  ctaKey: "helpmed",
-  imageAlt:
-    "Interface do HelpMed com busca em PubMed e SciELO e síntese de artigos médicos",
-};
-
-/** Statement — a pausa conceitual entre a prova e o método. */
+/** Statement — a pausa conceitual entre os serviços e o método. */
 export const statement = {
-  label: "03 — Princípio",
+  label: "02 — Princípio",
   text: "Software não é um projeto que termina. É raiz que sustenta a operação: firme no presente, ramificada para o que vem. A gente projeta a fundação, não só a parte que aparece.",
   accentWord: "raiz",
 };
 
 /** Método — processo claro e diferenciais. */
 export const method = {
-  label: "04 — Método",
+  label: "03 — Método",
   title: "Sem surpresas. Um processo claro do primeiro contato à entrega.",
   lead: "Quatro etapas, entregas semanais e conversa direta com quem desenvolve.",
   steps: [

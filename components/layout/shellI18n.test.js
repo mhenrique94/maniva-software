@@ -4,6 +4,8 @@ import { whatsappE164 } from "./whatsapp.js";
 import {
   getShellCopy,
   getShellWaHref,
+  isHelpMedPath,
+  isSolutionPath,
   resolveShellLocale,
 } from "./shellI18n.ts";
 
@@ -53,12 +55,12 @@ test("getShellCopy: paridade estrita e strings não vazias", () => {
       assert.ok(value.trim().length > 0, `${locale}: string vazia em ${path}`);
     }
     assert.deepEqual(Object.keys(copy.navLabels).sort(), [
-      "deskawake",
-      "helpmed",
       "inicio",
       "metodo",
+      "servicos",
       "solucoes",
     ]);
+    assert.deepEqual(Object.keys(copy.connectionDescriptions), ["linkedin"]);
   }
 });
 
@@ -70,7 +72,21 @@ test("getShellCopy: inglês traduz os rótulos visíveis", () => {
   assert.equal(en.skipToContent, "Skip to content");
   assert.equal(pt.navLabels.metodo, "Como trabalhamos");
   assert.equal(en.navLabels.metodo, "How we work");
+  assert.equal(pt.navLabels.servicos, "Serviços");
+  assert.equal(en.navLabels.servicos, "Services");
+  assert.equal(pt.footerSolutionsTitle, "Soluções");
+  assert.equal(en.footerSolutionsTitle, "Solutions");
+  assert.equal(pt.solutionsMenuLabel, "Menu de soluções");
+  assert.equal(en.solutionsMenuLabel, "Solutions menu");
   assert.notEqual(pt.waMessage, en.waMessage);
+});
+
+test("reexporta os helpers de soluções do domínio", () => {
+  assert.equal(isHelpMedPath("/helpmed"), true);
+  assert.equal(isHelpMedPath("/deskawake"), false);
+  assert.equal(isSolutionPath("/helpmed"), true);
+  assert.equal(isSolutionPath("/deskawake/en"), true);
+  assert.equal(isSolutionPath("/"), false);
 });
 
 test("getShellWaHref: mantém o link pt-BR e localiza a mensagem em inglês", () => {

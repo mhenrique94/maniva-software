@@ -1,7 +1,6 @@
 <template>
   <HeroSection />
   <SegmentsSection />
-  <HelpMedSection />
   <StatementSection />
   <MethodologySection />
 
@@ -15,9 +14,6 @@ import StatementSection from "../../components/sections/StatementSection.vue";
 import { defineAsyncComponent } from "vue";
 import { Head } from "vike-vue/Head";
 
-const HelpMedSection = defineAsyncComponent(
-  () => import("../../components/sections/HelpMedSection.vue"),
-);
 const MethodologySection = defineAsyncComponent(
   () => import("../../components/sections/MethodologySection.vue"),
 );

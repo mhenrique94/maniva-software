@@ -4,7 +4,8 @@
   Aparece quando o CTA primário do hero sai da viewport e some quando o
   rodapé (`#contato`) está visível. Só existe abaixo de 1024px; respeita
   safe-area e fica abaixo do header no empilhamento. Reavalia os alvos a
-  cada troca de rota (client-side), permanecendo oculta em `/deskawake*`.
+  cada troca de rota (client-side), permanecendo oculta em `/helpmed` e
+  `/deskawake*`.
 -->
 <template>
   <div v-if="visible" class="maniva-actionbar">
@@ -28,7 +29,7 @@ import { computed, onMounted, onUnmounted, ref, watch } from "vue";
 import { usePageContext } from "vike-vue/usePageContext";
 import { Button } from "@ui";
 import { ctaLink, trackCta } from "@util/ctaActions";
-import { isDeskAwakePath } from "./shellI18n.ts";
+import { isSolutionPath } from "./shellI18n.ts";
 
 const pageContext = usePageContext();
 const pathname = computed(() => pageContext?.urlPathname ?? "/");
@@ -60,9 +61,9 @@ function observe(): void {
   if (typeof IntersectionObserver === "undefined") return;
 
   const heroCta = document.querySelector("[data-hero-cta]");
-  const onDeskAwake = isDeskAwakePath(pathname.value);
-  hasHeroCta.value = !onDeskAwake && Boolean(heroCta);
-  if (!onDeskAwake && heroCta) {
+  const onSolution = isSolutionPath(pathname.value);
+  hasHeroCta.value = !onSolution && Boolean(heroCta);
+  if (!onSolution && heroCta) {
     heroObserver = new IntersectionObserver(
       ([entry]) => {
         heroCtaVisible.value = entry.isIntersecting;

@@ -1,12 +1,17 @@
 /**
  * Textos e links localizados do shell global.
  *
- * O shell é compartilhado por `/`, `/deskawake` e `/deskawake/en`; apenas a
- * rota inglesa muda rótulos, mensagem do WhatsApp e textos institucionais,
- * preservando marca, razão social, CNPJ, número e e-mail.
+ * O shell é compartilhado por `/`, `/helpmed`, `/deskawake` e `/deskawake/en`;
+ * apenas a rota inglesa muda rótulos, mensagem do WhatsApp e textos
+ * institucionais, preservando marca, razão social, CNPJ, número e e-mail.
+ *
+ * A lista de soluções (menu `Soluções` e rodapé) vive em `data/solutions.ts`;
+ * aqui ficam apenas os rótulos do shell e os re-exports consumidos por
+ * `Header.vue`, `Footer.vue` e `MobileActionBar.vue`.
  */
 
-import type { DeskAwakeLocale } from "../../data/deskawake.ts";
+import type { SiteLocale } from "../../data/solutions.ts";
+import { isHelpMedPath, isSolutionPath } from "../../data/solutions.ts";
 import {
   deskawakePaths,
   isDeskAwakePath as isDeskAwakeRoute,
@@ -14,6 +19,8 @@ import {
 } from "../../utils/deskawakeRoutes.ts";
 // @ts-expect-error — módulo JS puro, testado com `node --test`
 import { defaultMessage, waLink } from "./whatsapp.js";
+
+export { isHelpMedPath, isSolutionPath };
 
 /** Rotas do produto reutilizadas pelo shell. */
 export const deskAwakePath = deskawakePaths["pt-BR"];
@@ -26,18 +33,20 @@ export interface ShellCopy {
   footerCloseTitle: string;
   footerCloseLine: string;
   footerNavTitle: string;
+  footerSolutionsTitle: string;
   footerConnectionsTitle: string;
   footerTagline: string;
   remoteLine: string;
   primaryNavLabel: string;
   mobileMenuLabel: string;
+  solutionsMenuLabel: string;
   openMenuLabel: string;
   closeMenuLabel: string;
   navLabels: Record<string, string>;
   connectionDescriptions: Record<string, string>;
 }
 
-const shellCopy: Record<DeskAwakeLocale, ShellCopy> = {
+const shellCopy: Record<SiteLocale, ShellCopy> = {
   "pt-BR": {
     skipToContent: "Pular para o conteúdo",
     headerCtaLabel: "Falar no WhatsApp",
@@ -45,24 +54,22 @@ const shellCopy: Record<DeskAwakeLocale, ShellCopy> = {
     footerCloseTitle: "Vamos tirar seu projeto do papel?",
     footerCloseLine: "Conte o que você precisa. A conversa começa no WhatsApp.",
     footerNavTitle: "Navegação",
+    footerSolutionsTitle: "Soluções",
     footerConnectionsTitle: "Conexões",
     footerTagline: "Sistemas com raízes sólidas para crescer com propósito.",
     remoteLine: "Atendimento remoto em todo o Brasil.",
     primaryNavLabel: "Navegação principal",
     mobileMenuLabel: "Menu de navegação",
+    solutionsMenuLabel: "Menu de soluções",
     openMenuLabel: "Abrir menu",
     closeMenuLabel: "Fechar menu",
     navLabels: {
       inicio: "Início",
+      servicos: "Serviços",
       solucoes: "Soluções",
-      helpmed: "HelpMed",
-      deskawake: "DeskAwake",
       metodo: "Como trabalhamos",
     },
     connectionDescriptions: {
-      helpmed: "Plataforma de IA para pesquisa e síntese de literatura médica",
-      deskawake:
-        "Página do DeskAwake, utilitário Linux open-source da Maniva Software",
       linkedin: "Maniva Software no LinkedIn",
     },
   },
@@ -75,23 +82,22 @@ const shellCopy: Record<DeskAwakeLocale, ShellCopy> = {
     footerCloseLine:
       "Tell us what you need. The conversation starts on WhatsApp.",
     footerNavTitle: "Navigation",
+    footerSolutionsTitle: "Solutions",
     footerConnectionsTitle: "Connections",
     footerTagline: "Systems with solid roots to grow with purpose.",
     remoteLine: "Remote service across Brazil.",
     primaryNavLabel: "Primary navigation",
     mobileMenuLabel: "Navigation menu",
+    solutionsMenuLabel: "Solutions menu",
     openMenuLabel: "Open menu",
     closeMenuLabel: "Close menu",
     navLabels: {
       inicio: "Home",
+      servicos: "Services",
       solucoes: "Solutions",
-      helpmed: "HelpMed",
-      deskawake: "DeskAwake",
       metodo: "How we work",
     },
     connectionDescriptions: {
-      helpmed: "AI platform for medical literature research and synthesis",
-      deskawake: "DeskAwake page, Maniva Software's open-source Linux utility",
       linkedin: "Maniva Software on LinkedIn",
     },
   },
@@ -105,7 +111,7 @@ export function normalizeShellPathname(pathname?: string): string {
   return withoutTrailing || "/";
 }
 
-export function resolveShellLocale(pathname?: string): DeskAwakeLocale {
+export function resolveShellLocale(pathname?: string): SiteLocale {
   return resolveDeskAwakeLocale(pathname);
 }
 
@@ -117,7 +123,7 @@ export function isDeskAwakePath(pathname?: string): boolean {
   return isDeskAwakeRoute(pathname);
 }
 
-export function getShellCopy(locale: DeskAwakeLocale): ShellCopy {
+export function getShellCopy(locale: SiteLocale): ShellCopy {
   return shellCopy[locale] ?? shellCopy["pt-BR"];
 }
 
@@ -126,7 +132,7 @@ export function getShellCopy(locale: DeskAwakeLocale): ShellCopy {
  * com o número canônico.
  */
 export function getShellWaHref(
-  locale: DeskAwakeLocale,
+  locale: SiteLocale,
   baseHrefPt: string,
 ): string {
   return locale === "en" ? waLink(getShellCopy(locale).waMessage) : baseHrefPt;

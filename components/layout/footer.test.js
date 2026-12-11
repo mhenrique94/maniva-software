@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import {
   company,
   quickLinks,
+  resolveFooterSolutions,
   connections,
   resolveConnections,
   footerBaseline,
@@ -18,14 +19,14 @@ test("company: marca, razão social e CNPJ corretos", () => {
   assert.equal(company.email, "contato@manivasoftware.com.br");
 });
 
-test("quickLinks: navegação exceto Início, sem duplicar DeskAwake", () => {
+test("quickLinks: Início, Serviços e Como trabalhamos", () => {
   assert.deepEqual(
     quickLinks().map((l) => l.id),
-    ["solucoes", "helpmed", "metodo"],
+    ["inicio", "servicos", "metodo"],
   );
   assert.deepEqual(
     quickLinks().map((l) => l.href),
-    ["#solucoes", "#helpmed", "#metodo"],
+    ["#inicio", "#servicos", "#metodo"],
   );
   assert.ok(quickLinks().every((l) => l.active === false));
 });
@@ -33,34 +34,63 @@ test("quickLinks: navegação exceto Início, sem duplicar DeskAwake", () => {
 test("quickLinks prefixa âncoras fora de / e localiza em inglês", () => {
   assert.deepEqual(
     quickLinks({ pathname: "/deskawake" }).map((l) => l.href),
-    ["/#solucoes", "/#helpmed", "/#metodo"],
+    ["/#inicio", "/#servicos", "/#metodo"],
   );
   assert.deepEqual(
     quickLinks({ pathname: "/deskawake/en", locale: "en" }).map((l) => l.label),
-    ["Solutions", "HelpMed", "How we work"],
+    ["Home", "Services", "How we work"],
   );
 });
 
-test("connections: HelpMed, DeskAwake interno e LinkedIn externo", () => {
+test("resolveFooterSolutions: HelpMed e DeskAwake internos", () => {
+  const items = resolveFooterSolutions();
+
+  assert.deepEqual(
+    items.map((item) => item.id),
+    ["helpmed", "deskawake"],
+  );
+  assert.deepEqual(
+    items.map((item) => item.href),
+    ["/helpmed", "/deskawake"],
+  );
+  assert.ok(items.every((item) => item.external === false));
+  assert.ok(items.every((item) => item.description.length > 0));
+  assert.ok(items.every((item) => item.active === false));
+});
+
+test("resolveFooterSolutions ativa pela rota e localiza o DeskAwake em inglês", () => {
+  const helpmed = resolveFooterSolutions({ pathname: "/helpmed" });
+  assert.equal(helpmed[0].active, true);
+  assert.equal(helpmed[1].active, false);
+
+  const deskawake = resolveFooterSolutions({ pathname: "/deskawake/en" });
+  assert.equal(deskawake[1].active, true);
+
+  const en = resolveFooterSolutions({ locale: "en" });
+  assert.equal(en[1].href, "/deskawake/en");
+  assert.match(en[0].description, /HelpMed/);
+});
+
+test("connections: apenas LinkedIn externo", () => {
   assert.deepEqual(
     connections.map((c) => c.label),
-    ["HelpMed.app", "DeskAwake", "LinkedIn"],
+    ["LinkedIn"],
   );
-  assert.equal(connections[0].href, "https://helpmed.app");
   assert.equal(connections[0].external, true);
-  assert.equal(connections[1].href, "/deskawake");
-  assert.equal(connections[1].external, false);
-  assert.equal(connections[2].external, true);
+  assert.equal(
+    connections[0].href,
+    "https://www.linkedin.com/company/maniva-software",
+  );
 });
 
-test("resolveConnections localiza descrições sem mudar links/flags", () => {
+test("resolveConnections localiza a descrição sem mudar links/flags", () => {
   const pt = resolveConnections();
   const en = resolveConnections({ locale: "en" });
 
   assert.deepEqual(en.map((c) => c.href), pt.map((c) => c.href));
   assert.deepEqual(en.map((c) => c.external), pt.map((c) => c.external));
+  assert.equal(pt[0].description, "Maniva Software no LinkedIn");
   assert.notEqual(en[0].description, pt[0].description);
-  assert.match(en[1].description, /DeskAwake/);
 });
 
 test("footerBaseline: copyright + tagline", () => {

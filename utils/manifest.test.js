@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 
 /**
  * Validação do `public/manifest.json` — identidade e cores da marca
- * Maniva Software no sistema "Raiz Firme".
+ * Maniva Software no sistema "Raiz Firme" com o Arco Botânico F3.
  */
 
 const manifestPath = fileURLToPath(
@@ -20,8 +20,8 @@ test("identidade da marca", () => {
   assert.deepEqual(manifest.categories, ["business", "technology", "software"]);
 });
 
-test("cores Raiz Firme", () => {
-  assert.equal(manifest.theme_color, "#F4F0E6");
+test("cores Raiz Firme com tema de copa F3", () => {
+  assert.equal(manifest.theme_color, "#E4EFE6");
   assert.equal(manifest.background_color, "#F4F0E6");
 });
 

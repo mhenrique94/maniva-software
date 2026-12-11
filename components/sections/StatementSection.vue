@@ -1,14 +1,19 @@
 <!--
-  StatementSection.vue — a pausa conceitual entre a prova e o método.
+  StatementSection.vue — a pausa conceitual entre os serviços e o método.
 
-  Faixa `paper`, label 03 — Princípio e o statement em tamanho de momento.
-  Sem CTA.
+  Faixa `ink`, label 02 — Princípio e o statement em tamanho de momento.
+  Sem CTA. O `StatementMoment` recebe `tone="on-dark"` para manter o
+  contraste em `bone`/`muted-dark`/`leaf-light` sobre a superfície escura.
 -->
 <template>
-  <Section id="principio" variant="paper" class="maniva-statement" aria-label="Princípio">
+  <Section id="principio" variant="ink" class="maniva-statement" aria-label="Princípio">
     <Container>
-      <p class="t-label">{{ statement.label }}</p>
-      <StatementMoment :text="statement.text" :accent-word="statement.accentWord" />
+      <p class="t-label statement-label">{{ statement.label }}</p>
+      <StatementMoment
+        :text="statement.text"
+        :accent-word="statement.accentWord"
+        tone="on-dark"
+      />
     </Container>
   </Section>
 </template>
@@ -21,6 +26,10 @@ import { statement } from "./content.js";
 </script>
 
 <style scoped>
+.statement-label {
+  color: var(--color-muted-dark);
+}
+
 /* No phone, o princípio também ocupa uma tela inteira (pausa entre provas). */
 @media (max-width: 1023px) {
   .maniva-statement.maniva-layer {

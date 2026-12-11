@@ -12,11 +12,17 @@ Pessoas e pequenos negócios que precisam de presença digital; empresas em cres
 
 ## Product Purpose
 
-Landing page institucional one-page de **Maniva Software** (`manivasoftware.com.br`). O produto existe para converter visitantes em contatos qualificados via WhatsApp, estabelecendo autoridade técnica e credibilidade através da prova concreta (HelpMed em produção).
+Site institucional e páginas de produto da **Maniva Software** (`manivasoftware.com.br`). A home apresenta os Serviços sob medida e converte visitantes em contatos qualificados via WhatsApp; as páginas de produto apresentam HelpMed e DeskAwake com proposta comercial própria.
+
+## Pages
+
+- `/` — home institucional: Hero, `01 — Serviços` (três segmentos), `02 — Princípio` e `03 — Método`, com o fechamento no rodapé.
+- `/helpmed` — página dedicada ao HelpMed, produto comercial de IA para pesquisa médica em produção (`helpmed.app`). A seção antiga de prova deixou de existir na home; o Hero linka para esta página.
+- `/deskawake` e `/deskawake/en` — página do DeskAwake (open-source, MIT) em pt-BR e inglês.
 
 ## Positioning
 
-Empresa de desenvolvimento de software sob medida com prova de competência real — HelpMed, plataforma de IA para pesquisa médica, é produto próprio em produção. Capacidade de entrega remota em todo o Brasil.
+Empresa de desenvolvimento de software sob medida com prova de competência real — HelpMed, plataforma de IA para pesquisa médica, é produto próprio em produção e tem página dedicada. Capacidade de entrega remota em todo o Brasil.
 
 ## Operating Context
 
@@ -28,7 +34,7 @@ Empresa de desenvolvimento de software sob medida com prova de competência real
 
 ## Capabilities and Constraints
 
-- Landing page estática (SSG via vike)
+- Site estático multipágina (SSG via vike)
 - Design system "Mandioca Rizomática" como base estética
 - SEO técnico com JSON-LD, meta tags e sitemap
 - Performance com budgets Lighthouse CI (LCP ≤ 2500ms, CLS ≤ 0.1)
@@ -46,7 +52,8 @@ Empresa de desenvolvimento de software sob medida com prova de competência real
 
 ## Evidence on Hand
 
-- HelpMed (`helpmed.app`) — plataforma de IA em produção, usada como prova de competência
+- HelpMed (`helpmed.app`) — plataforma de IA em produção, com página dedicada em `/helpmed`
+- DeskAwake — produto open-source (MIT), com página em `/deskawake` e `/deskawake/en`
 - Design system documentado na spec (cores, tipografia, formas orgânicas)
 - Componentes Vue 3 já implementados em `components/`
 - Design tokens em `design/tokens/`

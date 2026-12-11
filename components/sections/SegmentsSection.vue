@@ -1,15 +1,17 @@
 <!--
   SegmentsSection.vue — os três pontos de partida.
 
-  Faixa `paper-2`, cabeçalho com label/h2/lead e três cards 01/02/03. Cada
-  card abre uma conversa de WhatsApp com a mensagem do segmento.
+  Faixa `paper-2` (`#servicos`), cabeçalho com label/h2/lead e três cards
+  01/02/03. Cada card abre uma conversa de WhatsApp com a mensagem do
+  segmento; os ids `#pessoas`, `#empresas` e `#projetos` alimentam o
+  `RootDiagram` do hero.
 -->
 <template>
-  <Section id="solucoes" variant="surface" class="maniva-segments" aria-label="Soluções">
+  <Section id="servicos" variant="surface" class="maniva-segments" aria-label="Serviços">
     <Container>
       <div class="section-head">
         <div class="section-head__main">
-          <p class="t-label">01 — Soluções</p>
+          <p class="t-label">01 — Serviços</p>
           <Typography type="heading" level="2" class="section-head__title">
             Três pontos de partida. Um jeito de trabalhar.
           </Typography>
@@ -114,7 +116,7 @@ import { segments, segmentsNote } from "./content.js";
   }
 }
 
-/* A seção de soluções ocupa duas telas no phone (--h: 2). */
+/* A seção de serviços ocupa duas telas no phone (--h: 2). */
 @media (max-width: 639px) {
   .maniva-segments.maniva-layer {
     min-height: calc(2 * 100svh);
