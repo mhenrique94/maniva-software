@@ -133,7 +133,13 @@
     </div>
 
     <Transition name="maniva-menu">
-      <div v-if="menuOpen" id="maniva-menu-panel" ref="menuRef" class="maniva-menu-panel">
+      <div
+        v-if="menuOpen"
+        id="maniva-menu-panel"
+        ref="menuRef"
+        class="maniva-menu-panel"
+        tabindex="-1"
+      >
         <nav class="maniva-menu-panel__nav" :aria-label="copy.mobileMenuLabel">
           <template v-for="item in resolvedNav" :key="item.id">
             <div
@@ -152,7 +158,8 @@
                 :title="child.description"
                 @click="onAnchor"
               >
-                {{ child.label }}
+                <span class="maniva-menu-panel__child-label">{{ child.label }}</span>
+                <span class="maniva-menu-panel__summary">{{ child.summary }}</span>
               </a>
             </div>
             <a
@@ -428,6 +435,16 @@ async function onAnchor(event: Event) {
   }
 }
 
+function menuFocusables(): HTMLElement[] {
+  const root = menuRef.value;
+  if (!root) return [];
+  return Array.from(
+    root.querySelectorAll<HTMLElement>(
+      'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
+    ),
+  ).filter((el) => el.getClientRects().length > 0);
+}
+
 async function closeMenu({ restoreFocus = false } = {}) {
   menuOpen.value = false;
   if (restoreFocus) {
@@ -440,13 +457,47 @@ async function toggleMenu() {
   menuOpen.value = !menuOpen.value;
   if (menuOpen.value) {
     await nextTick();
-    menuRef.value?.querySelector<HTMLElement>("a")?.focus();
+    const first = menuFocusables()[0];
+    if (first) first.focus();
+    else menuRef.value?.focus();
   }
 }
 
 function onGlobalKey(event: KeyboardEvent) {
-  if (event.key === "Escape" && menuOpen.value) {
+  if (!menuOpen.value) return;
+  if (event.key === "Escape") {
     void closeMenu({ restoreFocus: true });
+    return;
+  }
+  if (event.key !== "Tab") return;
+
+  const root = menuRef.value;
+  if (!root) return;
+  const focusables = menuFocusables();
+  if (focusables.length === 0) {
+    event.preventDefault();
+    root.focus();
+    return;
+  }
+
+  const first = focusables[0];
+  const last = focusables[focusables.length - 1];
+  const active = document.activeElement as HTMLElement | null;
+  if (
+    !active ||
+    !root.contains(active) ||
+    !focusables.includes(active)
+  ) {
+    event.preventDefault();
+    (event.shiftKey ? last : first).focus();
+    return;
+  }
+  if (event.shiftKey && active === first) {
+    event.preventDefault();
+    last.focus();
+  } else if (!event.shiftKey && active === last) {
+    event.preventDefault();
+    first.focus();
   }
 }
 
@@ -527,6 +578,11 @@ watch(pathname, () => {
     width: min(100% - 10rem, 1280px);
     display: grid;
     grid-template-columns: 1fr auto 1fr;
+  }
+}
+@media (1024px <= width < 1200px) {
+  .maniva-header__inner {
+    grid-template-columns: auto 1fr auto;
   }
 }
 
@@ -719,6 +775,22 @@ watch(pathname, () => {
   height: 1.5px;
   background: currentColor;
 }
+@media (prefers-reduced-motion: no-preference) {
+  .maniva-burger__bar {
+    transition: transform 150ms ease;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .maniva-burger__bar {
+    transition: none;
+  }
+}
+.maniva-burger[aria-expanded="true"] .maniva-burger__bar:first-child {
+  transform: translateY(3.75px) rotate(45deg);
+}
+.maniva-burger[aria-expanded="true"] .maniva-burger__bar:last-child {
+  transform: translateY(-3.75px) rotate(-45deg);
+}
 
 @media (width >= 1024px) {
   .maniva-brand {
@@ -757,14 +829,16 @@ watch(pathname, () => {
   inset: 4.5rem 0 0;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: flex-start;
   padding: 2rem 1.5rem calc(2rem + env(safe-area-inset-bottom));
   background-color: var(--color-canopy-panel);
   overflow-y: auto;
+  overscroll-behavior: contain;
 }
 .maniva-menu-panel__nav {
   display: flex;
   flex-direction: column;
+  margin-block: auto;
 }
 .maniva-menu-panel__link {
   display: flex;
@@ -805,6 +879,17 @@ watch(pathname, () => {
   min-height: 3rem;
   padding-inline-start: 1.5rem;
   font-size: 1.5rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  text-align: center;
+}
+.maniva-menu-panel__summary {
+  font-family: var(--font-ui);
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: var(--color-canopy-muted);
 }
 .maniva-menu-panel__foot {
   display: flex;

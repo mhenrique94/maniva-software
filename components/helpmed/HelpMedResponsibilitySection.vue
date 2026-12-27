@@ -6,7 +6,7 @@
   produto, cross-domain e sem legenda solta.
 -->
 <template>
-  <Section variant="mineral" class="helpmed-resp" :aria-label="responsibility.label">
+  <Section id="responsabilidade" variant="mineral" class="helpmed-resp" :aria-label="responsibility.label">
     <Container>
       <HelpMedSectionHead
         :label="responsibility.label"
@@ -51,13 +51,20 @@
         {{ responsibility.directLinkLabel }}
         <Icon name="arrow-up-right" :size="14" aria-hidden="true" />
       </a>
+
+      <SectionRail
+        class="helpmed-resp__rail"
+        note="Produto da Maniva Software"
+        next-href="#contato"
+        next-label="↓ Contato"
+      />
     </Container>
   </Section>
 </template>
 
 <script setup lang="ts">
 import Container from "@layout/Container.vue";
-import { Card, Icon, Section, Typography } from "@ui";
+import { Card, Icon, Section, SectionRail, Typography } from "@ui";
 import { helpmedConfig } from "../../data/helpmed.ts";
 import HelpMedSectionHead from "./HelpMedSectionHead.vue";
 
@@ -124,6 +131,15 @@ const responsibility = helpmedConfig.responsibility;
   }
   .helpmed-resp__link:hover :deep(.maniva-icon) {
     transform: translate(2px, -2px);
+  }
+}
+
+@media (width >= 1024px) {
+  .helpmed-resp.maniva-layer {
+    min-height: auto;
+  }
+  .helpmed-resp__rail {
+    margin-top: clamp(2rem, 4vw, 3rem);
   }
 }
 </style>

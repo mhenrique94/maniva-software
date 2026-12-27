@@ -117,6 +117,11 @@ figure {
 body:has(#maniva-menu-panel) .maniva-actionbar {
   display: none;
 }
+/* Menu mobile aberto: trava o scroll da página; libera ao sair do DOM. */
+html:has(#maniva-menu-panel),
+body:has(#maniva-menu-panel) {
+  overflow: hidden;
+}
 
 @media (prefers-reduced-motion: reduce) {
   html {

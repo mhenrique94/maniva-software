@@ -6,10 +6,12 @@
   interno de volta aos serviços.
 -->
 <template>
-  <Section variant="ink" class="helpmed-eng" :aria-label="engineering.label">
-    <Container>
+  <Section id="engenharia" variant="ink" class="helpmed-eng" :aria-label="engineering.label">
+    <Container class="helpmed-eng__inner">
       <HelpMedSectionHead
         tone="dark"
+        layout="stack"
+        class="helpmed-eng__head"
         :label="engineering.label"
         :title="engineering.title"
         :lead="engineering.lead"
@@ -26,7 +28,12 @@
           <span class="helpmed-eng__number" aria-hidden="true">
             {{ pillar.number }}
           </span>
-          <Typography type="heading" level="3" tone="on-dark">
+          <Typography
+            type="heading"
+            level="3"
+            tone="on-dark"
+            class="helpmed-eng__pillar-title"
+          >
             {{ pillar.title }}
           </Typography>
           <p class="helpmed-eng__body">{{ pillar.body }}</p>
@@ -50,13 +57,21 @@
           <Icon name="arrow-right" :size="14" aria-hidden="true" />
         </a>
       </div>
+
+      <SectionRail
+        class="helpmed-eng__rail"
+        tone="dark"
+        note="Dossiê técnico · 3 provas"
+        next-href="#responsabilidade"
+        next-label="↓ 03 — Uso e responsabilidade"
+      />
     </Container>
   </Section>
 </template>
 
 <script setup lang="ts">
 import Container from "@layout/Container.vue";
-import { Button, Icon, Section, Typography } from "@ui";
+import { Button, Icon, Section, SectionRail, Typography } from "@ui";
 import { ctaLink, trackCta } from "@util/ctaActions";
 import { helpmedConfig } from "../../data/helpmed.ts";
 import HelpMedSectionHead from "./HelpMedSectionHead.vue";
@@ -140,6 +155,70 @@ const engineering = helpmedConfig.engineering;
   }
   .helpmed-eng__services:hover :deep(.maniva-icon) {
     transform: translateX(3px);
+  }
+}
+
+@media (width >= 1024px) {
+  .helpmed-eng.maniva-layer {
+    min-height: auto;
+  }
+  .helpmed-eng__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-areas:
+      "head pillars"
+      "actions pillars"
+      "rail rail";
+    column-gap: 1.5rem;
+    row-gap: 3rem;
+    align-items: start;
+  }
+  .helpmed-eng__head {
+    grid-area: head;
+  }
+  .helpmed-eng__pillars {
+    grid-area: pillars;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 2.5rem;
+  }
+  .helpmed-eng__pillar {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: baseline;
+    column-gap: 0.75rem;
+  }
+  .helpmed-eng__pillar:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+  .helpmed-eng__pillar + .helpmed-eng__pillar {
+    border-top: 1px solid var(--color-line-dark);
+  }
+  .helpmed-eng__number {
+    grid-column: 1;
+    grid-row: 1;
+    margin-bottom: 0;
+    font-size: 0.875rem;
+  }
+  .helpmed-eng__pillar-title {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .helpmed-eng__body {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: start;
+    margin-top: 1.5rem;
+  }
+  .helpmed-eng__actions {
+    grid-area: actions;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-top: 0;
+  }
+  .helpmed-eng__rail {
+    grid-area: rail;
+    margin-top: 1rem;
   }
 }
 </style>

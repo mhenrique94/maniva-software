@@ -6,7 +6,7 @@
   o espaçamento para as três seções de conteúdo da página.
 -->
 <template>
-  <div class="helpmed-head">
+  <div class="helpmed-head" :class="{ 'helpmed-head--stack': layout === 'stack' }">
     <div class="helpmed-head__main">
       <p
         class="t-label"
@@ -48,11 +48,13 @@ withDefaults(
     tone?: "light" | "dark";
     titleWidth?: string;
     leadWidth?: string;
+    layout?: "split" | "stack";
   }>(),
   {
     tone: "light",
     titleWidth: "30ch",
     leadWidth: "46ch",
+    layout: "split",
   },
 );
 </script>
@@ -81,6 +83,16 @@ withDefaults(
   }
   .helpmed-head__lead {
     grid-column: 7 / -1;
+  }
+  .helpmed-head--stack {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    margin-bottom: 0;
+  }
+  .helpmed-head--stack .helpmed-head__lead {
+    margin-top: clamp(2rem, 3vw, 2.75rem);
   }
 }
 </style>

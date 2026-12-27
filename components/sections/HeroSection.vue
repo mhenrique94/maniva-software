@@ -40,12 +40,19 @@
       </div>
 
       <RootDiagram class="hero-diagram" />
+
+      <SectionRail
+        class="hero-rail"
+        note="manivasoftware.com.br"
+        next-href="#servicos"
+        next-label="↓ 01 — Serviços"
+      />
     </Container>
   </Section>
 </template>
 
 <script lang="ts" setup>
-import { Button, Icon, Section, Typography } from "@ui";
+import { Button, Icon, Section, SectionRail, Typography } from "@ui";
 import Container from "@layout/Container.vue";
 import RootDiagram from "./RootDiagram.vue";
 import { hero } from "./content.js";
@@ -57,7 +64,7 @@ import { ctaLink, trackCta } from "@util/ctaActions";
 .maniva-hero.maniva-layer {
   min-height: 100svh;
   display: flex;
-  align-items: flex-start;
+  flex-direction: column;
   padding-block: 120px 64px;
 }
 .hero-grid {
@@ -68,8 +75,12 @@ import { ctaLink, trackCta } from "@util/ctaActions";
 }
 @media (width >= 1024px) {
   .hero-grid {
+    flex: 1;
+    min-height: 0;
     grid-template-columns: repeat(12, minmax(0, 1fr));
-    gap: 1.5rem;
+    grid-template-rows: 1fr auto;
+    column-gap: 1.5rem;
+    row-gap: 0.375rem;
     align-items: stretch;
   }
   .hero-text {
@@ -77,6 +88,13 @@ import { ctaLink, trackCta } from "@util/ctaActions";
   }
   .hero-diagram {
     grid-column: span 6;
+  }
+  .hero-grid .hero-diagram {
+    height: 100%;
+    align-self: stretch;
+  }
+  .hero-rail {
+    grid-column: 1 / -1;
   }
 }
 .hero-copy {
@@ -128,11 +146,6 @@ import { ctaLink, trackCta } from "@util/ctaActions";
 }
 .hero-diagram {
   min-height: 0;
-}
-@media (width >= 1024px) {
-  .hero-diagram {
-    align-self: center;
-  }
 }
 
 @media (max-width: 1023px) {

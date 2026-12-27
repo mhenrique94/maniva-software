@@ -31,13 +31,19 @@
         />
       </div>
 
-      <p class="segments-note">{{ segmentsNote }}</p>
+      <SectionRail
+        class="segments-rail"
+        :note="segmentsNote"
+        next-href="#principio"
+        next-label="↓ 02 — Princípio"
+        mobile="note"
+      />
     </Container>
   </Section>
 </template>
 
 <script lang="ts" setup>
-import { Section, Typography } from "@ui";
+import { Section, SectionRail, Typography } from "@ui";
 import Container from "@layout/Container.vue";
 import SegmentCard from "./SegmentCard.vue";
 import { segments, segmentsNote } from "./content.js";
@@ -64,6 +70,9 @@ import { segments, segmentsNote } from "./content.js";
   }
   .section-head__main {
     grid-column: span 6;
+  }
+  .section-head__title {
+    text-wrap: balance;
   }
   .section-head__lead {
     grid-column: 7 / -1;
@@ -92,12 +101,16 @@ import { segments, segmentsNote } from "./content.js";
   }
 }
 
-.segments-note {
-  margin-top: 2rem;
-  font-family: var(--font-ui);
-  font-size: 0.875rem;
-  line-height: 1.5;
-  color: var(--color-muted);
+@media (width >= 1024px) {
+  .maniva-segments.maniva-layer {
+    min-height: auto;
+  }
+  .segments-grid :deep(.maniva-card) {
+    padding: 1.5rem;
+  }
+  .segments-rail {
+    margin-top: clamp(2rem, 4vw, 3rem);
+  }
 }
 
 @media (max-width: 639px) {
@@ -110,9 +123,6 @@ import { segments, segmentsNote } from "./content.js";
   /* No phone, o card compacto aperta um passo para caber em duas telas. */
   .segments-grid :deep(.maniva-card) {
     padding: 1.125rem;
-  }
-  .segments-note {
-    margin-top: 1.5rem;
   }
 }
 

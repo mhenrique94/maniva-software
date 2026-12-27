@@ -6,7 +6,7 @@
   `ink`. Conteúdo factual vindo de `data/helpmed.ts`.
 -->
 <template>
-  <Section variant="mineral-surface" class="helpmed-product" :aria-label="product.label">
+  <Section id="produto" variant="mineral-surface" class="helpmed-product" :aria-label="product.label">
     <Container>
       <HelpMedSectionHead
         :label="product.label"
@@ -32,13 +32,20 @@
           <p class="helpmed-card__body">{{ card.body }}</p>
         </Card>
       </div>
+
+      <SectionRail
+        class="helpmed-product__rail"
+        note="Fluxo de pesquisa · 3 etapas"
+        next-href="#engenharia"
+        next-label="↓ 02 — Engenharia e mercado"
+      />
     </Container>
   </Section>
 </template>
 
 <script setup lang="ts">
 import Container from "@layout/Container.vue";
-import { Card, Section, Typography } from "@ui";
+import { Card, Section, SectionRail, Typography } from "@ui";
 import { helpmedConfig } from "../../data/helpmed.ts";
 import HelpMedSectionHead from "./HelpMedSectionHead.vue";
 
@@ -86,5 +93,16 @@ const product = helpmedConfig.product;
   font-size: 0.9375rem;
   line-height: 1.55;
   color: var(--color-muted);
+}
+@media (width >= 1024px) {
+  .helpmed-product.maniva-layer {
+    min-height: auto;
+  }
+  .helpmed-product__grid {
+    padding-top: clamp(2.25rem, 4vw, 3.75rem);
+  }
+  .helpmed-product__rail {
+    margin-top: clamp(2rem, 4vw, 3rem);
+  }
 }
 </style>
