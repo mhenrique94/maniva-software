@@ -67,7 +67,7 @@ function isValidIsoDate(value) {
 }
 
 export function sitemapLastmod({
-  route,
+  route: _route,
   sourcePaths = [],
   cwd = process.cwd(),
   execGit = execFileSync,
