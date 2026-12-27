@@ -26,6 +26,13 @@ test("HelpMed", () => {
   assert.equal(help.author.name, "Maniva Software");
   assert.equal(help.publisher.name, "Maniva Software");
   assert.equal(help.url, "https://helpmed.app");
+  assert.equal(help.inLanguage, "pt-BR");
+  assert.equal(
+    help.mainEntityOfPage,
+    "https://manivasoftware.com.br/helpmed",
+  );
+  assert.match(help.description, /PubMed/);
+  assert.match(help.description, /SciELO/);
 });
 
 test("WebSite", () => {

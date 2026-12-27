@@ -25,7 +25,7 @@ import { cardClasses } from "@ui/card.js";
 const props = defineProps({
   /** Elemento contenedor. */
   element: { type: String, default: "article" },
-  /** Superfície: plain | surface. */
+  /** Superfície: plain | surface | mineral. */
   variant: { type: String, default: "plain" },
   /** Acento do fio superior: leaf | clay | ink (ou nenhum). */
   accent: { type: String, default: null },

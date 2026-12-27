@@ -1,7 +1,7 @@
 <!--
   Button.vue — "Raiz Firme".
 
-  Três variantes planas (`primary`, `secondary`, `inverse`), raio 2px, altura
+  Quatro variantes planas (`primary`, `secondary`, `inverse`, `canopy`), raio 2px, altura
   de 48px. Interações sóbrias: hover sobe 1px, active afunda 1px — sempre
   gated por `prefers-reduced-motion`. `as="a"` aceita `href` real (CTA).
 -->
@@ -49,7 +49,7 @@ const props = defineProps({
   target: { type: String, default: null },
   /** Rel do link quando `as="a"`. */
   rel: { type: String, default: null },
-  /** Variante semântica: primary | secondary | inverse. */
+  /** Variante semântica: primary | secondary | inverse | canopy. */
   variant: { type: String, default: "primary" },
   /** Tamanho: sm | base | lg. */
   size: { type: String, default: "base" },

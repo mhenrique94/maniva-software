@@ -14,6 +14,7 @@ test("mensagens canônicas por CTA", () => {
     "segment2",
     "segment3",
     "helpmed",
+    "helpmedBuild",
     "close",
   ]);
   assert.equal(
@@ -22,6 +23,10 @@ test("mensagens canônicas por CTA", () => {
   );
   assert.equal(ctaMessages.helpmed, ctaMessages.segment3);
   assert.equal(ctaMessages.hero, ctaMessages.close);
+  assert.equal(
+    ctaMessages.helpmedBuild,
+    "Olá! Vi o HelpMed no site da Maniva Software e quero conversar sobre construir uma solução assim.",
+  );
 });
 
 test("ctaLink devolve sempre um link wa.me real", () => {
@@ -30,6 +35,9 @@ test("ctaLink devolve sempre um link wa.me real", () => {
   }
   assert.match(ctaLink("segment2"), /diagn%C3%B3stico/);
   assert.match(ctaLink("segment3"), /tecnicamente%20desafiador/);
+  assert.match(ctaLink("helpmedBuild"), /^https:\/\/wa\.me\/5515936182755\?text=/);
+  assert.match(ctaLink("helpmedBuild"), /HelpMed/);
+  assert.match(ctaLink("helpmedBuild"), /solu%C3%A7%C3%A3o/);
 });
 
 test("ctaLink com chave desconhecida cai na mensagem do hero", () => {

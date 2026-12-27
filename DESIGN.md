@@ -16,6 +16,19 @@ colors:
   clay: "#9A4E35"
   clay-dark: "#7A3E2A"
   bone: "#F4F0E6"
+  canopy: "#E4EFE6"
+  canopy-panel: "#F3F7F4"
+  canopy-line: "#C3D4C7"
+  canopy-muted: "#415447"
+  canopy-leaf: "#266D48"
+  root: "#30251F"
+  root-line: "#4F3E34"
+  root-muted: "#D4C8BE"
+  root-leaf: "#A4D1B0"
+  mineral: "#F8F7F4"
+  mineral-surface: "#EDF1EE"
+  mineral-stage: "#E7ECE8"
+  mineral-line: "#CBD5CE"
 typography:
   display:
     fontFamily: "Fraunces Variable, Fraunces, Georgia, serif"
@@ -87,12 +100,21 @@ components:
     textColor: "{colors.ink}"
     rounded: "{rounded.button}"
     minHeight: "48px"
+  button-canopy:
+    backgroundColor: "{colors.canopy-leaf}"
+    textColor: "{colors.bone}"
+    rounded: "{rounded.button}"
+    minHeight: "48px"
   card:
     backgroundColor: "{colors.paper}"
     border: "1px solid {colors.line}"
     rounded: "{rounded.card}"
     padding: "24px"
     accentTop: "3px"
+  card-mineral:
+    backgroundColor: "{colors.mineral}"
+    border: "1px solid {colors.mineral-line}"
+    rounded: "{rounded.card}"
   section-paper:
     backgroundColor: "{colors.paper}"
     textColor: "{colors.ink}"
@@ -102,6 +124,26 @@ components:
   section-ink:
     backgroundColor: "{colors.ink}"
     textColor: "{colors.bone}"
+  section-mineral:
+    backgroundColor: "{colors.mineral}"
+    textColor: "{colors.ink}"
+  section-mineral-surface:
+    backgroundColor: "{colors.mineral-surface}"
+    textColor: "{colors.ink}"
+  header-canopy:
+    backgroundColor: "{colors.canopy}"
+    borderBottom: "1px solid {colors.canopy-line}"
+    textColor: "{colors.canopy-muted}"
+  dropdown-canopy:
+    backgroundColor: "{colors.canopy-panel}"
+    border: "1px solid {colors.canopy-line}"
+    borderTop: "3px solid {colors.canopy-leaf}"
+    rounded: "{rounded.card}"
+  footer-root:
+    backgroundColor: "{colors.root}"
+    borderColor: "{colors.root-line}"
+    textColor: "{colors.root-muted}"
+    accentColor: "{colors.root-leaf}"
 ---
 
 # Design System: Raiz Firme — Maniva Software
@@ -118,13 +160,15 @@ ornamento.
 
 O conceito operacional é **a raiz é estrutura, não ornamento**: o tronco é a
 proposta de valor no hero; os ramos são os três segmentos, cada um com seu
-caminho de WhatsApp; a raiz profunda é o HelpMed, a prova que sustenta a
-promessa; o corte transversal é a marca (arcos concêntricos + haste).
+caminho de WhatsApp; o HelpMed é a raiz profunda, a prova que sustenta a
+promessa (hoje com página própria em `/helpmed`); o corte transversal é a marca
+(arcos concêntricos + haste).
 
-O sistema rejeita duas estéticas: o artesanal terroso (creme, marrom e mostarda,
-ondas, textura) e o SaaS genérico (azul corporativo, gradiente, glassmorphism,
-dashboard fake). Ele quer parecer engenharia de software premium: sóbrio,
-autoral, previsível e de alto contraste.
+O sistema define o **Arco Botânico F3** para o shell: copa verde-clara no topo
+e raiz marrom profunda na base. O sistema rejeita duas estéticas: o artesanal terroso
+(creme, mostarda e terracota, ondas, textura) e o SaaS genérico (azul
+corporativo, gradiente, glassmorphism, dashboard fake). Ele quer parecer
+engenharia de software premium: sóbrio, autoral, previsível e de alto contraste.
 
 **Key Characteristics:**
 
@@ -141,7 +185,31 @@ autoral, previsível e de alto contraste.
 ## Colors
 
 Papel bone e tinta verde-escura carregam a leitura; folha é ação; argila é
-acento. Não há cor fria e a paleta antiga não existe.
+acento. O sistema também define o Arco Botânico F3 (tokens de copa e raiz para
+o shell) e a variação Clínica Mineral C4 da página `/helpmed`. Não há cor fria
+e a paleta antiga não existe.
+
+### Arco Botânico F3 e Clínica Mineral C4
+
+| Token | Hex | Papel | Superfície / uso |
+|-------|-----|-------|------------------|
+| `canopy` | `#E4EFE6` | Fundo da copa | Barra fixa do Header |
+| `canopy-panel` | `#F3F7F4` | Fundo do menu | Dropdown desktop e menu mobile |
+| `canopy-line` | `#C3D4C7` | Fios da copa | Borda do Header, dropdown e menu mobile |
+| `canopy-muted` | `#415447` | Texto secundário | Links inativos, kickers e descrições do dropdown |
+| `canopy-leaf` | `#266D48` | Ação da copa | CTA do Header, fio do dropdown e traço ativo |
+| `root` | `#30251F` | Fundo da raiz | Rodapé em 3 colunas |
+| `root-line` | `#4F3E34` | Fios da raiz | Separadores e fio do legal |
+| `root-muted` | `#D4C8BE` | Texto secundário | Títulos de coluna, razão social, CNPJ e legal |
+| `root-leaf` | `#A4D1B0` | Destaque da raiz | Hover, item ativo, foco inverso e LogoMark |
+| `mineral` | `#F8F7F4` | Fundo C4 | Hero e faixa final de `/helpmed` |
+| `mineral-surface` | `#EDF1EE` | Superfície C4 | Faixa `01 — O produto` |
+| `mineral-stage` | `#E7ECE8` | Palco C4 | Moldura da captura real |
+| `mineral-line` | `#CBD5CE` | Fios C4 | Borda do palco e divisórias dos marcadores |
+
+Os pares de contraste F3/C4 (`#121A15`/`#E4EFE6`, `#415447`/`#F3F7F4`,
+`#F4F0E6`/`#266D48`, `#F4F0E6`/`#30251F`, `#1E5B3B`/`#E7ECE8` e demais) são
+validados em `components/ui/contrast.test.js`.
 
 ### Primary
 
@@ -157,7 +225,8 @@ acento. Não há cor fria e a paleta antiga não existe.
 - **Paper** (#F4F0E6): fundo principal.
 - **Paper 2** (#EAE3D4): única faixa de superfície clara (Soluções).
 - **Ink** (#121A15): texto principal (15,58:1 sobre paper) e faixa escura
-  (Prova HelpMed e rodapé).
+  (Prova HelpMed e rodapé legado); o Arco F3 define `root` (#30251F) para o
+  rodapé.
 - **Muted** (#56645B): texto secundário (5,48:1 sobre paper).
 - **Muted Dark** (#B9C4BA): texto secundário sobre `ink` (9,85:1).
 - **Line** (#D5CEBE): fios e bordas de card sobre paper.
@@ -224,13 +293,14 @@ O layout vive sobre um **grid base 6px**: o tema define `--spacing: 0.375rem`.
 
 - **Wrap:** `min(100% - 2 * gutter, 1280px)`, centrado. Gutters 24px (<640),
   48px (640–1023) e 80px (≥1024). Em 1440, conteúdo de x=80 a 1360.
-- **Grid:** 12 colunas, gutter 24px. Split canônico 6/6 (hero e HelpMed), texto
-  à esquerda e visual à direita, topo alinhado — nunca espelhar.
+- **Grid:** 12 colunas, gutter 24px. Split canônico 6/6 na home e 5/7 no Hero de
+  `/helpmed` (texto à esquerda e visual à direita, topo alinhado — nunca
+  espelhar).
 - **Ritmo:** cada seção ocupa exatamente 1 tela em 1440×900 (`min-height:
   100svh`), padding superior 120px e inferior 64px; no phone, 96px/48px.
 - **Separação:** só por mudança de superfície (`paper` → `paper-2` → `ink`) ou
-  espaço. Sem fios entre seções; fios de 1px só dentro de listas, cards e
-  tabelas.
+  espaço. `/helpmed` corre `mineral` → `mineral-surface` → `ink` → `mineral`.
+  Sem fios entre seções; fios de 1px só dentro de listas, cards e tabelas.
 - **Responsivo:** 1024 é o limiar de navegação desktop e do split; abaixo disso
   tudo empilha com texto primeiro. Sem overflow horizontal em 320.
 
@@ -261,6 +331,8 @@ raiz. Nada de canto assimétrico, pílula ou onda.
 - **Primary:** `leaf` + `bone`; hover `leaf-hover`.
 - **Secondary:** transparente, fio 1px `ink`, texto `ink`; hover inverte.
 - **Inverse:** `bone` + `ink`, para fundo escuro.
+- **Canopy:** `canopy-leaf` + `bone`, para o CTA do Header sobre a copa; hover
+  `leaf`.
 - **Hover / Focus:** `translateY(-1px)` no hover e `translateY(1px)` no active,
   ambos gated por reduced motion. Foco: anel 2px `leaf` com offset 2px; sobre
   `ink`, `leaf-light`.
@@ -269,13 +341,15 @@ raiz. Nada de canto assimétrico, pílula ou onda.
 
 - **Shape:** raio 0, fio 1px `line`, padding 24px (`compact`), 32px
   (`comfortable`) ou 40px (`loose`).
-- **Variantes:** `plain` (`paper`) e `surface` (`paper-2`).
+- **Variantes:** `plain` (`paper`), `surface` (`paper-2`) e `mineral`
+  (`mineral` com fio `mineral-line`).
 - **Acento:** fio superior de 3px — `leaf` (01), `clay` (02), `ink` (03).
 - **Hover:** sobe 2px; o fio escurece para `ink` a 35%.
 
 ### Section
 
-- **Variantes:** `paper`, `surface` (`paper-2`) e `ink`.
+- **Variantes:** `paper`, `surface` (`paper-2`), `ink`, `mineral` (`#F8F7F4`)
+  e `mineral-surface` (`#EDF1EE`).
 - **Ritmo:** `min-height: 100svh`, `scroll-margin-top` do header.
 - Sem clip-path, sem rizoma, sem variantes de vitalidade.
 
@@ -292,6 +366,8 @@ elemento real (`h1`…`h6`/`p`) deriva de `type`, sem pular níveis.
 - **Mobile (<1024px):** burger de 48px; menu full-screen com links grandes em
   Fraunces, CTA e e-mail. `aria-expanded`, `aria-controls`, Esc, foco no
   primeiro link e retorno ao burger.
+- **Glifos:** o 6º glifo é `caret-down` (`PhCaretDown`, rótulo "Expandir
+  menu"), registrado para o acionador `Soluções ▾` do Arco F3.
 
 ### Root Diagram (signature)
 
@@ -332,7 +408,8 @@ CTA do hero sai da viewport e some quando o rodapé (`#contato`) aparece. Respei
 
 - **Don't** introduzir sombra, gradiente, textura, blur ou clip-path.
 - **Don't** arredondar cards ou botões "para suavizar": a forma é reta.
-- **Don't** usar a paleta antiga (creme, marrom e mostarda).
+- **Don't** usar a paleta antiga (creme, mostarda e terracota): o marrom
+  `root` (#30251F) do rodapé é a única exceção intencional do Arco F3.
 - **Don't** trocar as famílias de papel: Fraunces não vai para body, Figtree não
   vai para display.
 - **Don't** usar pesos 600/700 — não são carregados e quebram a hierarquia.

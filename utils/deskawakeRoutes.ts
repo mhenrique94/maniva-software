@@ -7,15 +7,12 @@
  */
 
 import type { DeskAwakeLocale } from "../data/deskawake.ts";
+import { normalizePathname } from "./pathname.ts";
 
 export const deskawakePaths: Record<DeskAwakeLocale, string> = {
   "pt-BR": "/deskawake",
   en: "/deskawake/en",
 };
-
-function normalizePathname(urlPathname?: string): string {
-  return (urlPathname ?? "/").split(/[?#]/)[0].replace(/\/+$/, "");
-}
 
 export function resolveDeskAwakeLocale(urlPathname?: string): DeskAwakeLocale {
   const pathname = normalizePathname(urlPathname);

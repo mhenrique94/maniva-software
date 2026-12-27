@@ -12,6 +12,22 @@ test("paleta Raiz Firme", () => {
   assert.equal(hexFor("leaf-light"), "#9CC7A8");
 });
 
+test("paleta Arco Botânico F3 e Clínica Mineral C4", () => {
+  assert.equal(palette.canopy, "#E4EFE6");
+  assert.equal(palette["canopy-panel"], "#F3F7F4");
+  assert.equal(palette["canopy-line"], "#C3D4C7");
+  assert.equal(palette["canopy-muted"], "#415447");
+  assert.equal(palette["canopy-leaf"], "#266D48");
+  assert.equal(palette.root, "#30251F");
+  assert.equal(palette["root-line"], "#4F3E34");
+  assert.equal(palette["root-muted"], "#D4C8BE");
+  assert.equal(palette["root-leaf"], "#A4D1B0");
+  assert.equal(palette.mineral, "#F8F7F4");
+  assert.equal(palette["mineral-surface"], "#EDF1EE");
+  assert.equal(palette["mineral-stage"], "#E7ECE8");
+  assert.equal(palette["mineral-line"], "#CBD5CE");
+});
+
 test("contrastes mínimos", () => {
   assert.ok(contrastRatio(palette.ink, palette.paper) >= 7);
   assert.ok(contrastRatio(palette.muted, palette.paper) >= 4.5);
