@@ -1,15 +1,17 @@
 <!--
   SegmentsSection.vue — os três pontos de partida.
 
-  Faixa `paper-2`, cabeçalho com label/h2/lead e três cards 01/02/03. Cada
-  card abre uma conversa de WhatsApp com a mensagem do segmento.
+  Faixa `paper-2` (`#servicos`), cabeçalho com label/h2/lead e três cards
+  01/02/03. Cada card abre uma conversa de WhatsApp com a mensagem do
+  segmento; os ids `#pessoas`, `#empresas` e `#projetos` alimentam o
+  `RootDiagram` do hero.
 -->
 <template>
-  <Section id="solucoes" variant="surface" class="maniva-segments" aria-label="Soluções">
+  <Section id="servicos" variant="surface" class="maniva-segments" aria-label="Serviços">
     <Container>
       <div class="section-head">
         <div class="section-head__main">
-          <p class="t-label">01 — Soluções</p>
+          <p class="t-label">01 — Serviços</p>
           <Typography type="heading" level="2" class="section-head__title">
             Três pontos de partida. Um jeito de trabalhar.
           </Typography>
@@ -29,13 +31,19 @@
         />
       </div>
 
-      <p class="segments-note">{{ segmentsNote }}</p>
+      <SectionRail
+        class="segments-rail"
+        :note="segmentsNote"
+        next-href="#principio"
+        next-label="↓ 02 — Princípio"
+        mobile="note"
+      />
     </Container>
   </Section>
 </template>
 
 <script lang="ts" setup>
-import { Section, Typography } from "@ui";
+import { Section, SectionRail, Typography } from "@ui";
 import Container from "@layout/Container.vue";
 import SegmentCard from "./SegmentCard.vue";
 import { segments, segmentsNote } from "./content.js";
@@ -62,6 +70,9 @@ import { segments, segmentsNote } from "./content.js";
   }
   .section-head__main {
     grid-column: span 6;
+  }
+  .section-head__title {
+    text-wrap: balance;
   }
   .section-head__lead {
     grid-column: 7 / -1;
@@ -90,12 +101,16 @@ import { segments, segmentsNote } from "./content.js";
   }
 }
 
-.segments-note {
-  margin-top: 2rem;
-  font-family: var(--font-ui);
-  font-size: 0.875rem;
-  line-height: 1.5;
-  color: var(--color-muted);
+@media (width >= 1024px) {
+  .maniva-segments.maniva-layer {
+    min-height: auto;
+  }
+  .segments-grid :deep(.maniva-card) {
+    padding: 1.5rem;
+  }
+  .segments-rail {
+    margin-top: clamp(2rem, 4vw, 3rem);
+  }
 }
 
 @media (max-width: 639px) {
@@ -109,12 +124,9 @@ import { segments, segmentsNote } from "./content.js";
   .segments-grid :deep(.maniva-card) {
     padding: 1.125rem;
   }
-  .segments-note {
-    margin-top: 1.5rem;
-  }
 }
 
-/* A seção de soluções ocupa duas telas no phone (--h: 2). */
+/* A seção de serviços ocupa duas telas no phone (--h: 2). */
 @media (max-width: 639px) {
   .maniva-segments.maniva-layer {
     min-height: calc(2 * 100svh);

@@ -29,30 +29,33 @@
           >
             {{ hero.primary }}
           </Button>
-          <Button as="a" href="#solucoes" variant="secondary">
+          <Button as="a" href="#servicos" variant="secondary">
             {{ hero.secondary }}
           </Button>
         </div>
-        <a
-          class="hero-proof"
-          :href="helpMed.href"
-          target="_blank"
-          rel="noopener"
-        >
-          {{ hero.proof }} ↗
+        <a class="hero-proof" :href="hero.proofHref">
+          {{ hero.proof }}
+          <Icon name="arrow-right" :size="14" aria-hidden="true" />
         </a>
       </div>
 
       <RootDiagram class="hero-diagram" />
+
+      <SectionRail
+        class="hero-rail"
+        note="manivasoftware.com.br"
+        next-href="#servicos"
+        next-label="↓ 01 — Serviços"
+      />
     </Container>
   </Section>
 </template>
 
 <script lang="ts" setup>
-import { Button, Section, Typography } from "@ui";
+import { Button, Icon, Section, SectionRail, Typography } from "@ui";
 import Container from "@layout/Container.vue";
 import RootDiagram from "./RootDiagram.vue";
-import { helpMed, hero } from "./content.js";
+import { hero } from "./content.js";
 import { ctaLink, trackCta } from "@util/ctaActions";
 </script>
 
@@ -61,7 +64,7 @@ import { ctaLink, trackCta } from "@util/ctaActions";
 .maniva-hero.maniva-layer {
   min-height: 100svh;
   display: flex;
-  align-items: flex-start;
+  flex-direction: column;
   padding-block: 120px 64px;
 }
 .hero-grid {
@@ -72,8 +75,12 @@ import { ctaLink, trackCta } from "@util/ctaActions";
 }
 @media (width >= 1024px) {
   .hero-grid {
+    flex: 1;
+    min-height: 0;
     grid-template-columns: repeat(12, minmax(0, 1fr));
-    gap: 1.5rem;
+    grid-template-rows: 1fr auto;
+    column-gap: 1.5rem;
+    row-gap: 0.375rem;
     align-items: stretch;
   }
   .hero-text {
@@ -81,6 +88,13 @@ import { ctaLink, trackCta } from "@util/ctaActions";
   }
   .hero-diagram {
     grid-column: span 6;
+  }
+  .hero-grid .hero-diagram {
+    height: 100%;
+    align-self: stretch;
+  }
+  .hero-rail {
+    grid-column: 1 / -1;
   }
 }
 .hero-copy {
@@ -105,6 +119,7 @@ import { ctaLink, trackCta } from "@util/ctaActions";
 .hero-proof {
   display: inline-flex;
   align-items: center;
+  gap: 0.375rem;
   min-height: 2.75rem;
   margin-top: 1.5rem;
   font-family: var(--font-ui);
@@ -121,13 +136,16 @@ import { ctaLink, trackCta } from "@util/ctaActions";
   outline: var(--focus-width) solid var(--focus-color);
   outline-offset: var(--focus-offset);
 }
+@media (prefers-reduced-motion: no-preference) {
+  .hero-proof :deep(.maniva-icon) {
+    transition: transform 150ms ease;
+  }
+  .hero-proof:hover :deep(.maniva-icon) {
+    transform: translateX(3px);
+  }
+}
 .hero-diagram {
   min-height: 0;
-}
-@media (width >= 1024px) {
-  .hero-diagram {
-    align-self: center;
-  }
 }
 
 @media (max-width: 1023px) {

@@ -35,6 +35,7 @@
       "!*.spec.ts",
       "!**/*.ts.build-*.mjs",
       "!dist/*",
+      "!docs",
       "!node_modules/*",
       "!**/.DS_Store"
     ]

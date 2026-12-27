@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="66 26 116 214" preserveAspectRatio="xMidYMid meet" fill="none" aria-hidden="true">
+  <!--
+    Maniva — Tronco (card 02: Operação).
+    Eixo vertical contido, 3–4 terminações laterais, raízes pequenas na base.
+    Traço 1.5–1.6 (viewBox de referência 240); currentColor; sem preenchimento.
+  -->
+  <g stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- eixo principal -->
+    <path d="M120 228 C 118 202, 122 178, 120 154 C 118 130, 122 106, 121 82 C 120 64, 121 50, 121 38.5" stroke-width="1.6" />
+    <!-- ramo alto esquerdo -->
+    <path d="M120 92 C 106 86, 96 76, 90 66 C 86 60, 82 56, 80 54" />
+    <!-- ramo médio direito -->
+    <path d="M121 130 C 138 126, 152 116, 162 104 C 168 96, 172 88, 174 80" />
+    <!-- ramo baixo esquerdo -->
+    <path d="M120 166 C 108 162, 96 154, 86 144 C 80 138, 76 132, 74 128" />
+    <!-- ramo baixo direito -->
+    <path d="M121 176 C 134 172, 146 166, 154 158 C 160 152, 164 148, 166 146" />
+    <!-- raízes discretas na base -->
+    <path d="M120 228 C 108 232, 98 234, 90 236" stroke-width="1.6" />
+    <path d="M120 228 C 132 232, 142 234, 150 236" stroke-width="1.6" />
+  </g>
+  <!-- terminações vazadas -->
+  <g fill="none" stroke="currentColor" stroke-width="1.5">
+    <circle cx="121" cy="34" r="4.5" />
+    <circle cx="78" cy="50" r="4.5" />
+    <circle cx="176" cy="76" r="4.5" />
+  </g>
+</svg>

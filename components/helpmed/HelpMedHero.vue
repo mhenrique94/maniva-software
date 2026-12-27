@@ -41,6 +41,7 @@
             leading-icon="whatsapp"
             target="_blank"
             rel="noopener"
+            class="helpmed-hero__build"
             @click="trackCta('helpmed_hero_build_cta', 'ambitious_projects')"
           >
             {{ hero.secondaryCta }}
@@ -82,13 +83,20 @@
           </ul>
         </figcaption>
       </figure>
+
+      <SectionRail
+        class="helpmed-hero__rail"
+        note="helpmed.app"
+        next-href="#produto"
+        next-label="↓ 01 — O produto"
+      />
     </Container>
   </Section>
 </template>
 
 <script setup lang="ts">
 import Container from "@layout/Container.vue";
-import { Button, Section, Typography } from "@ui";
+import { Button, Section, SectionRail, Typography } from "@ui";
 import { ctaLink, trackCta } from "@util/ctaActions";
 import { helpmedConfig } from "../../data/helpmed.ts";
 
@@ -104,15 +112,46 @@ const screenshot = hero.screenshot;
   align-items: start;
 }
 @media (width >= 1024px) {
+  .helpmed-hero.maniva-layer {
+    display: flex;
+    flex-direction: column;
+  }
   .helpmed-hero__grid {
+    flex: 1;
+    min-height: 0;
     grid-template-columns: repeat(12, minmax(0, 1fr));
-    gap: 1.5rem;
+    grid-template-rows: 1fr auto;
+    column-gap: 1.5rem;
+    row-gap: 0;
+    align-items: center;
   }
   .helpmed-hero__copy {
     grid-column: span 5;
   }
   .helpmed-hero__stage {
     grid-column: span 7;
+  }
+  .helpmed-hero__rail {
+    grid-column: 1 / -1;
+  }
+  /* O CTA secundário atende outro público: vira link discreto no desktop. */
+  .helpmed-hero__actions .helpmed-hero__build {
+    border: 0;
+    background-color: transparent;
+    padding: 0;
+    min-height: 2.75rem;
+    font-size: 0.875rem;
+    color: var(--color-leaf);
+    gap: 0.375rem;
+    text-decoration: none;
+  }
+  .helpmed-hero__actions .helpmed-hero__build:hover:not(:disabled),
+  .helpmed-hero__actions .helpmed-hero__build:active:not(:disabled) {
+    background-color: transparent;
+    color: var(--color-leaf-hover);
+    transform: none;
+    text-decoration: underline;
+    text-underline-offset: 0.2rem;
   }
 }
 

@@ -2,7 +2,6 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   footerClose,
-  helpMed,
   hero,
   method,
   rootMap,
@@ -14,7 +13,8 @@ test("hero: proposta de valor curta e direta", () => {
   assert.ok(hero.title.length <= 45);
   assert.match(hero.lead, /HelpMed/);
   assert.equal(hero.primary, "Falar no WhatsApp");
-  assert.equal(hero.secondary, "Ver soluções");
+  assert.equal(hero.secondary, "Ver serviços");
+  assert.equal(hero.proofHref, "/helpmed");
 });
 
 test("três segmentos por dor, cada um com CTA e audiência", () => {
@@ -57,22 +57,17 @@ test("rootMap deriva os links do diagrama", () => {
   );
 });
 
-test("HelpMed: prova própria com três fatos", () => {
-  assert.equal(helpMed.facts.length, 3);
-  assert.match(helpMed.title, /produção/);
-  assert.match(helpMed.lead, /PubMed/);
-  assert.equal(helpMed.href, "https://helpmed.app");
-});
-
 test("statement: 12–40 palavras com a palavra de acento", () => {
   const words = statement.text.split(/\s+/).length;
   assert.ok(words >= 12);
   assert.ok(words <= 40);
+  assert.equal(statement.label, "02 — Princípio");
   assert.equal(statement.accentWord, "raiz");
   assert.match(statement.text, /raiz/);
 });
 
 test("método: quatro passos e três diferenciais", () => {
+  assert.equal(method.label, "03 — Método");
   assert.equal(method.steps.length, 4);
   assert.deepEqual(
     method.steps.map((s) => s.title),
@@ -90,7 +85,6 @@ test("conteúdo sem palavras em espanhol", () => {
   const text = JSON.stringify({
     hero,
     segments,
-    helpMed,
     statement,
     method,
     footerClose,

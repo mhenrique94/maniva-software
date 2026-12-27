@@ -1,17 +1,16 @@
 /**
- * Dados institucionais do rodapé — coluna institucional, links de navegação
- * e conexões. Consumido por `Footer.vue`.
+ * Dados institucionais do rodapé — coluna institucional, links de navegação,
+ * soluções e conexões. Consumido por `Footer.vue`.
  *
  * Fonte canônica: CONTEXT.md "Identidade & marca". A sede fiscal não é local
  * de atendimento; o rodapé institucional é o lugar da razão social e do CNPJ.
+ * As soluções (HelpMed e DeskAwake) vêm de `data/solutions.ts`, a mesma fonte
+ * do menu `Soluções` do Header.
  */
 
+import { resolveSolutions } from "../../data/solutions.ts";
 import { navLinks } from "./nav.js";
-import {
-  deskAwakePath,
-  getShellCopy,
-  isHomePath,
-} from "./shellI18n.ts";
+import { getShellCopy, isHomePath } from "./shellI18n.ts";
 
 /** Coluna 1 — Institucional. */
 export const company = {
@@ -22,10 +21,7 @@ export const company = {
   email: "contato@manivasoftware.com.br",
 };
 
-/**
- * Coluna 2 — Links de navegação da home (exceto Início).
- * DeskAwake fica apenas em Conexões, sem duplicação.
- */
+/** Coluna 2 — Links de navegação da home. */
 export function quickLinks({
   links = navLinks,
   pathname = "/",
@@ -35,7 +31,7 @@ export function quickLinks({
   const onHome = isHomePath(pathname);
 
   return links
-    .filter((link) => link.href.startsWith("#") && link.id !== "inicio")
+    .filter((link) => link.href?.startsWith("#"))
     .map((link) => ({
       ...link,
       label: copy.navLabels[link.id] ?? link.label,
@@ -44,22 +40,26 @@ export function quickLinks({
     }));
 }
 
-/** Coluna 3 — Conexões: HelpMed, DeskAwake interno e LinkedIn. */
-export const connections = [
-  {
-    label: "HelpMed.app",
-    href: "https://helpmed.app",
-    external: true,
-    description:
-      "Plataforma de IA para pesquisa e síntese de literatura médica",
-  },
-  {
-    label: "DeskAwake",
-    href: deskAwakePath,
+/**
+ * Coluna 3 — Soluções: HelpMed e DeskAwake como links internos, com estado
+ * `active` pela rota atual.
+ */
+export function resolveFooterSolutions({
+  locale = "pt-BR",
+  pathname = "/",
+} = {}) {
+  return resolveSolutions({ locale, pathname }).map((solution) => ({
+    id: solution.id,
+    label: solution.label,
+    href: solution.href,
     external: false,
-    description:
-      "Página do DeskAwake, utilitário Linux open-source da Maniva Software",
-  },
+    description: solution.description,
+    active: solution.active,
+  }));
+}
+
+/** Coluna 3 — Conexões: apenas LinkedIn externo. */
+export const connections = [
   {
     label: "LinkedIn",
     href: "https://www.linkedin.com/company/maniva-software",
@@ -69,8 +69,6 @@ export const connections = [
 ];
 
 const connectionKeys = {
-  "https://helpmed.app": "helpmed",
-  [deskAwakePath]: "deskawake",
   "https://www.linkedin.com/company/maniva-software": "linkedin",
 };
 
@@ -106,6 +104,7 @@ export const footerLinkClasses = [
 export default {
   company,
   quickLinks,
+  resolveFooterSolutions,
   connections,
   resolveConnections,
   remoteLine,

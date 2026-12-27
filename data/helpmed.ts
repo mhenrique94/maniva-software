@@ -64,7 +64,7 @@ export interface HelpMedConfig {
     pillars: [HelpMedPillar, HelpMedPillar, HelpMedPillar];
     primaryCta: string;
     servicesLinkLabel: string;
-    servicesHref: "/";
+    servicesHref: "/#servicos";
   };
   responsibility: {
     label: string;
@@ -138,7 +138,7 @@ export const helpmedConfig: HelpMedConfig = {
   },
   engineering: {
     label: "02 — Engenharia e mercado",
-    title: "IA aplicada a um domínio crítico. Em operação contínua.",
+    title: "IA aplicada a um domínio crítico. Em\u00a0operação contínua.",
     lead: "O HelpMed é o que a Maniva Software entrega quando o problema exige engenharia de verdade.",
     pillars: [
       {
@@ -159,7 +159,7 @@ export const helpmedConfig: HelpMedConfig = {
     ],
     primaryCta: "Tenho um projeto desafiador",
     servicesLinkLabel: "Ver os serviços da Maniva Software",
-    servicesHref: "/",
+    servicesHref: "/#servicos",
   },
   responsibility: {
     label: "03 — Uso e responsabilidade",

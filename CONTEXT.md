@@ -14,12 +14,14 @@
 | **Mandioca Rizomática** | Design system da landing — paleta paper/ink/leaf/clay, tipografia (Fraunces + Figtree), grid/base 6px; organicidade na estrutura e no desenho da raiz, não em ornamento. | "Modern Organic Tech", "Age Maniva Tech", "Estética Maniva" (rótulos anteriores). |
 | **Razão social (identidade legal)** | "MANIVA SOFTWARE E TECNOLOGIA LTDA", CNPJ `66.739.634/0001-79` (§5.8); em JSON-LD como `legalName` + `taxID`. | Usar no lugar da marca visivelmente (rodapé institucional é o lugar). |
 | **Sede fiscal** | Endereço de cadastro no CNPJ (Porto Alegre). É conformidade legal; **não** é atendimento e não aparece como local de operação no conteúdo. | Retratar como unidade de atendimento presencial. |
+| **Shell (Arco Botânico F3)** | Header em verde-copa `#E4EFE6` com quatro itens e disclosure `Soluções ▾`; rodapé em marrom-raiz `#30251F` em 3 colunas, com `Soluções` acima de `Conexões`. | Reintroduzir os produtos misturados em `Conexões` ou tratar o menu `Soluções` como página. |
 
 ## Mercado e operação
 
 | Termo | Definição | Evitar |
 |-------|-----------|--------|
 | **Atuação** | Atendimento remoto em todo o Brasil; sem estratégia geo-localizada e sem `LocalBusiness` no JSON-LD nesta fase (§6.1). | "Atuação a partir de Votorantim/Sorocaba" e claims geográficos similares. |
+| **Serviços** | Seção de contratação sob medida na home (`#servicos`, `01 — Serviços`) com os três segmentos de audiência e CTAs contextuais. O rótulo "Soluções" fica reservado ao menu de produtos. | Usar "Soluções" para os segmentos de serviço. |
 | **Segmento de audiência** | Agrupamento do público pela **necessidade/problema**, não por porte nem por cargo/personagem. | "Persona" (não há arquétipos demográficos, só segmentos por dor). |
 | **Pessoas e pequenos negócios** | Segmento 1 — precisa de presença digital que ainda não tem (site inexistente ou que não funciona). CTA: "Quero meu site profissional sem dor técnica". | — |
 | **Empresas em crescimento** | Segmento 2 — já têm sistema/operação, mas o sistema trava o crescimento (legado, processos manuais, equipe sobrecarregada). CTA: "Diagnóstico técnico do seu sistema atual". | "Empresas estabelecidas" (rótulo antigo). |
@@ -29,8 +31,8 @@
 
 | Termo | Definição | Evitar |
 |-------|-----------|--------|
-| **HelpMed** | Plataforma de IA para pesquisa e síntese de literatura médica (`helpmed.app`); **produto da própria Maniva** (autoria real), usado na landing como **prova de competência** com link direto (cross-domain, beneficia o SEO da HelpMed). JSON-LD permite `SoftwareApplication` com `author`/`publisher` = Maniva. | "Incubada como entidade/empresa separada"; tratar como case de terceiro. |
-| **Prova de competência** | Narrativa de credibilidade baseada em resultados concretos (HelpMed em produção, anos em sistemas de escala). | Portfólio extenso e menção de clientes não citados. |
+| **HelpMed** | Plataforma de IA para pesquisa e síntese de literatura médica (`helpmed.app`); **produto da própria Maniva** (autoria real) com página dedicada em `/helpmed`, linkada a partir da home como **prova de competência**. JSON-LD `SoftwareApplication` com `author`/`publisher` = Maniva na rota do produto. | "Incubada como entidade/empresa separada"; tratar como case de terceiro. |
+| **Prova de competência** | Narrativa de credibilidade baseada em resultados concretos (HelpMed em produção, anos em sistemas de escala); a home linka para a página dedicada `/helpmed`. | Portfólio extenso e menção de clientes não citados. |
 | **CTA contextual** | Ação de conversão adaptada ao segmento, com mensagem WhatsApp pré-preenchida (§5.10). | Um único CTA de WhatsApp para todos os visitantes. |
 
 ## Glossário técnico do implementador

@@ -11,6 +11,7 @@ de ícones, contraste) — testado com `node --test`.
 | `Button.vue` | `variant` (primary/secondary/inverse/canopy) · `size` (sm/base/lg) · `loading` · `disabled` · `full` · `leadingIcon`/`trailingIcon` · `as`/`href` · `type` | `button.js` |
 | `Card.vue` | `variant` (plain/surface/mineral) · `accent` (leaf/clay/ink/null) · `density` (compact/comfortable/loose) · `padding` · `element` · slots `header`/default/`actions` | `card.js` |
 | `Section.vue` | `variant` (paper/surface/ink/mineral/mineral-surface) · `as` · `ariaLabel` | `section.js` |
+| `SectionRail.vue` | `note` · `nextHref` · `nextLabel` · `mobile` (hidden/note) · `tone` (light/dark) | `sectionRail.js` |
 | `Typography.vue` | `type` (display/heading/body/caption) · `level` (1–6 o sm/base/lg) · `tone` (primary/secondary/on-dark/accent/leaf) · `weight` | `typography.js` |
 | `Icon.vue` | `name` (whatsapp/arrow-right/arrow-up-right/envelope/linkedin/caret-down) · `weight` · `size` · `color` · `label` | `icons.js` |
 

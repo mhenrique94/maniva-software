@@ -1,12 +1,12 @@
 <!--
-  Footer.vue — fechamento + rodapé "Raiz Firme".
+  Footer.vue — fechamento + rodapé do Arco Botânico F3.
 
-  Faixa `ink` com bloco de fechamento (h2, linha, CTA inverse e e-mail),
-  três colunas (marca/legal, navegação, conexões) e base legal. O CNPJ e a
-  razão social vivem aqui (CONTEXT.md), não como local de atendimento.
-  `id="contato"` é o alvo do IntersectionObserver da barra mobile.
-  Em `/deskawake/en`, textos e wa.me em inglês; DeskAwake é link interno
-  (sem target/rel nem seta externa).
+  Faixa `root` com bloco de fechamento (h2, linha, CTA inverse e e-mail),
+  três colunas (marca/legal, navegação, soluções acima de conexões) e base
+  legal. O CNPJ e a razão social vivem aqui (CONTEXT.md), não como local de
+  atendimento. `id="contato"` é o alvo do IntersectionObserver da barra
+  mobile. Em `/deskawake/en`, textos e wa.me em inglês; HelpMed e DeskAwake
+  são links internos (sem target/rel nem seta externa).
 -->
 <template>
   <footer id="contato" class="maniva-footer">
@@ -26,6 +26,7 @@
             leading-icon="whatsapp"
             target="_blank"
             rel="noopener"
+            class="maniva-footer__cta"
             @click="trackCta('footer_cta', 'all')"
           >
             {{ copy.headerCtaLabel }}
@@ -73,26 +74,44 @@
         </div>
 
         <div class="maniva-footer__col">
-          <h3 class="maniva-footer__title">{{ copy.footerConnectionsTitle }}</h3>
-          <ul class="maniva-footer__links">
-            <li v-for="conn in resolvedConnections" :key="conn.href">
-              <a
-                :href="conn.href"
-                :target="conn.external ? '_blank' : null"
-                :rel="conn.external ? 'noopener' : null"
-                :title="conn.description"
-                :class="footerLinkClasses"
-              >
-                {{ conn.label }}
-                <Icon
-                  v-if="conn.external"
-                  name="arrow-up-right"
-                  :size="14"
-                  aria-hidden="true"
-                />
-              </a>
-            </li>
-          </ul>
+          <div class="maniva-footer__group">
+            <h3 class="maniva-footer__title">{{ copy.footerSolutionsTitle }}</h3>
+            <ul class="maniva-footer__links">
+              <li v-for="solution in footerSolutions" :key="solution.id">
+                <a
+                  :href="solution.href"
+                  :title="solution.description"
+                  :aria-current="solution.active ? 'page' : null"
+                  :class="footerLinkClasses"
+                >
+                  {{ solution.label }}
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="maniva-footer__group maniva-footer__group--connections">
+            <h3 class="maniva-footer__title">{{ copy.footerConnectionsTitle }}</h3>
+            <ul class="maniva-footer__links">
+              <li v-for="conn in resolvedConnections" :key="conn.href">
+                <a
+                  :href="conn.href"
+                  :target="conn.external ? '_blank' : null"
+                  :rel="conn.external ? 'noopener' : null"
+                  :title="conn.description"
+                  :class="footerLinkClasses"
+                >
+                  {{ conn.label }}
+                  <Icon
+                    v-if="conn.external"
+                    name="arrow-up-right"
+                    :size="14"
+                    aria-hidden="true"
+                  />
+                </a>
+              </li>
+            </ul>
+          </div>
         </div>
       </div>
 
@@ -116,6 +135,7 @@ import {
   footerLinkClasses,
   quickLinks,
   resolveConnections,
+  resolveFooterSolutions,
 } from "@layout/footer.js";
 import { waLink } from "@layout/whatsapp.js";
 import { ctaLink, trackCta } from "@util/ctaActions";
@@ -133,6 +153,9 @@ const copy = computed(() => getShellCopy(locale.value));
 const quick = computed(() =>
   quickLinks({ pathname: pathname.value, locale: locale.value }),
 );
+const footerSolutions = computed(() =>
+  resolveFooterSolutions({ pathname: pathname.value, locale: locale.value }),
+);
 const resolvedConnections = computed(() =>
   resolveConnections({ locale: locale.value }),
 );
@@ -148,7 +171,7 @@ const baseline = computed(() =>
 
 <style scoped>
 .maniva-footer {
-  background-color: var(--color-ink);
+  background-color: var(--color-root);
   color: var(--color-bone);
   padding-block: clamp(5rem, 8vw, 7.5rem) 2rem;
 }
@@ -171,7 +194,7 @@ const baseline = computed(() =>
   font-family: var(--font-ui);
   font-size: 1.125rem;
   line-height: 1.5;
-  color: var(--color-muted-dark);
+  color: var(--color-root-muted);
   max-width: 52ch;
 }
 .maniva-footer__close-actions {
@@ -179,6 +202,12 @@ const baseline = computed(() =>
   flex-wrap: wrap;
   align-items: center;
   gap: 1rem 1.75rem;
+}
+.maniva-footer__cta:hover {
+  background-color: var(--color-root-leaf);
+}
+.maniva-footer__cta:focus-visible {
+  outline-color: var(--color-root-leaf);
 }
 .maniva-footer__email {
   display: inline-flex;
@@ -191,10 +220,10 @@ const baseline = computed(() =>
   text-underline-offset: 0.25rem;
 }
 .maniva-footer__email:hover {
-  color: var(--color-leaf-light);
+  color: var(--color-root-leaf);
 }
 .maniva-footer__email:focus-visible {
-  outline: var(--focus-width) solid var(--focus-inverse-color);
+  outline: var(--focus-width) solid var(--color-root-leaf);
   outline-offset: var(--focus-offset);
 }
 
@@ -219,7 +248,7 @@ const baseline = computed(() =>
   align-items: center;
   gap: 0.5rem;
   margin-bottom: 1rem;
-  color: var(--color-leaf-light);
+  color: var(--color-root-leaf);
 }
 .maniva-footer__wordmark {
   display: inline-flex;
@@ -237,14 +266,14 @@ const baseline = computed(() =>
   font-family: var(--font-ui);
   font-size: 0.875rem;
   font-weight: 500;
-  color: var(--color-muted-dark);
+  color: var(--color-root-muted);
 }
 .maniva-footer__legal {
   margin: 0 0 0.375rem;
   font-family: var(--font-ui);
   font-size: 0.8125rem;
   line-height: 1.5;
-  color: var(--color-muted-dark);
+  color: var(--color-root-muted);
 }
 .maniva-footer__title {
   margin: 0 0 1rem;
@@ -252,7 +281,12 @@ const baseline = computed(() =>
   font-size: 0.8125rem;
   font-weight: 500;
   letter-spacing: 0.01em;
-  color: var(--color-muted-dark);
+  color: var(--color-root-muted);
+}
+.maniva-footer__group--connections {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--color-root-line);
 }
 .maniva-footer__contact,
 .maniva-footer__links {
@@ -279,9 +313,12 @@ const baseline = computed(() =>
 }
 .maniva-footer__contact a:hover,
 .maniva-footer__links a:hover {
-  color: var(--color-leaf-light);
+  color: var(--color-root-leaf);
   text-decoration: underline;
   text-underline-offset: 0.25rem;
+}
+.maniva-footer__links a[aria-current="page"] {
+  color: var(--color-root-leaf);
 }
 /* O anel de foco aparece de uma vez (sem transição de outline-color). */
 .maniva-footer__contact a,
@@ -291,21 +328,21 @@ const baseline = computed(() =>
 }
 .maniva-footer__contact a:focus-visible,
 .maniva-footer__links a:focus-visible {
-  outline: var(--focus-width) solid var(--focus-inverse-color);
+  outline: var(--focus-width) solid var(--color-root-leaf);
   outline-offset: var(--focus-offset);
 }
 
 .maniva-footer__base {
   margin-top: clamp(3rem, 6vw, 5rem);
   padding-top: 1.5rem;
-  border-top: 1px solid var(--color-line-dark);
+  border-top: 1px solid var(--color-root-line);
 }
 .maniva-footer__base p {
   margin: 0 0 0.375rem;
   font-family: var(--font-ui);
   font-size: 0.8125rem;
   line-height: 1.5;
-  color: var(--color-muted-dark);
+  color: var(--color-root-muted);
 }
 
 /* No phone a barra de ação cobre a base: reserva o espaço do legal. */

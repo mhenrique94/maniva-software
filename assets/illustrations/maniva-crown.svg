@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="38 20 164 216" preserveAspectRatio="xMidYMid meet" fill="none" aria-hidden="true">
+  <!--
+    Maniva — Copa (card 01: Presença digital).
+    Base inferior central, crescimento ascendente, 5–7 terminações, círculos vazados.
+    Traço 1.5 (viewBox de referência 240); currentColor; sem preenchimento.
+  -->
+  <g stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- eixo principal -->
+    <path d="M122 228 C 114 204, 128 184, 120 164 C 112 144, 126 124, 121 104 C 117 88, 125 72, 124 58 C 123 50, 124 46, 124 44.5" />
+    <!-- ramo baixo esquerdo -->
+    <path d="M120 196 C 108 194, 96 186, 86 176 C 76 166, 66 158, 55 151" />
+    <!-- ramo baixo direito -->
+    <path d="M121 188 C 138 184, 156 174, 170 162 C 180 154, 186 146, 192 135" />
+    <!-- ramo médio esquerdo -->
+    <path d="M120 156 C 108 150, 96 140, 86 128 C 78 118, 72 108, 66 98" />
+    <!-- ramo médio direito -->
+    <path d="M121 140 C 136 136, 150 126, 160 114 C 168 104, 174 96, 184 82" />
+    <!-- ramo alto esquerdo -->
+    <path d="M121 108 C 112 100, 104 90, 98 80 C 92 70, 88 62, 85 54" />
+    <!-- ramo alto direito -->
+    <path d="M122 90 C 134 84, 146 74, 154 62 C 160 53, 164 46, 166 38" />
+  </g>
+  <!-- terminações vazadas -->
+  <g fill="none" stroke="currentColor" stroke-width="1.5">
+    <circle cx="52" cy="148" r="4.5" />
+    <circle cx="195" cy="132" r="4.5" />
+    <circle cx="64" cy="94" r="4.5" />
+    <circle cx="84" cy="50" r="4.5" />
+    <circle cx="168" cy="34" r="4.5" />
+    <circle cx="124" cy="40" r="4.5" />
+  </g>
+</svg>

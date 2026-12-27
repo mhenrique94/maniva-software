@@ -8,7 +8,13 @@
 <template>
   <article :id="segment.id" class="segment-card">
     <Card variant="plain" density="compact" :accent="segment.accent">
-      <p class="t-label">{{ segment.number }} · {{ segment.kicker }}</p>
+      <div class="segment-card__top">
+        <p class="t-label">{{ segment.number }} · {{ segment.kicker }}</p>
+        <BotanicalIllustration
+          :name="illustrationFor(index)"
+          class="segment-card__art"
+        />
+      </div>
       <Typography type="heading" level="3" class="segment-card__title">
         {{ segment.title }}
       </Typography>
@@ -33,6 +39,13 @@
 <script lang="ts" setup>
 import { Card, Icon, Typography } from "@ui";
 import { ctaLink, trackCta } from "@util/ctaActions";
+import BotanicalIllustration from "./BotanicalIllustration.vue";
+
+const illustrations = ["crown", "trunk", "roots"] as const;
+
+function illustrationFor(index: number) {
+  return illustrations[index] ?? "crown";
+}
 
 defineProps({
   /** Item de `content.js` (`segments`). */
@@ -51,6 +64,21 @@ defineProps({
   display: flex;
   flex-direction: column;
   height: 100%;
+}
+.segment-card__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+.segment-card__art {
+  flex: none;
+  height: 4.25rem;
+}
+.segment-card__art :deep(svg) {
+  display: block;
+  height: 100%;
+  width: auto;
 }
 .segment-card__title {
   margin-top: 0.75rem;
@@ -121,6 +149,17 @@ defineProps({
   }
   .segment-card__cta:hover svg {
     transform: none;
+  }
+}
+@media (width >= 1024px) {
+  .segment-card__art {
+    height: 5.625rem;
+  }
+  .segment-card__pain {
+    font-size: 0.875rem;
+  }
+  .segment-card__list li {
+    font-size: 0.8125rem;
   }
 }
 </style>

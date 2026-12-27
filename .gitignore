@@ -33,3 +33,4 @@ pnpm-debug.log*
 # Artefatos locais de auditoria
 .taste-skill/
 .lighthouseci/
+.superpowers/

@@ -20,6 +20,7 @@ export { containerClasses } from "./container.js";
 export {
   company,
   quickLinks,
+  resolveFooterSolutions,
   connections,
   resolveConnections,
   remoteLine,
@@ -32,6 +33,8 @@ export {
   getShellWaHref,
   isHomePath,
   isDeskAwakePath,
+  isHelpMedPath,
+  isSolutionPath,
   deskAwakePath,
   deskAwakeEnPath,
 } from "./shellI18n.ts";

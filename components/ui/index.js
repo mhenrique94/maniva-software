@@ -10,6 +10,7 @@
 export { default as Button } from "./Button.vue";
 export { default as Card } from "./Card.vue";
 export { default as Section } from "./Section.vue";
+export { default as SectionRail } from "./SectionRail.vue";
 export { default as Typography } from "./Typography.vue";
 export { default as Icon } from "./Icon.vue";
 
@@ -33,5 +34,10 @@ export {
   toneClasses,
 } from "./typography.js";
 export { sectionClasses, variantClasses } from "./section.js";
+export {
+  sectionRailClasses,
+  railTones,
+  railMobileModes,
+} from "./sectionRail.js";
 export { getIcon, iconNames, icons, defaultIconName } from "./icons.js";
 export { contrastRatio, passesAa, passesAaa } from "./contrast.js";
