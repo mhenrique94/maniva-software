@@ -23,6 +23,8 @@ test("SEO pt-BR única: canonical, OG dedicado e locale", () => {
   assert.equal(seo.canonicalUrl, `${siteUrl}/helpmed`);
   assert.equal(seo.ogImage, `${siteUrl}/images/og-helpmed.png`);
   assert.equal(seo.ogImage, helpmedConfig.seo.ogImage);
+  assert.equal(seo.ogImageAlt, helpmedConfig.seo.ogImageAlt);
+  assert.ok(seo.ogImageAlt.trim().length > 0);
   assert.equal(seo.ogLocale, "pt_BR");
   assert.equal(seo.title, helpmedConfig.seo.title);
   assert.equal(seo.description, helpmedConfig.seo.description);

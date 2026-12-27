@@ -17,6 +17,7 @@ export interface HelpMedSeo {
   htmlLang: "pt-BR";
   canonicalUrl: typeof canonicalUrl;
   ogImage: typeof helpmedOgImage;
+  ogImageAlt: string;
   ogLocale: "pt_BR";
   title: string;
   description: string;
@@ -27,6 +28,7 @@ export function getHelpMedSeo(): HelpMedSeo {
     htmlLang: "pt-BR",
     canonicalUrl,
     ogImage: helpmedOgImage,
+    ogImageAlt: helpmedConfig.seo.ogImageAlt,
     ogLocale: "pt_BR",
     title: helpmedConfig.seo.title,
     description: helpmedConfig.seo.description,

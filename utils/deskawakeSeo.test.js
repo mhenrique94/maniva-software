@@ -25,6 +25,8 @@ test("SEO pt-BR tem canonical, hreflang e OG dedicado", () => {
   assert.equal(seo.htmlLang, "pt-BR");
   assert.equal(seo.canonicalUrl, `${site}/deskawake`);
   assert.equal(seo.ogImage, `${site}/images/og-deskawake.png`);
+  assert.equal(seo.ogImageAlt, deskawakeMessages["pt-BR"].seo.ogImageAlt);
+  assert.ok(seo.ogImageAlt.trim().length > 0);
   assert.equal(seo.ogLocale, "pt_BR");
   assert.equal(seo.ogLocaleAlternate, "en_US");
   assert.deepEqual(seo.alternates, [
@@ -42,6 +44,8 @@ test("SEO en tem canonical, hreflang e OG dedicado", () => {
   assert.equal(seo.htmlLang, "en");
   assert.equal(seo.canonicalUrl, `${site}/deskawake/en`);
   assert.equal(seo.ogImage, `${site}/images/og-deskawake-en.png`);
+  assert.equal(seo.ogImageAlt, deskawakeMessages.en.seo.ogImageAlt);
+  assert.notEqual(seo.ogImageAlt, getDeskAwakeSeo("pt-BR").ogImageAlt);
   assert.equal(seo.ogLocale, "en_US");
   assert.equal(seo.ogLocaleAlternate, "pt_BR");
   assert.deepEqual(seo.alternates, [

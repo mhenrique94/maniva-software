@@ -17,6 +17,7 @@ export interface DeskAwakeMessages {
     title: string;
     description: string;
     schemaDescription: string;
+    ogImageAlt: string;
   };
   hero: {
     metaLine: string;
@@ -128,17 +129,19 @@ export interface DeskAwakeMessages {
 export const deskawakeMessages: Record<DeskAwakeLocale, DeskAwakeMessages> = {
   "pt-BR": {
     seo: {
-      title: "DeskAwake — tela acesa no Linux, sem janela | Maniva Software",
+      title: "DeskAwake — tela acesa no Linux sem janela | Maniva Software",
       description:
         "Utilitário Linux open-source que inibe apenas a ociosidade. Widget GTK3, Plasmoid Plasma 6 e CLI. Instale pelo .deb, pelo install.sh ou verifique o SHA256SUMS.",
       schemaDescription:
         "Utilitário Linux open-source, licença MIT, que mantém a tela acesa inibindo apenas a ociosidade, com widget GTK3, Plasmoid para KDE Plasma 6 e CLI.",
+      ogImageAlt:
+        "Card do DeskAwake: utilitário Linux open-source que mantém a tela acesa sem janela",
     },
     hero: {
       metaLine: `DeskAwake · Open source · MIT · ${tag}`,
       langSwitchLabel: "Mudar para inglês",
-      title: "Mantém sua tela acesa. Sem ocupar uma janela.",
-      lead: "Para Linux Mint MATE (X11) e KDE Plasma 6 (Wayland): um widget de bandeja, um daemon D-Bus e uma CLI. Ele inibe apenas a ociosidade — fechar a tampa e suspender manualmente continuam funcionando.",
+      title: "DeskAwake mantém sua tela acesa. Sem ocupar uma janela.",
+      lead: "DeskAwake é um utilitário Linux open-source para Linux Mint MATE (X11) e KDE Plasma 6 (Wayland): um widget de bandeja, um daemon D-Bus e uma CLI. Ele inibe apenas a ociosidade — fechar a tampa e suspender manualmente continuam funcionando.",
       primaryCta: `Baixar .deb (${tag})`,
       secondaryCta: "Ver no GitHub",
       idleNote:
@@ -276,17 +279,19 @@ export const deskawakeMessages: Record<DeskAwakeLocale, DeskAwakeMessages> = {
   },
   en: {
     seo: {
-      title: "DeskAwake — keep your screen awake without a window | Maniva Software",
+      title: "DeskAwake — keep screen awake on Linux | Maniva Software",
       description:
         "Open-source Linux utility that inhibits idle only. GTK3 widget, Plasma 6 Plasmoid and CLI. Install from .deb, install.sh or verify SHA256SUMS.",
       schemaDescription:
         "Open-source Linux utility, MIT licensed, that keeps the screen awake by inhibiting idle only, with a GTK3 widget, KDE Plasma 6 Plasmoid and CLI.",
+      ogImageAlt:
+        "DeskAwake card: open-source Linux utility that keeps the screen awake without a window",
     },
     hero: {
       metaLine: `DeskAwake · Open source · MIT · ${tag}`,
       langSwitchLabel: "Switch to Portuguese",
-      title: "Keeps your screen awake. Without taking a window.",
-      lead: "For Linux Mint MATE (X11) and KDE Plasma 6 (Wayland): a tray widget, a D-Bus daemon and a CLI. It inhibits idle only — closing the lid and manual suspend keep working.",
+      title: "DeskAwake keeps your screen awake. Without taking a window.",
+      lead: "DeskAwake is an open-source Linux utility for Linux Mint MATE (X11) and KDE Plasma 6 (Wayland): a tray widget, a D-Bus daemon and a CLI. It inhibits idle only — closing the lid and manual suspend keep working.",
       primaryCta: `Download .deb (${tag})`,
       secondaryCta: "View on GitHub",
       idleNote:

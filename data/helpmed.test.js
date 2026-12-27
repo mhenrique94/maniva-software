@@ -18,12 +18,44 @@ test("identidade, produto e SEO do HelpMed", () => {
   assert.match(helpmedConfig.seo.schemaDescription, /SciELO/);
 });
 
+test("SEO do HelpMed dentro dos limites e com ogImageAlt", () => {
+  const { seo } = helpmedConfig;
+  assert.ok(seo.title.length >= 50 && seo.title.length <= 60, seo.title);
+  assert.ok(
+    seo.description.length >= 120 && seo.description.length <= 160,
+    seo.description,
+  );
+  assert.ok(seo.ogImageAlt.trim().length > 20);
+  assert.match(seo.ogImageAlt, /HelpMed/);
+});
+
+test("FAQ do HelpMed: três itens factuais sem placeholder", () => {
+  const { faq } = helpmedConfig;
+  assert.equal(faq.length, 3);
+  for (const item of faq) {
+    assert.ok(item.question.trim().length > 0);
+    assert.ok(item.answer.trim().length > 0);
+  }
+  const serialized = JSON.stringify(faq);
+  assert.match(serialized, /PubMed|SciELO/);
+  assert.match(serialized, /julgamento|diagnóstico|prescrição/);
+  for (const item of faq) {
+    for (const value of [item.question, item.answer]) {
+      for (const placeholder of ["TODO", "Lorem", "[", "Cliente X"]) {
+        assert.ok(!value.includes(placeholder), placeholder);
+      }
+    }
+  }
+});
+
 test("hero: metadados, CTAs e palco com três marcadores", () => {
   const { hero } = helpmedConfig;
   assert.match(hero.metaLine, /HELPMED/);
   assert.match(hero.metaLine, /PRODUÇÃO/);
   assert.match(hero.metaLine, /HELPMED\.APP/);
   assert.ok(hero.title.length > 20);
+  assert.match(hero.title, /HelpMed/);
+  assert.match(hero.lead, /HelpMed/);
   assert.match(hero.lead, /PubMed/);
   assert.match(hero.lead, /SciELO/);
   assert.equal(hero.primaryCta, "Acessar helpmed.app");
