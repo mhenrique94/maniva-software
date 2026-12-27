@@ -21,6 +21,11 @@ export interface SiteHomeSeo {
   ogLocale: "pt_BR";
 }
 
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
+
 export const defaultOgImageAlt =
   "Maniva Software — sites, sistemas e produtos de IA sob medida";
 
@@ -33,3 +38,21 @@ export const homeSeo: SiteHomeSeo = {
   lang: "pt-BR",
   ogLocale: "pt_BR",
 };
+
+export const homeFaq: readonly FaqItem[] = [
+  {
+    question: "O que a Maniva Software faz?",
+    answer:
+      "A Maniva Software desenvolve sites, sistemas sob medida e produtos de IA para pessoas, pequenos negócios, empresas em crescimento e projetos complexos.",
+  },
+  {
+    question: "O atendimento é presencial ou remoto?",
+    answer:
+      "O atendimento é remoto em todo o Brasil. A conversa começa pelo WhatsApp e o projeto é conduzido com entregas semanais e acompanhamento direto.",
+  },
+  {
+    question: "Como começo um projeto com a Maniva Software?",
+    answer:
+      "Fale pelo WhatsApp contando o que você precisa. A partir disso, entendemos o problema e definimos o próximo passo antes de falar em tecnologia.",
+  },
+];

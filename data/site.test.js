@@ -3,6 +3,7 @@ import test from "node:test";
 import {
   contactEmail,
   defaultOgImageAlt,
+  homeFaq,
   homeSeo,
   legalName,
   linkedinUrl,
@@ -35,4 +36,20 @@ test("homeSeo: limites, imagem dedicada, alt e locale", () => {
   assert.equal(homeSeo.lang, "pt-BR");
   assert.equal(homeSeo.ogLocale, "pt_BR");
   assert.ok(defaultOgImageAlt.trim().length > 20);
+});
+
+test("homeFaq: três itens factuais sem placeholder", () => {
+  assert.equal(homeFaq.length, 3);
+  for (const item of homeFaq) {
+    assert.ok(item.question.trim().length > 0);
+    assert.ok(item.answer.trim().length > 0);
+    for (const placeholder of ["TODO", "Lorem", "[", "Cliente X"]) {
+      assert.ok(!item.question.includes(placeholder), placeholder);
+      assert.ok(!item.answer.includes(placeholder), placeholder);
+    }
+  }
+  const serialized = JSON.stringify(homeFaq);
+  assert.match(serialized, /Maniva Software/);
+  assert.match(serialized, /remoto/i);
+  assert.match(serialized, /WhatsApp/);
 });
