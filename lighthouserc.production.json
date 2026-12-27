@@ -1,0 +1,41 @@
+{
+  "ci": {
+    "collect": {
+      "numberOfRuns": 3,
+      "url": [
+        "https://manivasoftware.com.br/",
+        "https://manivasoftware.com.br/helpmed",
+        "https://manivasoftware.com.br/deskawake",
+        "https://manivasoftware.com.br/deskawake/en",
+        "https://manivasoftware.com.br/servicos/criacao-de-sites",
+        "https://manivasoftware.com.br/servicos/sistemas-sob-medida",
+        "https://manivasoftware.com.br/servicos/ia-e-projetos-complexos",
+        "https://manivasoftware.com.br/sobre",
+        "https://manivasoftware.com.br/cases/helpmed"
+      ],
+      "settings": {
+        "formFactor": "mobile",
+        "screenEmulation": {
+          "mobile": true,
+          "width": 412,
+          "height": 823,
+          "deviceScaleFactor": 1.75,
+          "disabled": false
+        }
+      }
+    },
+    "assert": {
+      "assertions": {
+        "categories:performance": ["error", { "minScore": 0.9 }],
+        "categories:accessibility": ["error", { "minScore": 1 }],
+        "categories:seo": ["error", { "minScore": 1 }],
+        "categories:best-practices": ["error", { "minScore": 0.9 }],
+        "largest-contentful-paint": ["error", { "maxNumericValue": 2500 }],
+        "cumulative-layout-shift": ["error", { "maxNumericValue": 0.1 }],
+        "first-contentful-paint": ["error", { "maxNumericValue": 1900 }],
+        "total-blocking-time": ["error", { "maxNumericValue": 300 }],
+        "redirects": ["error", { "minScore": 1 }]
+      }
+    }
+  }
+}
