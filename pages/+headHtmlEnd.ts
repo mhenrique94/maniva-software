@@ -3,6 +3,7 @@ import {
   isDeskAwakePath,
   resolveDeskAwakeLocale,
 } from "../utils/deskawakeSeo.ts";
+import { ga4Snippet } from "../utils/ga4Snippet.ts";
 import {
   getDeskAwakeSchema,
   getHelpMedSchema,
@@ -17,31 +18,11 @@ function jsonLd(data: unknown): string {
 }
 
 /**
- * GA4: enfileira `js`/`config` já e só baixa o `gtag.js` depois do `load`.
- * O script de terceiros tem ~180KB e não pode competir com a fonte do h1
- * (o LCP da página) no caminho crítico.
- */
-function gaSnippet(): string {
-  const id = import.meta.env.VITE_GA_ID || "G-9HV03VP5FL";
-  return `<script>
-window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag("js", new Date());
-gtag("config", "${id}");
-window.addEventListener("load", function () {
-  var s = document.createElement("script");
-  s.async = true;
-  s.src = "https://www.googletagmanager.com/gtag/js?id=${id}";
-  document.head.appendChild(s);
-});
-</script>`;
-}
-
-/**
  * Injeta no fim do `<head>`, antes do paint:
  * - a classe `mo-js` que liga o word-highlight do statement (o CSS sem ela é
  *   o fallback sem JS, com todas as palavras em tinta cheia);
- * - o snippet do GA4 (carregamento do gtag adiado para o `load`);
+ * - o snippet do GA4 (stub imediato; `gtag.js` só na primeira interação ou
+ *   após 8 s);
  * - o JSON-LD da organização e do site em todas as rotas, o do HelpMed em
  *   `/helpmed` e, nas rotas do DeskAwake, o `SoftwareApplication` do produto
  *   no idioma da rota.
@@ -50,9 +31,10 @@ window.addEventListener("load", function () {
  * o raw HTML aqui em vez de componente.
  */
 export function headHtmlEnd(pageContext: { urlPathname?: string }): string {
+  const gaId = import.meta.env.VITE_GA_ID || "G-9HV03VP5FL";
   const parts = [
     `<script>document.documentElement.classList.add("mo-js");</script>`,
-    gaSnippet(),
+    `<script>${ga4Snippet(gaId)}</script>`,
     jsonLd(getOrganizationSchema()),
     jsonLd(getWebSiteSchema()),
   ];
