@@ -6,8 +6,18 @@
  */
 
 import { resolveSolutions } from "../../data/solutions.ts";
-import { getShellCopy, isHomePath, isSolutionPath } from "./shellI18n.ts";
+import {
+  getShellCopy,
+  isHomePath,
+  isSolutionPath,
+  normalizeShellPathname,
+} from "./shellI18n.ts";
 import { defaultMessage } from "./whatsapp.js";
+
+function isServicePath(pathname) {
+  const normalized = normalizeShellPathname(pathname);
+  return normalized === "/servicos" || normalized.startsWith("/servicos/");
+}
 
 /** Itens do topo: três âncoras da home + menu de soluções. */
 export const navLinks = [
@@ -54,7 +64,9 @@ export function resolveNav({
       ...link,
       label,
       href: isAnchor && !onHome ? `/${link.href}` : link.href,
-      active: onHome && link.id === currentId,
+      active:
+        (onHome && link.id === currentId) ||
+        (link.id === "servicos" && isServicePath(pathname)),
     };
   });
 }

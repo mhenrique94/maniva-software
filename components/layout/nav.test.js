@@ -71,6 +71,39 @@ test("resolveNav ativa o filho correspondente à rota", () => {
   assert.equal(en[2].children[1].href, "/deskawake/en");
 });
 
+test("resolveNav ativa Serviços nas páginas de serviço sem alterar âncoras", () => {
+  for (const pathname of [
+    "/servicos/criacao-de-sites",
+    "/servicos/sistemas-sob-medida",
+    "/servicos/ia-e-projetos-complexos",
+  ]) {
+    const nav = resolveNav({ pathname });
+    const servicos = nav.find((l) => l.id === "servicos");
+    assert.equal(servicos.active, true, pathname);
+    assert.equal(servicos.href, "/#servicos", pathname);
+    assert.equal(nav.filter((l) => l.active).length, 1, pathname);
+    assert.equal(nav.find((l) => l.id === "solucoes").active, false, pathname);
+    assert.equal(nav.find((l) => l.id === "inicio").active, false, pathname);
+    assert.equal(nav.find((l) => l.id === "metodo").active, false, pathname);
+  }
+
+  assert.equal(
+    resolveNav({ pathname: "/sobre" }).find((l) => l.id === "servicos").active,
+    false,
+  );
+  assert.equal(
+    resolveNav({ pathname: "/" }).find((l) => l.id === "servicos").active,
+    false,
+  );
+  const solucoes = resolveNav({ pathname: "/servicos/criacao-de-sites" }).find(
+    (l) => l.id === "solucoes",
+  );
+  assert.deepEqual(
+    solucoes.children.map((child) => child.id),
+    ["helpmed", "deskawake"],
+  );
+});
+
 test("resolveNav prefixa âncoras da home fora de /", () => {
   const nav = resolveNav({ pathname: "/deskawake" });
   assert.deepEqual(

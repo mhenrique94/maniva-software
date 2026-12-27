@@ -103,6 +103,53 @@ const shellCopy: Record<SiteLocale, ShellCopy> = {
   },
 };
 
+export interface FooterContentNavItem {
+  id: string;
+  label: string;
+  href: string;
+}
+
+export interface FooterContentNav {
+  about: FooterContentNavItem;
+  caseHelpmed: FooterContentNavItem;
+  servicesTitle: string;
+  services: readonly FooterContentNavItem[];
+}
+
+/** Links de conteúdo das páginas novas: apenas pt-BR; o shell en fica intacto. */
+const footerContentNavPt: FooterContentNav = {
+  about: { id: "sobre", label: "Sobre", href: "/sobre" },
+  caseHelpmed: {
+    id: "case-helpmed",
+    label: "Case HelpMed",
+    href: "/cases/helpmed",
+  },
+  servicesTitle: "Serviços",
+  services: [
+    {
+      id: "servico-criacao-de-sites",
+      label: "Criação de sites",
+      href: "/servicos/criacao-de-sites",
+    },
+    {
+      id: "servico-sistemas-sob-medida",
+      label: "Sistemas sob medida",
+      href: "/servicos/sistemas-sob-medida",
+    },
+    {
+      id: "servico-ia-e-projetos-complexos",
+      label: "IA e projetos complexos",
+      href: "/servicos/ia-e-projetos-complexos",
+    },
+  ],
+};
+
+export function getFooterContentNav(
+  locale: SiteLocale,
+): FooterContentNav | null {
+  return locale === "en" ? null : footerContentNavPt;
+}
+
 /** Normaliza rota para comparação: sem query/hash e sem barra final. */
 export function normalizeShellPathname(pathname?: string): string {
   const path = (pathname ?? "/").split(/[?#]/)[0];

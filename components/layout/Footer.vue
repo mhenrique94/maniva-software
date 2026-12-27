@@ -70,7 +70,41 @@
             <li v-for="link in quick" :key="link.id">
               <a :href="link.href" :class="footerLinkClasses">{{ link.label }}</a>
             </li>
+            <template v-if="contentLinks">
+              <li>
+                <a
+                  :href="contentLinks.about.href"
+                  :aria-current="contentLinks.about.active ? 'page' : null"
+                  :class="footerLinkClasses"
+                >
+                  {{ contentLinks.about.label }}
+                </a>
+              </li>
+              <li>
+                <a
+                  :href="contentLinks.caseHelpmed.href"
+                  :aria-current="contentLinks.caseHelpmed.active ? 'page' : null"
+                  :class="footerLinkClasses"
+                >
+                  {{ contentLinks.caseHelpmed.label }}
+                </a>
+              </li>
+            </template>
           </ul>
+          <div v-if="contentLinks" class="maniva-footer__subgroup">
+            <h4 class="maniva-footer__subtitle">{{ contentLinks.servicesTitle }}</h4>
+            <ul class="maniva-footer__links">
+              <li v-for="service in contentLinks.services" :key="service.id">
+                <a
+                  :href="service.href"
+                  :aria-current="service.active ? 'page' : null"
+                  :class="footerLinkClasses"
+                >
+                  {{ service.label }}
+                </a>
+              </li>
+            </ul>
+          </div>
         </div>
 
         <div class="maniva-footer__col">
@@ -135,6 +169,7 @@ import {
   footerLinkClasses,
   quickLinks,
   resolveConnections,
+  resolveFooterContentLinks,
   resolveFooterSolutions,
 } from "@layout/footer.js";
 import { waLink } from "@layout/whatsapp.js";
@@ -155,6 +190,9 @@ const quick = computed(() =>
 );
 const footerSolutions = computed(() =>
   resolveFooterSolutions({ pathname: pathname.value, locale: locale.value }),
+);
+const contentLinks = computed(() =>
+  resolveFooterContentLinks({ pathname: pathname.value, locale: locale.value }),
 );
 const resolvedConnections = computed(() =>
   resolveConnections({ locale: locale.value }),
@@ -279,6 +317,17 @@ const baseline = computed(() =>
   margin: 0 0 1rem;
   font-family: var(--font-ui);
   font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--color-root-muted);
+}
+.maniva-footer__subgroup {
+  margin-top: 1.5rem;
+}
+.maniva-footer__subtitle {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
   font-weight: 500;
   letter-spacing: 0.01em;
   color: var(--color-root-muted);

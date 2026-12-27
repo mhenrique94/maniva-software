@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { whatsappE164 } from "./whatsapp.js";
 import {
+  getFooterContentNav,
   getShellCopy,
   getShellWaHref,
   isHelpMedPath,
@@ -79,6 +80,34 @@ test("getShellCopy: inglês traduz os rótulos visíveis", () => {
   assert.equal(pt.solutionsMenuLabel, "Menu de soluções");
   assert.equal(en.solutionsMenuLabel, "Solutions menu");
   assert.notEqual(pt.waMessage, en.waMessage);
+});
+
+test("disclosure Soluções mantém os textos canônicos", () => {
+  const pt = getShellCopy("pt-BR");
+  const en = getShellCopy("en");
+  assert.equal(pt.footerSolutionsTitle, "Soluções");
+  assert.equal(en.footerSolutionsTitle, "Solutions");
+  assert.equal(pt.solutionsMenuLabel, "Menu de soluções");
+  assert.equal(en.solutionsMenuLabel, "Solutions menu");
+  assert.equal(pt.navLabels.solucoes, "Soluções");
+  assert.equal(en.navLabels.solucoes, "Solutions");
+});
+
+test("getFooterContentNav expõe links de conteúdo apenas em pt-BR", () => {
+  const pt = getFooterContentNav("pt-BR");
+  assert.ok(pt);
+  assert.equal(pt.servicesTitle, "Serviços");
+  assert.equal(pt.about.href, "/sobre");
+  assert.equal(pt.caseHelpmed.href, "/cases/helpmed");
+  assert.deepEqual(
+    pt.services.map((item) => item.href),
+    [
+      "/servicos/criacao-de-sites",
+      "/servicos/sistemas-sob-medida",
+      "/servicos/ia-e-projetos-complexos",
+    ],
+  );
+  assert.equal(getFooterContentNav("en"), null);
 });
 
 test("reexporta os helpers de soluções do domínio", () => {
