@@ -1,3 +1,5 @@
+# Política de bots — Maniva Software (fonte única no repositório)
+# Busca, resposta e treinamento com IA: liberados.
 User-agent: *
 Allow: /
 

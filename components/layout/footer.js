@@ -9,16 +9,23 @@
  */
 
 import { resolveSolutions } from "../../data/solutions.ts";
+import {
+  contactEmail,
+  legalName,
+  siteName,
+  taxId,
+  whatsappDisplay,
+} from "../../data/site.ts";
 import { navLinks } from "./nav.js";
 import { getShellCopy, isHomePath } from "./shellI18n.ts";
 
 /** Coluna 1 — Institucional. */
 export const company = {
-  brand: "Maniva Software",
-  legalName: "MANIVA SOFTWARE E TECNOLOGIA LTDA",
-  cnpj: "66.739.634/0001-79",
-  whatsapp: "+55 15 93618-2755",
-  email: "contato@manivasoftware.com.br",
+  brand: siteName,
+  legalName,
+  cnpj: taxId,
+  whatsapp: whatsappDisplay,
+  email: contactEmail,
 };
 
 /** Coluna 2 — Links de navegação da home. */
