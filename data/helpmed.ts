@@ -7,6 +7,8 @@
  * Sem métricas, depoimentos ou imagens de banco.
  */
 
+import type { FaqItem } from "./site.ts";
+
 export const siteUrl = "https://manivasoftware.com.br";
 export const productUrl = "https://helpmed.app";
 export const helpmedOgImage = `${siteUrl}/images/og-helpmed.png` as const;
@@ -34,6 +36,8 @@ export interface HelpMedPillar {
   body: string;
 }
 
+export type HelpMedFaqItem = FaqItem;
+
 export interface HelpMedConfig {
   productUrl: "https://helpmed.app";
   seo: {
@@ -41,6 +45,7 @@ export interface HelpMedConfig {
     description: string;
     schemaDescription: string;
     ogImage: typeof helpmedOgImage;
+    ogImageAlt: string;
   };
   hero: {
     metaLine: string;
@@ -76,21 +81,24 @@ export interface HelpMedConfig {
     limitsList: string[];
     directLinkLabel: string;
   };
+  faq: HelpMedFaqItem[];
 }
 
 export const helpmedConfig: HelpMedConfig = {
   productUrl,
   seo: {
-    title: "HelpMed — pesquisa médica com IA em produção | Maniva Software",
+    title: "HelpMed — pesquisa médica com IA | Maniva Software",
     description:
-      "Plataforma de IA que busca em PubMed e SciELO, sintetiza evidências com fontes clicáveis e organiza diretrizes clínicas oficiais. Produto da Maniva Software, em produção em helpmed.app.",
+      "Plataforma de IA para pesquisa médica: busca em PubMed e SciELO, síntese com fontes clicáveis e diretrizes oficiais. Produto da Maniva em helpmed.app.",
     schemaDescription:
       "Plataforma de IA para pesquisa e síntese de literatura médica, com busca em PubMed e SciELO, classificação de evidência, fontes clicáveis e diretrizes clínicas oficiais.",
     ogImage: helpmedOgImage,
+    ogImageAlt:
+      "Card do HelpMed: pesquisa médica com IA, fontes em PubMed e SciELO e diretrizes clínicas",
   },
   hero: {
     metaLine: "HELPMED · PRODUTO EM PRODUÇÃO · HELPMED.APP",
-    title: "Literatura médica com evidência rastreável.",
+    title: "HelpMed: literatura médica com evidência rastreável.",
     lead: "O HelpMed busca em PubMed e SciELO, sintetiza o que importa e mostra de onde veio cada afirmação. É produto da Maniva Software em operação em helpmed.app.",
     primaryCta: "Acessar helpmed.app",
     secondaryCta: "Construir uma solução assim",
@@ -179,4 +187,21 @@ export const helpmedConfig: HelpMedConfig = {
     ],
     directLinkLabel: "Acessar helpmed.app",
   },
+  faq: [
+    {
+      question: "O que é o HelpMed?",
+      answer:
+        "É uma plataforma de IA para pesquisa e síntese de literatura médica, produto da Maniva Software em produção em helpmed.app.",
+    },
+    {
+      question: "Quais fontes o HelpMed consulta?",
+      answer:
+        "O fluxo busca em PubMed e SciELO e organiza diretrizes clínicas oficiais, com grau e nível de recomendação.",
+    },
+    {
+      question: "O HelpMed substitui o julgamento clínico?",
+      answer:
+        "Não. Ele acelera a leitura da evidência com fontes clicáveis, mas não é ferramenta de diagnóstico ou prescrição nem substitui a avaliação clínica.",
+    },
+  ],
 };

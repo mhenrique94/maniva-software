@@ -24,6 +24,7 @@ export interface DeskAwakeSeo {
   htmlLang: "pt-BR" | "en";
   canonicalUrl: string;
   ogImage: string;
+  ogImageAlt: string;
   ogLocale: "pt_BR" | "en_US";
   ogLocaleAlternate: "en_US" | "pt_BR";
   alternates: Array<{
@@ -43,6 +44,7 @@ export function getDeskAwakeSeo(locale: DeskAwakeLocale): DeskAwakeSeo {
     htmlLang: locale,
     canonicalUrl,
     ogImage: deskawakeConfig.seo.ogImages[locale],
+    ogImageAlt: messages.seo.ogImageAlt,
     ogLocale: locale === "pt-BR" ? "pt_BR" : "en_US",
     ogLocaleAlternate: locale === "pt-BR" ? "en_US" : "pt_BR",
     alternates: [

@@ -95,6 +95,34 @@ test("KDE Store sempre explica a coexistência do Plasmoid", () => {
   }
 });
 
+test("SEO bilíngue dentro dos limites, com ogImageAlt único por locale", () => {
+  for (const locale of locales) {
+    const { seo } = deskawakeMessages[locale];
+    assert.ok(
+      seo.title.length >= 50 && seo.title.length <= 60,
+      `${locale}: ${seo.title}`,
+    );
+    assert.ok(
+      seo.description.length >= 120 && seo.description.length <= 160,
+      `${locale}: ${seo.description}`,
+    );
+    assert.ok(seo.ogImageAlt.trim().length > 20, locale);
+  }
+  assert.notEqual(
+    deskawakeMessages["pt-BR"].seo.ogImageAlt,
+    deskawakeMessages.en.seo.ogImageAlt,
+  );
+});
+
+test("H1 e lead definem o DeskAwake nos dois idiomas", () => {
+  for (const locale of locales) {
+    const { hero } = deskawakeMessages[locale];
+    assert.match(hero.title, /DeskAwake/, locale);
+    assert.match(hero.lead, /DeskAwake/, locale);
+    assert.match(hero.lead, /Linux/, locale);
+  }
+});
+
 test("capturas têm alt e legenda em ambos os idiomas", () => {
   for (const locale of locales) {
     for (const key of ["plasma-on", "plasma-off"]) {

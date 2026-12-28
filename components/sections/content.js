@@ -9,7 +9,7 @@
 export const hero = {
   label: "Engenharia de software · Atendimento remoto no Brasil",
   title: "Software sob medida para o seu negócio.",
-  lead: "Sites, sistemas e produtos de IA. A mesma engenharia que colocou o HelpMed em produção, aplicada ao seu problema.",
+  lead: "A Maniva Software desenvolve sites, sistemas e produtos de IA sob medida, com a mesma engenharia que colocou o HelpMed em produção.",
   primary: "Falar no WhatsApp",
   secondary: "Ver serviços",
   proof: "Produto próprio em produção: helpmed.app",
@@ -31,6 +31,7 @@ export const segments = [
     ],
     cta: "Quero meu site profissional",
     ctaKey: "segment1",
+    serviceHref: "/servicos/criacao-de-sites",
     audience: "small_business",
     message:
       "Olá! Vi o site da Maniva e quero um site profissional simples e eficiente.",
@@ -49,6 +50,7 @@ export const segments = [
     ],
     cta: "Diagnóstico técnico do meu sistema",
     ctaKey: "segment2",
+    serviceHref: "/servicos/sistemas-sob-medida",
     audience: "growing_business",
     message:
       "Olá! Vi o site da Maniva e preciso de diagnóstico técnico do nosso sistema atual.",
@@ -67,6 +69,7 @@ export const segments = [
     ],
     cta: "Tenho um projeto desafiador",
     ctaKey: "segment3",
+    serviceHref: "/servicos/ia-e-projetos-complexos",
     audience: "ambitious_projects",
     message:
       "Olá! Vi o site da Maniva e tenho um projeto tecnicamente desafiador para conversar.",

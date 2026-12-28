@@ -1,0 +1,34 @@
+# Maniva Software
+
+Maniva Software é uma empresa brasileira de desenvolvimento de software sob medida. Atua com sites, sistemas e produtos de IA, com atendimento remoto em todo o Brasil e engenharia própria comprovada por produtos em produção.
+
+## Empresa
+
+- Razão social: MANIVA SOFTWARE E TECNOLOGIA LTDA
+- CNPJ: 66.739.634/0001-79
+- Atendimento remoto em todo o Brasil
+- LinkedIn: https://www.linkedin.com/company/maniva-software
+
+## Produtos
+
+- [HelpMed](https://manivasoftware.com.br/helpmed): plataforma de IA para pesquisa e síntese de literatura médica, com busca em PubMed e SciELO, evidência classificada e fontes clicáveis, em produção em helpmed.app.
+- [DeskAwake](https://manivasoftware.com.br/deskawake): utilitário Linux open-source (MIT) que mantém a tela acesa inibindo apenas a ociosidade, com widget GTK3, Plasmoid para KDE Plasma 6 e CLI. Versão em inglês: https://manivasoftware.com.br/deskawake/en
+
+## Serviços
+
+- [Criação de sites](https://manivasoftware.com.br/servicos/criacao-de-sites): presença digital profissional para pessoas e pequenos negócios.
+- [Sistemas sob medida](https://manivasoftware.com.br/servicos/sistemas-sob-medida): diagnóstico, automação e arquitetura para empresas em crescimento.
+- [IA e projetos complexos](https://manivasoftware.com.br/servicos/ia-e-projetos-complexos): IA aplicada a domínios específicos e processamento de dados em escala.
+
+## Contato
+
+- E-mail: contato@manivasoftware.com.br
+- WhatsApp: +55 15 93618-2755
+
+## Páginas
+
+- [Início](https://manivasoftware.com.br/)
+- [HelpMed](https://manivasoftware.com.br/helpmed)
+- [DeskAwake](https://manivasoftware.com.br/deskawake)
+- [Sobre](https://manivasoftware.com.br/sobre)
+- [Case HelpMed](https://manivasoftware.com.br/cases/helpmed)

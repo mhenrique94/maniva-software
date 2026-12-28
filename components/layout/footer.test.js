@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import {
   company,
   quickLinks,
+  resolveFooterContentLinks,
   resolveFooterSolutions,
   connections,
   resolveConnections,
@@ -39,6 +40,41 @@ test("quickLinks prefixa âncoras fora de / e localiza em inglês", () => {
   assert.deepEqual(
     quickLinks({ pathname: "/deskawake/en", locale: "en" }).map((l) => l.label),
     ["Home", "Services", "How we work"],
+  );
+});
+
+test("resolveFooterContentLinks: Serviços, Sobre e Case HelpMed só em pt-BR", () => {
+  const pt = resolveFooterContentLinks({
+    pathname: "/servicos/criacao-de-sites",
+  });
+  assert.ok(pt);
+  assert.equal(pt.servicesTitle, "Serviços");
+  assert.equal(pt.about.label, "Sobre");
+  assert.equal(pt.about.href, "/sobre");
+  assert.equal(pt.caseHelpmed.label, "Case HelpMed");
+  assert.equal(pt.caseHelpmed.href, "/cases/helpmed");
+  assert.deepEqual(
+    pt.services.map((item) => item.href),
+    [
+      "/servicos/criacao-de-sites",
+      "/servicos/sistemas-sob-medida",
+      "/servicos/ia-e-projetos-complexos",
+    ],
+  );
+  assert.equal(pt.services[0].active, true);
+  assert.equal(pt.services[1].active, false);
+
+  const sobre = resolveFooterContentLinks({ pathname: "/sobre" });
+  assert.equal(sobre.about.active, true);
+  assert.equal(sobre.caseHelpmed.active, false);
+
+  assert.equal(resolveFooterContentLinks({ locale: "en" }), null);
+  assert.equal(
+    resolveFooterContentLinks({
+      locale: "en",
+      pathname: "/deskawake/en",
+    }),
+    null,
   );
 });
 

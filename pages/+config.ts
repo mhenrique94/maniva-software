@@ -1,16 +1,16 @@
 import type { Config } from "vike/types";
 import vikeVue from "vike-vue/config";
+import { homeSeo } from "../data/site.ts";
 
 // Default config (can be overridden by pages)
 // https://vike.dev/config
 
 const config: Config = {
   // https://vike.dev/head-tags
-  lang: "pt-BR",
-  title: "Maniva Software | Software sob medida para o seu negócio",
-  description:
-    "Sites, sistemas e produtos de IA sob medida. Engenharia de quem colocou o HelpMed em produção. Atendimento remoto em todo o Brasil.",
-  image: "https://manivasoftware.com.br/images/og-maniva.png",
+  lang: homeSeo.lang,
+  title: homeSeo.title,
+  description: homeSeo.description,
+  image: homeSeo.image,
 
   // Atributos do <html> (lidos pelo vike)
   htmlAttributes: {

@@ -56,6 +56,10 @@
           {{ engineering.servicesLinkLabel }}
           <Icon name="arrow-right" :size="14" aria-hidden="true" />
         </a>
+        <a class="helpmed-eng__services" href="/cases/helpmed">
+          Ver o case de engenharia do HelpMed
+          <Icon name="arrow-right" :size="14" aria-hidden="true" />
+        </a>
       </div>
 
       <SectionRail

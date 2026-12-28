@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "vike dev",
-    "build": "vike build",
+    "build": "vike build && node scripts/generate-sitemap.mjs",
     "preview": "vike build && vike preview",
     "lint": "biome lint --write .",
     "lint:ci": "biome lint .",

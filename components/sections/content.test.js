@@ -12,9 +12,24 @@ import {
 test("hero: proposta de valor curta e direta", () => {
   assert.ok(hero.title.length <= 45);
   assert.match(hero.lead, /HelpMed/);
+  assert.match(hero.lead, /Maniva Software/);
+  assert.match(hero.lead, /sites/);
+  assert.match(hero.lead, /sistemas/);
+  assert.match(hero.lead, /IA/);
   assert.equal(hero.primary, "Falar no WhatsApp");
   assert.equal(hero.secondary, "Ver serviços");
   assert.equal(hero.proofHref, "/helpmed");
+});
+
+test("cada segmento aponta para a página de serviço correspondente", () => {
+  assert.deepEqual(
+    segments.map((s) => s.serviceHref),
+    [
+      "/servicos/criacao-de-sites",
+      "/servicos/sistemas-sob-medida",
+      "/servicos/ia-e-projetos-complexos",
+    ],
+  );
 });
 
 test("três segmentos por dor, cada um com CTA e audiência", () => {

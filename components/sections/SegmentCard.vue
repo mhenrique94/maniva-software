@@ -22,16 +22,26 @@
       <ul class="segment-card__list">
         <li v-for="item in segment.outcomes" :key="item">{{ item }}</li>
       </ul>
-      <a
-        class="segment-card__cta"
-        :href="ctaLink(segment.ctaKey)"
-        target="_blank"
-        rel="noopener"
-        @click="trackCta(`segment_${index + 1}`, segment.audience)"
-      >
-        {{ segment.cta }}
-        <Icon name="arrow-right" :size="16" aria-hidden="true" />
-      </a>
+      <div class="segment-card__actions">
+        <a
+          class="segment-card__cta"
+          :href="ctaLink(segment.ctaKey)"
+          target="_blank"
+          rel="noopener"
+          @click="trackCta(`segment_${index + 1}`, segment.audience)"
+        >
+          {{ segment.cta }}
+          <Icon name="arrow-right" :size="16" aria-hidden="true" />
+        </a>
+        <a
+          class="segment-card__service"
+          :href="segment.serviceHref"
+          @click="trackCta(`service_${index + 1}`, segment.audience)"
+        >
+          Ver serviço
+          <Icon name="arrow-right" :size="14" aria-hidden="true" />
+        </a>
+      </div>
     </Card>
   </article>
 </template>
@@ -115,20 +125,39 @@ defineProps({
   height: 1px;
   background: var(--color-ink);
 }
+.segment-card__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+  margin-top: auto;
+  padding-top: 1.5rem;
+}
 .segment-card__cta {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
   min-height: 3rem;
-  margin-top: auto;
-  padding-top: 1.5rem;
   font-family: var(--font-ui);
   font-size: 0.9375rem;
   font-weight: 500;
   color: var(--color-leaf);
   text-decoration: none;
 }
-.segment-card__cta svg {
+.segment-card__service {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 2.75rem;
+  font-family: var(--font-ui);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-muted);
+  text-decoration: underline;
+  text-underline-offset: 0.2rem;
+}
+.segment-card__cta svg,
+.segment-card__service svg {
   transition: transform 150ms ease;
 }
 .segment-card__cta:hover {
@@ -136,18 +165,25 @@ defineProps({
   text-decoration: underline;
   text-underline-offset: 0.25rem;
 }
-.segment-card__cta:hover svg {
+.segment-card__service:hover {
+  color: var(--color-ink);
+}
+.segment-card__cta:hover svg,
+.segment-card__service:hover svg {
   transform: translateX(3px);
 }
-.segment-card__cta:focus-visible {
+.segment-card__cta:focus-visible,
+.segment-card__service:focus-visible {
   outline: var(--focus-width) solid var(--focus-color);
   outline-offset: var(--focus-offset);
 }
 @media (prefers-reduced-motion: reduce) {
-  .segment-card__cta svg {
+  .segment-card__cta svg,
+  .segment-card__service svg {
     transition: none;
   }
-  .segment-card__cta:hover svg {
+  .segment-card__cta:hover svg,
+  .segment-card__service:hover svg {
     transform: none;
   }
 }
