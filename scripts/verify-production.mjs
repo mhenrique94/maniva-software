@@ -266,7 +266,11 @@ async function requestPath(baseUrl, path, fetchImpl, headers) {
   try {
     const response = await fetchImpl(url, {
       redirect: "manual",
-      ...(headers ? { headers } : {}),
+      headers: {
+        accept:
+          "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+        ...(headers ?? {}),
+      },
     });
     const text = await response.text();
     return {

@@ -243,6 +243,11 @@ test("produção válida passa sem erros e retorna evidências de checks", async
     }
     assert.equal(result.checks.bots[bot]["/"], 200);
   }
+
+  const homeRequest = requests.find(
+    (item) => item.userAgent === "" && item.path === "/",
+  );
+  assert.ok(homeRequest.init.headers.accept.includes("text/html"));
 });
 
 test("status diferente de 200 nas 9 rotas vira erro", async () => {
