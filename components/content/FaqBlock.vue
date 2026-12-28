@@ -14,7 +14,7 @@
   >
     <Container>
       <div class="faq-block__head">
-        <p class="t-label">Perguntas frequentes</p>
+        <p class="t-label">FAQ</p>
         <Typography type="heading" level="2" class="faq-block__title">
           {{ title }}
         </Typography>

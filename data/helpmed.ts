@@ -7,6 +7,8 @@
  * Sem métricas, depoimentos ou imagens de banco.
  */
 
+import type { FaqItem } from "./site.ts";
+
 export const siteUrl = "https://manivasoftware.com.br";
 export const productUrl = "https://helpmed.app";
 export const helpmedOgImage = `${siteUrl}/images/og-helpmed.png` as const;
@@ -34,10 +36,7 @@ export interface HelpMedPillar {
   body: string;
 }
 
-export interface HelpMedFaqItem {
-  question: string;
-  answer: string;
-}
+export type HelpMedFaqItem = FaqItem;
 
 export interface HelpMedConfig {
   productUrl: "https://helpmed.app";

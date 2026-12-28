@@ -6,6 +6,7 @@
  * depoimentos inventados.
  */
 
+import type { FaqItem } from "./site.ts";
 import { siteUrl } from "./site.ts";
 
 export type ContentPageKind = "service" | "about" | "case";
@@ -34,10 +35,7 @@ export interface ContentSection {
   cards?: ContentCard[];
 }
 
-export interface ContentFaqItem {
-  question: string;
-  answer: string;
-}
+export type ContentFaqItem = FaqItem;
 
 export interface ContentLink {
   label: string;
@@ -58,6 +56,7 @@ export interface ContentPageDef {
   cta: { ctaKey: ContentCtaKey; label: string };
   sections: ContentSection[];
   faq?: ContentFaqItem[];
+  faqTitle?: string;
   links?: ContentLink[];
   related: Array<ContentPageDef["path"] | "/helpmed" | "/deskawake" | "/">;
 }
@@ -151,6 +150,7 @@ export const contentPages: readonly ContentPageDef[] = [
           "O domínio e a hospedagem são definidos junto com você; o deploy pode seguir o mesmo padrão do site da Maniva, em Cloudflare Pages.",
       },
     ],
+    faqTitle: "Perguntas frequentes sobre criação de sites",
     related: [
       "/servicos/sistemas-sob-medida",
       "/servicos/ia-e-projetos-complexos",
@@ -225,6 +225,7 @@ export const contentPages: readonly ContentPageDef[] = [
           "Sim. Documentação e repositório ficam com você, conforme o método de entrega da Maniva Software.",
       },
     ],
+    faqTitle: "Perguntas frequentes sobre sistemas sob medida",
     related: [
       "/servicos/criacao-de-sites",
       "/servicos/ia-e-projetos-complexos",
@@ -300,6 +301,7 @@ export const contentPages: readonly ContentPageDef[] = [
           "Começa por uma conversa sobre o problema, os dados e os riscos. A partir disso, definimos escopo, etapas e entregas semanais.",
       },
     ],
+    faqTitle: "Perguntas frequentes sobre IA e projetos complexos",
     related: ["/servicos/sistemas-sob-medida", "/cases/helpmed", "/helpmed"],
   },
   {

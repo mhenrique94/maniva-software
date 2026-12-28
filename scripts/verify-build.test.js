@@ -687,12 +687,29 @@ test("JSON-LD sem campo obrigatório do grafo vira erro com arquivo/campo", (t) 
   ).featureList;
   const badWebPageId = graphOf("sobre.html");
   badWebPageId["@graph"][2]["@id"] = `${SITE}/outra#webpage`;
+  const noWebsiteLang = graphOf("cases/helpmed.html");
+  delete noWebsiteLang["@graph"][1].inLanguage;
+  const noPageName = graphOf("servicos/criacao-de-sites.html");
+  delete noPageName["@graph"][2].name;
+  const noOrgUrl = graphOf("servicos/sistemas-sob-medida.html");
+  delete noOrgUrl["@graph"][0].url;
 
   const dist = makeDist(t, {
     "index.html": htmlFor("index.html", { jsonLd: noLogo }),
     "deskawake.html": htmlFor("deskawake.html", { jsonLd: noOffers }),
     "helpmed.html": htmlFor("helpmed.html", { jsonLd: noFeature }),
     "sobre.html": htmlFor("sobre.html", { jsonLd: badWebPageId }),
+    "cases/helpmed.html": htmlFor("cases/helpmed.html", {
+      jsonLd: noWebsiteLang,
+    }),
+    "servicos/criacao-de-sites.html": htmlFor(
+      "servicos/criacao-de-sites.html",
+      { jsonLd: noPageName },
+    ),
+    "servicos/sistemas-sob-medida.html": htmlFor(
+      "servicos/sistemas-sob-medida.html",
+      { jsonLd: noOrgUrl },
+    ),
   });
   const result = verifyBuild(dist, "G-TEST");
   assert.ok(
@@ -717,6 +734,30 @@ test("JSON-LD sem campo obrigatório do grafo vira erro com arquivo/campo", (t) 
         error.includes("sobre.html") &&
         error.includes("@id") &&
         error.includes("AboutPage"),
+    ),
+  );
+  assert.ok(
+    result.errors.some(
+      (error) =>
+        error.includes("cases/helpmed.html") &&
+        error.includes("WebSite") &&
+        error.includes("inLanguage"),
+    ),
+  );
+  assert.ok(
+    result.errors.some(
+      (error) =>
+        error.includes("servicos/criacao-de-sites.html") &&
+        error.includes("WebPage") &&
+        error.includes("name"),
+    ),
+  );
+  assert.ok(
+    result.errors.some(
+      (error) =>
+        error.includes("servicos/sistemas-sob-medida.html") &&
+        error.includes("Organization") &&
+        error.includes("url"),
     ),
   );
 });

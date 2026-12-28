@@ -11,6 +11,16 @@ import {
   CRAWLER_BOTS,
   robotsPolicyText,
 } from "../utils/robotsPolicy.ts";
+import {
+  canonicalFor,
+  decodeHtml,
+  DESKAWAKE_ALTERNATES,
+  extractScripts,
+  isValidIsoDate,
+  metaValues,
+  parseAttributes,
+  parseTags,
+} from "./htmlInspect.mjs";
 
 const BOT_PATHS = [
   "/",
@@ -29,12 +39,6 @@ const BOT_HTML_PATHS = new Set([
   "/deskawake/en",
   "/sobre",
 ]);
-const DESKAWAKE_ALTERNATES = [
-  { hreflang: "pt-BR", href: `${siteUrl}/deskawake` },
-  { hreflang: "en", href: `${siteUrl}/deskawake/en` },
-  { hreflang: "x-default", href: `${siteUrl}/deskawake` },
-];
-
 function getHeader(response, name) {
   const headers = response?.headers;
   if (!headers) return null;
@@ -43,57 +47,6 @@ function getHeader(response, name) {
     (item) => item.toLowerCase() === name.toLowerCase(),
   );
   return key ? String(headers[key]) : null;
-}
-
-function decodeHtml(value) {
-  return String(value)
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;|&apos;/g, "'")
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/&amp;/g, "&");
-}
-
-function parseAttributes(raw) {
-  const attrs = {};
-  const re = /([a-zA-Z_:][-a-zA-Z0-9_:.]*)\s*=\s*"([^"]*)"/g;
-  for (;;) {
-    const match = re.exec(raw);
-    if (!match) break;
-    attrs[match[1].toLowerCase()] = match[2];
-  }
-  return attrs;
-}
-
-function parseTags(html, tagName) {
-  const tags = [];
-  const re = new RegExp(`<${tagName}\\b([^>]*)>`, "gi");
-  for (;;) {
-    const match = re.exec(html);
-    if (!match) break;
-    tags.push(parseAttributes(match[1]));
-  }
-  return tags;
-}
-
-function metaContents(metas, attr, key) {
-  return metas
-    .filter((meta) => meta[attr] === key)
-    .map((meta) => decodeHtml(meta.content ?? "").trim());
-}
-
-function extractScripts(html, type) {
-  const scripts = [];
-  const re = /<script\b([^>]*)>([\s\S]*?)<\/script>/gi;
-  for (;;) {
-    const match = re.exec(html);
-    if (!match) break;
-    const attrs = parseAttributes(match[1]);
-    if ((attrs.type ?? "").toLowerCase() === type) {
-      scripts.push(match[2]);
-    }
-  }
-  return scripts;
 }
 
 function jsonLdIssues(html) {
@@ -117,10 +70,6 @@ function jsonLdIssues(html) {
   return issues;
 }
 
-function canonicalFor(route) {
-  return route === "/" ? `${siteUrl}/` : `${siteUrl}${route}`;
-}
-
 function canonicalLink(html) {
   const links = parseTags(html, "link");
   return links.find((link) =>
@@ -140,6 +89,24 @@ function hasTitle(html) {
   return Boolean(match && decodeHtml(match[1]).trim());
 }
 
+function checkDeskawakeAlternates(label, path, html, errors) {
+  if (path !== "/deskawake" && path !== "/deskawake/en") return;
+  const links = parseTags(html, "link");
+  for (const alternate of DESKAWAKE_ALTERNATES) {
+    const found = links.some(
+      (link) =>
+        (link.rel ?? "").split(/\s+/).includes("alternate") &&
+        link.hreflang === alternate.hreflang &&
+        link.href === alternate.href,
+    );
+    if (!found) {
+      errors.push(
+        `${label}: hreflang "${alternate.hreflang}" ausente ou não recíproco (${alternate.href})`,
+      );
+    }
+  }
+}
+
 function checkMainHtml(path, html, errors) {
   if (!hasExpectedLang(path, html)) {
     const expected = path === "/deskawake/en" ? "en" : "pt-BR";
@@ -153,6 +120,7 @@ function checkMainHtml(path, html, errors) {
       `${path}: canonical esperado ${expectedCanonical} ausente ou divergente`,
     );
   }
+  checkDeskawakeAlternates(path, path, html, errors);
 
   if (!hasTitle(html)) {
     errors.push(`${path}: HTML sem title`);
@@ -206,6 +174,7 @@ function checkBotHtml(bot, path, html, errors) {
   if (!canonical || canonical.href !== expectedCanonical) {
     errors.push(`${label}: HTML sem canonical esperado`);
   }
+  checkDeskawakeAlternates(label, path, html, errors);
 
   if (!hasTitle(html)) {
     errors.push(`${label}: HTML sem title`);
@@ -222,17 +191,6 @@ function checkBotHtml(bot, path, html, errors) {
   if (html.includes("/cdn-cgi/challenge-platform")) {
     errors.push(`${label}: HTML contém /cdn-cgi/challenge-platform`);
   }
-}
-
-function isValidIsoDate(value) {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
-  const [year, month, day] = value.split("-").map(Number);
-  const date = new Date(Date.UTC(year, month - 1, day));
-  return (
-    date.getUTCFullYear() === year &&
-    date.getUTCMonth() === month - 1 &&
-    date.getUTCDate() === day
-  );
 }
 
 function sitemapIssues(sitemap) {
@@ -471,6 +429,8 @@ export async function verifyProduction({
     "/nao-existe",
     "/deskawake/xx",
     "/servicos/inexistente",
+    "/NAO-EXISTE",
+    "/Deskawake",
   ]) {
     const response = await requestPath(baseUrl, path, fetchImpl);
     checks.missingRoutes[path] = response.status;
@@ -497,7 +457,7 @@ export async function verifyProduction({
       continue;
     }
     const metas = parseTags(response.text, "meta");
-    const robots = metaContents(metas, "name", "robots");
+    const robots = metaValues(metas, "name", "robots");
     const hasNoindex = robots.some(
       (value) => /noindex/i.test(value) && /follow/i.test(value),
     );
@@ -572,12 +532,9 @@ export async function verifyProduction({
         ok = false;
       }
       const contentType = getHeader(response, "content-type");
-      if (
-        contentType &&
-        !contentType.toLowerCase().includes("text/plain")
-      ) {
+      if (!contentType?.toLowerCase().includes("text/plain")) {
         errors.push(
-          `/llms.txt: content-type esperado text/plain (encontrado ${contentType})`,
+          `/llms.txt: content-type esperado text/plain (encontrado ${contentType ?? "ausente"})`,
         );
         ok = false;
       }

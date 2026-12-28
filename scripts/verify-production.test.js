@@ -77,6 +77,7 @@ function pageHtml(path) {
     <title>Página ${path} | Maniva Software</title>
     <meta name="description" content="Descrição da página ${path}.">
     <link rel="canonical" href="${canonical}">
+    ${path === "/deskawake" || path === "/deskawake/en" ? DESKAWAKE_ALTERNATES.map((alternate) => `<link rel="alternate" hreflang="${alternate.hreflang}" href="${alternate.href}">`).join("\n    ") : ""}
     <meta property="og:title" content="Página ${path} | Maniva Software">
     <meta property="og:image:alt" content="Alt da página ${path}">
     <meta property="og:site_name" content="Maniva Software">
@@ -323,6 +324,11 @@ test("rotas inexistentes precisam de 404 e /404 e /404.html não podem ser index
       headers: HTML_HEADERS,
       body: pageHtml("/"),
     },
+    "/Deskawake": {
+      status: 200,
+      headers: HTML_HEADERS,
+      body: pageHtml("/"),
+    },
     "/404": { status: 200, headers: HTML_HEADERS, body: pageHtml("/404") },
     "/404.html": {
       status: 200,
@@ -331,7 +337,12 @@ test("rotas inexistentes precisam de 404 e /404 e /404.html não podem ser index
     },
   });
 
-  for (const path of ["/nao-existe", "/deskawake/xx", "/servicos/inexistente"]) {
+  for (const path of [
+    "/nao-existe",
+    "/deskawake/xx",
+    "/servicos/inexistente",
+    "/Deskawake",
+  ]) {
     assert.ok(
       result.errors.some(
         (error) => error.includes(path) && error.includes("404"),
@@ -451,6 +462,20 @@ test("llms.txt ausente ou sem links vira erro", async () => {
       token,
     );
   }
+
+  const noContentType = await verify({
+    "/llms.txt": {
+      status: 200,
+      headers: { "content-type": "application/octet-stream" },
+      body: LLMS,
+    },
+  });
+  assert.ok(
+    noContentType.errors.some(
+      (error) =>
+        error.includes("/llms.txt") && error.includes("content-type"),
+    ),
+  );
 });
 
 test("sitemap.xml divergente vira erro", async () => {
@@ -554,6 +579,29 @@ test("HTML com challenge, sem beacon, sem stub ou com gtag imediato vira erro", 
         /gtag\/js/i.test(error),
     ),
   );
+});
+
+test("DeskAwake sem hreflang recíproco no HTML vira erro", async () => {
+  const result = await verify({
+    "/deskawake/en": (base) => ({
+      ...base,
+      body: base.body.replace(
+        /<link rel="alternate"[^>]*>/g,
+        "",
+      ),
+    }),
+  });
+  for (const hreflang of ["pt-BR", "en", "x-default"]) {
+    assert.ok(
+      result.errors.some(
+        (error) =>
+          error.includes("/deskawake/en") &&
+          error.includes("hreflang") &&
+          error.includes(hreflang),
+      ),
+      hreflang,
+    );
+  }
 });
 
 test("/helpmed precisa referenciar https://helpmed.app", async () => {

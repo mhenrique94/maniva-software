@@ -108,7 +108,7 @@
   <FaqBlock
     v-if="page.faq"
     :items="page.faq"
-    :title="`Perguntas frequentes sobre ${page.eyebrow.replace(/^Serviços · /, '').toLowerCase()}`"
+    :title="page.faqTitle ?? 'Perguntas frequentes'"
   />
 
   <Section
@@ -185,7 +185,8 @@ function relatedLabel(href: string): string {
   gap: 0.75rem 1.75rem;
   margin-top: 2rem;
 }
-.content-page__external {
+.content-page__external,
+.content-page__related-link {
   display: inline-flex;
   align-items: center;
   gap: 0.375rem;
@@ -197,10 +198,12 @@ function relatedLabel(href: string): string {
   text-decoration: underline;
   text-underline-offset: 0.2rem;
 }
-.content-page__external:hover {
+.content-page__external:hover,
+.content-page__related-link:hover {
   color: var(--color-leaf-hover);
 }
-.content-page__external:focus-visible {
+.content-page__external:focus-visible,
+.content-page__related-link:focus-visible {
   outline: var(--focus-width) solid var(--focus-color);
   outline-offset: var(--focus-offset);
 }
@@ -306,25 +309,6 @@ function relatedLabel(href: string): string {
   margin: 1.5rem 0 0;
   padding: 0;
   list-style: none;
-}
-.content-page__related-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.375rem;
-  min-height: 2.75rem;
-  font-family: var(--font-ui);
-  font-size: 0.9375rem;
-  font-weight: 500;
-  color: var(--color-leaf);
-  text-decoration: underline;
-  text-underline-offset: 0.2rem;
-}
-.content-page__related-link:hover {
-  color: var(--color-leaf-hover);
-}
-.content-page__related-link:focus-visible {
-  outline: var(--focus-width) solid var(--focus-color);
-  outline-offset: var(--focus-offset);
 }
 @media (prefers-reduced-motion: no-preference) {
   .content-page__related-link :deep(.maniva-icon),

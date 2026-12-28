@@ -8,7 +8,18 @@ import {
   siteUrl,
   taxId,
 } from "../data/site.ts";
+import { getIndexableRoutes, resolvePageMeta } from "../utils/pageSeo.ts";
 import { robotsPolicyText } from "../utils/robotsPolicy.ts";
+import {
+  canonicalFor,
+  decodeHtml,
+  DESKAWAKE_ALTERNATES,
+  extractScripts,
+  isValidIsoDate,
+  metaValues,
+  parseAttributes,
+  parseTags,
+} from "./htmlInspect.mjs";
 
 const REPO_ROOT = fileURLToPath(new URL("..", import.meta.url));
 const SITE_URL = siteUrl;
@@ -17,88 +28,32 @@ const WEBSITE_ID = `${SITE_URL}/#website`;
 const HELPMED_ID = `${SITE_URL}/helpmed#software`;
 const DESKAWAKE_ID = `${SITE_URL}/deskawake#software`;
 
-const DESKAWAKE_ALTERNATES = [
-  { hreflang: "pt-BR", href: `${SITE_URL}/deskawake` },
-  { hreflang: "en", href: `${SITE_URL}/deskawake/en` },
-  { hreflang: "x-default", href: `${SITE_URL}/deskawake` },
-];
-
-const INDEXABLE_ROUTES = [
-  {
-    route: "/",
-    file: "index.html",
-    lang: "pt-BR",
-    image: "images/og-maniva.png",
-    ogLocale: "pt_BR",
-    requireLocale: true,
-  },
-  {
-    route: "/helpmed",
-    file: "helpmed.html",
-    lang: "pt-BR",
-    image: "images/og-helpmed.png",
-    ogLocale: "pt_BR",
-    requireLocale: true,
-    product: "helpmed",
-  },
-  {
-    route: "/deskawake",
-    file: "deskawake.html",
-    lang: "pt-BR",
-    image: "images/og-deskawake.png",
-    ogLocale: "pt_BR",
-    ogLocaleAlternate: "en_US",
-    requireLocale: true,
-    alternates: DESKAWAKE_ALTERNATES,
-    product: "deskawake",
-  },
-  {
-    route: "/deskawake/en",
-    file: "deskawake/en.html",
-    lang: "en",
-    image: "images/og-deskawake-en.png",
-    ogLocale: "en_US",
-    ogLocaleAlternate: "pt_BR",
-    requireLocale: true,
-    alternates: DESKAWAKE_ALTERNATES,
-    product: "deskawake",
-  },
-  {
-    route: "/servicos/criacao-de-sites",
-    file: "servicos/criacao-de-sites.html",
-    lang: "pt-BR",
-    image: "images/og-servicos-criacao-de-sites.png",
-    ogLocale: "pt_BR",
-  },
-  {
-    route: "/servicos/sistemas-sob-medida",
-    file: "servicos/sistemas-sob-medida.html",
-    lang: "pt-BR",
-    image: "images/og-servicos-sistemas-sob-medida.png",
-    ogLocale: "pt_BR",
-  },
-  {
-    route: "/servicos/ia-e-projetos-complexos",
-    file: "servicos/ia-e-projetos-complexos.html",
-    lang: "pt-BR",
-    image: "images/og-servicos-ia-e-projetos-complexos.png",
-    ogLocale: "pt_BR",
-  },
-  {
-    route: "/sobre",
-    file: "sobre.html",
-    lang: "pt-BR",
-    image: "images/og-sobre.png",
-    ogLocale: "pt_BR",
-  },
-  {
-    route: "/cases/helpmed",
-    file: "cases/helpmed.html",
-    lang: "pt-BR",
-    image: "images/og-cases-helpmed.png",
-    ogLocale: "pt_BR",
-  },
-];
+const INDEXABLE_ROUTES = getIndexableRoutes().map((route) => {
+  const meta = resolvePageMeta(route);
+  const image = meta.image.startsWith(`${SITE_URL}/`)
+    ? meta.image.slice(SITE_URL.length + 1)
+    : meta.image;
+  return {
+    route,
+    file: route === "/" ? "index.html" : `${route.slice(1)}.html`,
+    lang: meta.lang,
+    image,
+    ogLocale: meta.ogLocale,
+    requireLocale:
+      route === "/" || route === "/helpmed" || route.startsWith("/deskawake"),
+    ...(meta.ogLocaleAlternate
+      ? { ogLocaleAlternate: meta.ogLocaleAlternate }
+      : {}),
+    ...(route.startsWith("/deskawake")
+      ? { alternates: DESKAWAKE_ALTERNATES }
+      : {}),
+    ...(route === "/helpmed"
+      ? { product: "helpmed" }
+      : route.startsWith("/deskawake")
+        ? { product: "deskawake" }
+        : {}),
+  };
+});
 
 const OG_IMAGES = INDEXABLE_ROUTES.map((page) => page.image);
 
@@ -118,43 +73,6 @@ function escapeRegExp(value) {
   return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
-function decodeHtml(value) {
-  return String(value)
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;|&apos;/g, "'")
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/&amp;/g, "&");
-}
-
-function parseAttributes(raw) {
-  const attrs = {};
-  const re = /([a-zA-Z_:][-a-zA-Z0-9_:.]*)\s*=\s*"([^"]*)"/g;
-  for (;;) {
-    const match = re.exec(raw);
-    if (!match) break;
-    attrs[match[1].toLowerCase()] = match[2];
-  }
-  return attrs;
-}
-
-function parseTags(html, tagName) {
-  const tags = [];
-  const re = new RegExp(`<${tagName}\\b([^>]*)>`, "gi");
-  for (;;) {
-    const match = re.exec(html);
-    if (!match) break;
-    tags.push(parseAttributes(match[1]));
-  }
-  return tags;
-}
-
-function metaValues(metas, attr, key) {
-  return metas
-    .filter((meta) => meta[attr] === key)
-    .map((meta) => decodeHtml(meta.content ?? "").trim());
-}
-
 function exactlyOne(file, field, values, errors) {
   if (values.length === 0) {
     errors.push(`${file}: ${field} ausente`);
@@ -169,24 +87,6 @@ function exactlyOne(file, field, values, errors) {
     return null;
   }
   return values[0];
-}
-
-function canonicalFor(route) {
-  return route === "/" ? `${SITE_URL}/` : `${SITE_URL}${route}`;
-}
-
-function extractScripts(html, type) {
-  const scripts = [];
-  const re = /<script\b([^>]*)>([\s\S]*?)<\/script>/gi;
-  for (;;) {
-    const match = re.exec(html);
-    if (!match) break;
-    const attrs = parseAttributes(match[1]);
-    if ((attrs.type ?? "").toLowerCase() === type) {
-      scripts.push(match[2]);
-    }
-  }
-  return scripts;
 }
 
 function findForbiddenJsonLd(value, out = new Set()) {
@@ -263,7 +163,7 @@ function checkJsonLd({ file, route, html, canonical, isError }, errors) {
         `${file}: Organization com @id esperado ${ORGANIZATION_ID}`,
       );
     }
-    for (const field of ["logo", "legalName", "taxId", "sameAs"]) {
+    for (const field of ["name", "url", "logo", "legalName", "taxId", "sameAs"]) {
       const value = organization[field];
       const missing =
         value === undefined ||
@@ -284,6 +184,11 @@ function checkJsonLd({ file, route, html, canonical, isError }, errors) {
   } else {
     if (website["@id"] !== WEBSITE_ID) {
       errors.push(`${file}: WebSite com @id esperado ${WEBSITE_ID}`);
+    }
+    for (const field of ["name", "url", "inLanguage"]) {
+      if (!website[field]) {
+        errors.push(`${file}: WebSite sem campo obrigatório ${field}`);
+      }
     }
     if (website.publisher?.["@id"] !== ORGANIZATION_ID) {
       errors.push(
@@ -322,6 +227,13 @@ function checkJsonLd({ file, route, html, canonical, isError }, errors) {
       errors.push(
         `${file}: ${expectedPageType} com @id esperado ${expectedPageId} (encontrado ${pageNode["@id"] ?? "ausente"})`,
       );
+    }
+    for (const field of ["url", "name", "inLanguage"]) {
+      if (!pageNode[field]) {
+        errors.push(
+          `${file}: ${expectedPageType} sem campo obrigatório ${field}`,
+        );
+      }
     }
     if (pageNode.isPartOf?.["@id"] !== WEBSITE_ID) {
       errors.push(
@@ -738,17 +650,6 @@ function checkLlms(llms, errors) {
       errors.push(`llms.txt sem "${term}"`);
     }
   }
-}
-
-function isValidIsoDate(value) {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
-  const [year, month, day] = value.split("-").map(Number);
-  const date = new Date(Date.UTC(year, month - 1, day));
-  return (
-    date.getUTCFullYear() === year &&
-    date.getUTCMonth() === month - 1 &&
-    date.getUTCDate() === day
-  );
 }
 
 function checkSitemap(sitemap, errors) {

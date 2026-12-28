@@ -171,7 +171,7 @@ export function isDeskAwakePath(pathname?: string): boolean {
 }
 
 export function getShellCopy(locale: SiteLocale): ShellCopy {
-  return shellCopy[locale] ?? shellCopy["pt-BR"];
+  return shellCopy[locale];
 }
 
 /**
