@@ -460,6 +460,33 @@ export async function verifyProduction({
       );
       continue;
     }
+
+    if ([301, 302, 307, 308].includes(response.status)) {
+      const location = getHeader(response, "location");
+      let redirectPath = null;
+      try {
+        redirectPath = location
+          ? new URL(location, baseUrl).pathname
+          : null;
+      } catch {
+        redirectPath = null;
+      }
+      if (path === "/404.html" && redirectPath === "/404") {
+        continue;
+      }
+      errors.push(
+        `${path}: redirecionamento inesperado (${response.status} → ${location ?? "sem location"})`,
+      );
+      continue;
+    }
+
+    if (response.status !== 200) {
+      errors.push(
+        `${path}: status inesperado para página de erro (${response.status})`,
+      );
+      continue;
+    }
+
     const metas = parseTags(response.text, "meta");
     const robots = metaValues(metas, "name", "robots");
     const hasNoindex = robots.some(

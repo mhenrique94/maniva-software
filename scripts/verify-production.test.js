@@ -371,6 +371,31 @@ test("rotas inexistentes precisam de 404 e /404 e /404.html não podem ser index
   }
 });
 
+test("/404.html redirecionando para /404 é aceito; para home vira erro", async () => {
+  const redirected = await verify({
+    "/404.html": {
+      status: 308,
+      headers: { location: "/404" },
+      body: "",
+    },
+  });
+  assert.deepEqual(redirected.errors, []);
+
+  const toHome = await verify({
+    "/404.html": {
+      status: 308,
+      headers: { location: "/" },
+      body: "",
+    },
+  });
+  assert.ok(
+    toHome.errors.some(
+      (error) =>
+        error.includes("/404.html") && error.includes("redirecionamento"),
+    ),
+  );
+});
+
 test("headers de segurança ausentes viram erro", async () => {
   const result = await verify({
     "/": (base) => {
